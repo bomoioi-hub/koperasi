@@ -1,0 +1,54 @@
+{
+    "name": "sikuan/keuangan-koperasi",
+    "description": "Sistem Informasi Keuangan Koperasi berbasis PHP MVC",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "SiKUAN Contributors",
+            "email": "info@sikuan.local"
+        }
+    ],
+    "require": {
+        "php": ">=8.0",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-mbstring": "*",
+        "ext-json": "*",
+        "ext-gd": "*",
+        "ext-fileinfo": "*"
+    },
+    "require-dev": {},
+    "suggest": {
+        "dompdf/dompdf": "Untuk export laporan dan kwitansi ke format PDF. Install: composer require dompdf/dompdf",
+        "phpoffice/phpspreadsheet": "Untuk export laporan ke format Excel (.xlsx). Install: composer require phpoffice/phpspreadsheet",
+        "chillerlan/php-qrcode": "Untuk generate QR Code server-side (alternatif dari QRCode.js). Install: composer require chillerlan/php-qrcode",
+        "picqer/php-barcode-generator": "Untuk generate barcode transaksi. Install: composer require picqer/php-barcode-generator"
+    },
+    "autoload": {
+        "psr-4": {
+            "Sikuan\\": "src/"
+        },
+        "classmap": [
+            "models/",
+            "controllers/",
+            "helpers/"
+        ]
+    },
+    "scripts": {
+        "install-pdf": "composer require dompdf/dompdf",
+        "install-excel": "composer require phpoffice/phpspreadsheet",
+        "install-all": [
+            "composer require dompdf/dompdf",
+            "composer require phpoffice/phpspreadsheet",
+            "composer require chillerlan/php-qrcode",
+            "composer require picqer/php-barcode-generator"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

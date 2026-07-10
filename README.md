@@ -1,0 +1,356 @@
+# 🏦 SiKUAN — Sistem Informasi Keuangan Koperasi
+
+<p align="center">
+  <img src="assets/images/logo-readme.png" alt="SiKUAN Logo" width="120">
+</p>
+
+<p align="center">
+  <strong>Sistem Informasi Keuangan Koperasi berbasis Web</strong><br>
+  Dibangun dengan PHP 8.x · MySQL · Bootstrap 5 · MVC tanpa Framework
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-8.x-777BB4?logo=php&logoColor=white">
+  <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white">
+  <img src="https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white">
+  <img src="https://img.shields.io/badge/License-MIT-green">
+  <img src="https://img.shields.io/badge/Status-Production%20Ready-success">
+</p>
+
+---
+
+## 📋 Daftar Isi
+
+- [Tentang SiKUAN](#tentang-sikuan)
+- [Fitur Utama](#fitur-utama)
+- [Persyaratan Sistem](#persyaratan-sistem)
+- [Instalasi](#instalasi)
+- [Konfigurasi](#konfigurasi)
+- [Akun Default](#akun-default)
+- [Struktur Folder](#struktur-folder)
+- [Alur Approval](#alur-approval)
+- [Library yang Digunakan](#library-yang-digunakan)
+- [Lisensi](#lisensi)
+
+---
+
+## 🎯 Tentang SiKUAN
+
+**SiKUAN** adalah sistem informasi keuangan koperasi berbasis web yang dirancang untuk membantu koperasi mencatat, mengelola, dan melaporkan seluruh transaksi keuangan secara profesional, transparan, dan akuntabel.
+
+Sistem ini dibangun dengan pola **MVC sederhana tanpa framework** menggunakan PHP murni, sehingga mudah dipelajari, dikembangkan, dan dideploy di lingkungan XAMPP/hosting standar.
+
+---
+
+## ✨ Fitur Utama
+
+### 🔐 Autentikasi & Keamanan
+- Login multi-role dengan session yang aman
+- Perlindungan CSRF, XSS, dan SQL Injection (PDO Prepared Statement)
+- Password hashing bcrypt (cost 12)
+- Session timeout otomatis
+- Log aktivitas lengkap (audit trail)
+
+### 👥 Manajemen Pengguna
+- 5 role: Administrator, Ketua, Sekretaris, Bendahara, Kasir
+- Hak akses berbasis peran
+- Upload foto profil dan tanda tangan digital
+
+### 💰 Transaksi Keuangan
+- **Pemasukan**: Simpanan pokok/wajib/sukarela, angsuran, dan lain-lain
+- **Pengeluaran**: Dengan alur approval 3 tingkat (Bendahara → Sekretaris → Ketua)
+- Nomor transaksi otomatis (format: TRM-2026-000001)
+- Upload bukti pembayaran
+
+### 🧾 Kwitansi Digital
+- Kwitansi otomatis setelah pengeluaran disetujui Ketua
+- Format kwitansi profesional A4 (siap cetak)
+- QR Code verifikasi keaslian dokumen
+- Konversi nominal ke terbilang otomatis dalam Bahasa Indonesia
+- Tanda tangan digital pengurus (Ketua, Sekretaris, Bendahara, Kasir)
+
+### 📊 Laporan Keuangan
+- Laporan Harian, Bulanan, Tahunan
+- Laporan Arus Kas dengan running balance
+- Laporan per kategori
+- Preview di browser + cetak (Print CSS)
+
+### 📈 Dashboard
+- Statistik ringkasan keuangan real-time
+- Grafik pemasukan/pengeluaran 12 bulan (Chart.js)
+- Notifikasi pengeluaran yang menunggu approval
+- Daftar saldo per rekening
+
+### 🗄️ Master Data
+- Kategori transaksi (pemasukan & pengeluaran)
+- Rekening dan kas
+- Sumber dana, unit usaha, data anggota
+- Pengaturan sistem
+
+### 💾 Backup & Restore
+- Backup database ke file SQL
+- Restore dari file backup tersimpan atau upload file
+- Riwayat backup dengan download
+
+### 🌙 Tampilan Modern
+- Tema hijau-putih profesional
+- Dark mode / Light mode
+- Responsive (mobile-friendly)
+- Sidebar collapsible
+- Toast notification, SweetAlert2, DataTables
+
+---
+
+## 💻 Persyaratan Sistem
+
+| Komponen | Minimum | Disarankan |
+|----------|---------|------------|
+| PHP      | 8.0     | 8.2+       |
+| MySQL    | 5.7     | 8.0 / MariaDB 10.5+ |
+| Apache   | 2.4     | 2.4+       |
+| RAM      | 256 MB  | 512 MB+    |
+
+**Ekstensi PHP yang diperlukan:**
+`pdo`, `pdo_mysql`, `mbstring`, `json`, `fileinfo`, `gd`, `zip`
+
+---
+
+## 🚀 Instalasi
+
+### Metode 1: Installer Otomatis (Direkomendasikan)
+
+```bash
+# 1. Clone repository
+git clone https://github.com/username/sikuan.git
+
+# 2. Pindah ke folder htdocs XAMPP
+cp -r sikuan /xampp/htdocs/koperasi
+
+# 3. Pastikan Apache & MySQL aktif di XAMPP Control Panel
+
+# 4. Buka browser dan akses installer
+http://localhost/koperasi/installer
+```
+
+Ikuti panduan installer 4 langkah:
+1. ✅ Pemeriksaan prasyarat sistem
+2. ⚙️ Konfigurasi database
+3. 📥 Import database otomatis
+4. 🎉 Selesai
+
+---
+
+### Metode 2: Instalasi Manual
+
+**Langkah 1 — Clone/Download**
+```bash
+git clone https://github.com/username/sikuan.git /xampp/htdocs/koperasi
+```
+
+**Langkah 2 — Buat Database**
+```sql
+CREATE DATABASE db_koperasi CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+**Langkah 3 — Import Schema**
+```bash
+mysql -u root -p db_koperasi < database/koperasi.sql
+```
+
+**Langkah 4 — Konfigurasi**
+
+Edit file `config/config.php`:
+```php
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'db_koperasi');
+define('DB_USER', 'root');
+define('DB_PASS', '');          // Sesuaikan dengan password MySQL Anda
+define('APP_URL', 'http://localhost/koperasi');
+```
+
+**Langkah 5 — Permission Folder**
+```bash
+chmod 755 uploads/ logs/ database/ reports/
+```
+
+**Langkah 6 — Buka Aplikasi**
+```
+http://localhost/koperasi
+```
+
+---
+
+## ⚙️ Konfigurasi
+
+File konfigurasi utama: `config/config.php`
+
+```php
+// Database
+define('DB_HOST',    'localhost');
+define('DB_PORT',    '3306');
+define('DB_NAME',    'db_koperasi');
+define('DB_USER',    'root');
+define('DB_PASS',    '');
+
+// Aplikasi
+define('APP_URL',    'http://localhost/koperasi');
+define('APP_ENV',    'development');  // Ganti 'production' saat live
+
+// Session
+define('SESSION_LIFETIME', 3600);    // Timeout 1 jam
+
+// Upload
+define('MAX_UPLOAD_SIZE', 5 * 1024 * 1024); // Maks 5 MB
+```
+
+---
+
+## 🔑 Akun Default
+
+> ⚠️ **Segera ganti semua password setelah instalasi pertama!**
+
+| Username     | Password    | Role         |
+|--------------|-------------|--------------|
+| `admin`      | `Admin@123` | Administrator |
+| `ketua`      | `Admin@123` | Ketua        |
+| `sekretaris` | `Admin@123` | Sekretaris   |
+| `bendahara`  | `Admin@123` | Bendahara    |
+| `kasir`      | `Admin@123` | Kasir        |
+
+---
+
+## 📁 Struktur Folder
+
+```
+koperasi/
+├── assets/
+│   ├── css/app.css          # CSS kustom utama
+│   └── js/app.js            # JavaScript utama
+├── config/
+│   ├── config.php           # Konfigurasi aplikasi
+│   └── Database.php         # Kelas koneksi PDO (Singleton)
+├── controllers/             # Controller tiap modul
+│   ├── AuthController.php
+│   ├── DashboardController.php
+│   ├── PemasukanController.php
+│   ├── PengeluaranController.php
+│   ├── KwitansiController.php
+│   ├── AnggotaController.php
+│   ├── LaporanController.php
+│   ├── BackupController.php
+│   └── ...
+├── database/
+│   ├── koperasi.sql         # Schema + data awal
+│   └── backups/             # File backup tersimpan
+├── helpers/
+│   ├── functions.php        # Fungsi utilitas global
+│   ├── SecurityHelper.php   # CSRF, sanitasi, hashing
+│   ├── TerbilangHelper.php  # Konversi angka ke kata
+│   ├── NomorHelper.php      # Auto-increment nomor dokumen
+│   └── AuditHelper.php      # Pencatatan audit trail
+├── installer/               # Installer otomatis
+├── logs/                    # Error log aplikasi
+├── models/
+│   ├── UserModel.php
+│   └── TransaksiModel.php
+├── reports/                 # File laporan yang digenerate
+├── uploads/                 # File yang diunggah pengguna
+├── views/
+│   ├── layouts/             # Header dan footer template
+│   ├── auth/                # Halaman login
+│   ├── dashboard/           # Dashboard
+│   ├── pemasukan/           # CRUD pemasukan
+│   ├── pengeluaran/         # CRUD + approval pengeluaran
+│   ├── kwitansi/            # Tampil & cetak kwitansi
+│   ├── laporan/             # Halaman laporan
+│   └── ...
+├── bootstrap.php            # Loader utama
+├── index.php                # Front controller (router)
+├── .htaccess               # URL rewrite rules
+└── README.md
+```
+
+---
+
+## 🔄 Alur Approval Pengeluaran
+
+```
+Kasir/Admin        Bendahara           Sekretaris           Ketua
+     │                  │                   │                  │
+  [Buat]──────►[Menunggu Bendahara]──►[Menunggu Sekretaris]──►[Menunggu Ketua]
+     │                  │                   │                  │
+  Draft          Setuju / Tolak      Setuju / Tolak     Setuju → Kwitansi Dibuat
+                                                         Tolak  → Kembali ke Draft
+```
+
+---
+
+## 📦 Library yang Digunakan
+
+| Library           | Versi    | Lisensi | Kegunaan                      |
+|-------------------|----------|---------|-------------------------------|
+| Bootstrap         | 5.3.3    | MIT     | Framework CSS/UI              |
+| Bootstrap Icons   | 1.11.3   | MIT     | Ikon vektor                   |
+| jQuery            | 3.7.1    | MIT     | Manipulasi DOM & AJAX         |
+| DataTables        | 1.13.8   | MIT     | Tabel interaktif              |
+| Chart.js          | 4.4.2    | MIT     | Grafik keuangan               |
+| SweetAlert2       | 11.10.6  | MIT     | Dialog konfirmasi             |
+| QRCode.js         | 1.5.3    | MIT     | Generator QR Code             |
+
+Seluruh library bersumber dari CDN publik (jsDelivr, cdnjs). Tidak ada dependensi berbayar.
+
+---
+
+## 📝 Panduan Pengembangan
+
+### Menambah Modul Baru
+
+1. Buat controller di `controllers/NamaModulController.php`
+2. Buat folder view di `views/namamodul/`
+3. Daftarkan route di `index.php` dalam array `$routes`
+4. Tambahkan menu di `views/layouts/header.php`
+
+### Menambah Laporan Baru
+
+Tambahkan kondisi baru di `controllers/LaporanController.php` dengan variabel `$segment` yang sesuai, lalu buat view di `views/laporan/namalaporan.php`.
+
+---
+
+## 🛡️ Keamanan
+
+- Semua query menggunakan PDO Prepared Statement
+- Input disanitasi menggunakan `SecurityHelper::sanitizeString()`
+- Output di-escape menggunakan `e()` (wrapper `htmlspecialchars`)
+- CSRF protection pada setiap form POST
+- Session timeout dan regenerasi ID berkala
+- Upload file divalidasi tipe MIME (bukan hanya ekstensi)
+- Folder sensitif diproteksi via `.htaccess`
+
+---
+
+## 📄 Lisensi
+
+Proyek ini dilisensikan di bawah **MIT License**.
+
+```
+MIT License
+
+Copyright (c) 2026 SiKUAN Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+```
+
+---
+
+<p align="center">
+  Dibuat dengan ❤️ untuk koperasi Indonesia<br>
+  <strong>SiKUAN v2.0</strong> · Open Source · Gratis Selamanya
+</p>

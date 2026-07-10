@@ -1,0 +1,416 @@
+/* ============================================================
+   SiKUAN - Sistem Informasi Keuangan Koperasi
+   Custom CSS
+   Tema: Hijau-Putih profesional dengan dukungan Dark Mode
+   ============================================================ */
+
+/* ============================================================
+   CSS VARIABLES (Tema)
+   ============================================================ */
+:root {
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 68px;
+    --sidebar-bg: #1a3c2b;
+    --sidebar-text: #c8dfd0;
+    --sidebar-hover-bg: rgba(255,255,255,.08);
+    --sidebar-active-bg: #2e6b47;
+    --sidebar-active-text: #ffffff;
+    --sidebar-border: rgba(255,255,255,.06);
+
+    --topbar-height: 58px;
+    --topbar-bg: #ffffff;
+    --topbar-border: #e9ecef;
+
+    --body-bg: #f4f7f5;
+    --card-bg: #ffffff;
+    --card-border: #e9ecef;
+
+    --primary: #2e6b47;
+    --primary-dark: #1a3c2b;
+    --primary-light: #e8f5ee;
+    --accent: #28a745;
+
+    --text-muted: #6c757d;
+    --transition: all 0.22s cubic-bezier(.4,0,.2,1);
+}
+
+/* Dark Mode Override */
+[data-bs-theme="dark"] {
+    --topbar-bg: #1e2530;
+    --topbar-border: #2d3748;
+    --body-bg: #131920;
+    --card-bg: #1e2530;
+    --card-border: #2d3748;
+    --sidebar-bg: #0f2318;
+    --text-muted: #8d9dab;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    background-color: var(--body-bg);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 0.9rem;
+    color: var(--bs-body-color);
+    margin: 0;
+    overflow-x: hidden;
+    transition: var(--transition);
+}
+
+/* ============================================================
+   LAYOUT UTAMA
+   ============================================================ */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: var(--transition);
+    box-shadow: 2px 0 8px rgba(0,0,0,.15);
+}
+
+.main-content {
+    margin-left: var(--sidebar-width);
+    min-height: 100vh;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sidebar Collapsed */
+body.sidebar-collapsed .sidebar { width: var(--sidebar-collapsed-width); }
+body.sidebar-collapsed .main-content { margin-left: var(--sidebar-collapsed-width); }
+body.sidebar-collapsed .sidebar-brand-text,
+body.sidebar-collapsed .sidebar-user-info,
+body.sidebar-collapsed .nav-section-title,
+body.sidebar-collapsed .nav-link span,
+body.sidebar-collapsed .sidebar-footer { opacity: 0; width: 0; overflow: hidden; }
+
+/* ============================================================
+   SIDEBAR KOMPONEN
+   ============================================================ */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 16px;
+    border-bottom: 1px solid var(--sidebar-border);
+    min-height: 68px;
+}
+
+.sidebar-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.sidebar-logo-placeholder {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.sidebar-brand-text { color: #ffffff; overflow: hidden; }
+.sidebar-brand-text .fw-bold { font-size: 0.95rem; }
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--sidebar-border);
+    background: rgba(0,0,0,.1);
+}
+
+.sidebar-user-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.sidebar-user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sidebar-user-info { overflow: hidden; color: var(--sidebar-text); font-size: 0.82rem; }
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 8px 0;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,.1) transparent;
+}
+
+.nav-section-title {
+    color: rgba(255,255,255,.35);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 12px 18px 4px;
+    white-space: nowrap;
+}
+
+.sidebar-nav .nav-link {
+    color: var(--sidebar-text);
+    padding: 9px 16px;
+    border-radius: 8px;
+    margin: 1px 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.875rem;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.sidebar-nav .nav-link:hover {
+    background: var(--sidebar-hover-bg);
+    color: #ffffff;
+}
+
+.sidebar-nav .nav-link.active {
+    background: var(--sidebar-active-bg);
+    color: var(--sidebar-active-text);
+    font-weight: 600;
+}
+
+.sidebar-nav .nav-link i:first-child { font-size: 1rem; min-width: 20px; }
+
+.sidebar-footer {
+    padding: 10px 16px;
+    border-top: 1px solid var(--sidebar-border);
+    color: rgba(255,255,255,.3);
+    font-size: 0.73rem;
+}
+
+/* ============================================================
+   TOP NAVBAR
+   ============================================================ */
+.top-navbar {
+    background: var(--topbar-bg);
+    border-bottom: 1px solid var(--topbar-border);
+    height: var(--topbar-height);
+    padding: 0 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    z-index: 1030;
+}
+
+/* ============================================================
+   KONTEN HALAMAN
+   ============================================================ */
+.page-content {
+    padding: 24px;
+    flex: 1;
+}
+
+/* ============================================================
+   CARD KOMPONEN
+   ============================================================ */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.05);
+}
+
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--card-border);
+    padding: 14px 20px;
+    font-weight: 600;
+}
+
+/* Stat Cards di Dashboard */
+.stat-card {
+    border-radius: 14px;
+    padding: 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    border: none;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.1);
+}
+
+.stat-card .stat-icon {
+    font-size: 2rem;
+    opacity: .85;
+}
+
+.stat-card .stat-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 6px 0 2px;
+    line-height: 1.2;
+}
+
+.stat-card .stat-label {
+    font-size: 0.8rem;
+    opacity: .85;
+}
+
+.stat-pemasukan  { background: linear-gradient(135deg, #28a745, #20c997); }
+.stat-pengeluaran{ background: linear-gradient(135deg, #dc3545, #fd7e14); }
+.stat-saldo      { background: linear-gradient(135deg, #1a3c2b, #2e6b47); }
+.stat-anggota    { background: linear-gradient(135deg, #0d6efd, #0dcaf0); }
+
+/* ============================================================
+   TABEL (DataTables)
+   ============================================================ */
+.table > :not(caption) > * > * {
+    padding: 10px 12px;
+    vertical-align: middle;
+}
+
+.table th { font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: .03em; }
+
+/* ============================================================
+   FORM
+   ============================================================ */
+.form-control, .form-select {
+    border-radius: 8px;
+    border-color: var(--card-border);
+    font-size: 0.875rem;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 .2rem rgba(46,107,71,.15);
+}
+
+.form-label { font-weight: 500; font-size: 0.85rem; }
+
+/* ============================================================
+   TOMBOL
+   ============================================================ */
+.btn {
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    padding: .4rem .85rem;
+}
+
+.btn-primary { background: var(--primary); border-color: var(--primary); }
+.btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+
+/* ============================================================
+   AVATAR
+   ============================================================ */
+.avatar-circle-sm {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* ============================================================
+   USER MENU TOMBOL
+   ============================================================ */
+.user-menu-btn {
+    background: transparent;
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    padding: 4px 10px;
+}
+
+.user-menu-btn:hover { background: var(--primary-light); }
+
+/* ============================================================
+   NOTIFIKASI
+   ============================================================ */
+.notif-dropdown .dropdown-header {
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--card-border);
+}
+
+/* ============================================================
+   KWITANSI (PRINT)
+   ============================================================ */
+@media print {
+    .sidebar, .top-navbar, .no-print { display: none !important; }
+    .main-content { margin-left: 0; }
+    .kwitansi-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
+
+/* ============================================================
+   RESPONSIVE MOBILE
+   ============================================================ */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+    .main-content {
+        margin-left: 0;
+    }
+    .page-content {
+        padding: 16px;
+    }
+    .stat-card .stat-value { font-size: 1.15rem; }
+}
+
+/* ============================================================
+   ANIMASI
+   ============================================================ */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: fadeIn .3s ease forwards; }
+
+.page-content > * {
+    animation: fadeIn .25s ease forwards;
+}
