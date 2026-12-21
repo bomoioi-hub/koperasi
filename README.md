@@ -28,7 +28,7 @@
 - [Konfigurasi](#konfigurasi)
 - [Akun Default](#akun-default)
 - [Struktur Folder](#struktur-folder)
-- [Alur Approval](#alur-approval)
+- [Alur Approval](#alur-approval-pengeluaran)
 - [Library yang Digunakan](#library-yang-digunakan)
 - [Lisensi](#lisensi)
 
