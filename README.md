@@ -187,6 +187,8 @@ define('APP_URL', 'http://localhost/koperasi');
 chmod 755 uploads/ logs/ database/ reports/
 ```
 
+Pastikan `mod_rewrite` Apache aktif dan `AllowOverride All` diizinkan untuk folder aplikasi (bawaan XAMPP sudah begitu). Tanpa itu, semua menu selain beranda akan menampilkan 404.
+
 **Langkah 6 — Buka Aplikasi**
 ```
 http://localhost/koperasi
@@ -280,6 +282,7 @@ koperasi/
 │   └── ...
 ├── bootstrap.php            # Loader utama
 ├── index.php                # Front controller (router)
+├── .htaccess                # URL rewrite dan proteksi folder
 └── README.md
 ```
 
@@ -338,7 +341,10 @@ Tambahkan kondisi baru di `controllers/LaporanController.php` dengan variabel `$
 - CSRF protection pada setiap form POST
 - Session timeout dan regenerasi ID berkala
 - Upload file divalidasi tipe MIME (bukan hanya ekstensi)
-- Folder `database/`, `logs/`, `reports/`, dan `uploads/` sebaiknya diproteksi dengan `.htaccess` (belum disertakan di repositori ini)
+- `.htaccess` di root mengarahkan URL bersih ke `index.php` dan menolak akses langsung ke folder kode dan data (`config/`, `controllers/`, `models/`, `helpers/`, `views/`, `database/`, `logs/`, `reports/`) serta berkas `.sql`, `.log`, dan berkas tersembunyi
+- Setiap folder tersebut juga memiliki `.htaccess` sendiri sebagai lapis kedua
+- Folder `uploads/` hanya melayani gambar dan PDF; skrip PHP di dalamnya tidak dijalankan
+- Installer terkunci setelah instalasi selesai (berkas `installer/.installed`)
 
 ---
 

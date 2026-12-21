@@ -7,12 +7,12 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
-        body { background: linear-gradient(135deg, #1a3c2b, #2e6b47); min-height: 100vh;
+        body { background: #f5f7fa; min-height: 100vh;
                font-family: 'Segoe UI', sans-serif; padding: 30px 0; }
         .installer-card { max-width: 680px; margin: 0 auto; background: white;
                           border-radius: 20px; overflow: hidden;
                           box-shadow: 0 20px 60px rgba(0,0,0,.3); }
-        .inst-header { background: linear-gradient(135deg, #1a3c2b, #2e6b47);
+        .inst-header { background: #f5f7fa;
                        color: white; padding: 28px 32px; }
         .inst-body { padding: 32px; }
         .check-item { display: flex; align-items: center; gap: 12px;
@@ -43,7 +43,7 @@
     <div class="inst-body">
         <?php
         // Instalasi hanya bisa berjalan sekali
-        $lockFile = __DIR__ . '/installer/.installed';
+        $lockFile = __DIR__ . '/.installed'; // berkas kunci ditulis di folder installer/ (lihat langkah selesai)
         if (file_exists($lockFile)) {
             echo '<div class="alert alert-success">
                     <i class="bi bi-check-circle-fill me-2"></i>

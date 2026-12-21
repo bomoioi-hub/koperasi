@@ -1,0 +1,35 @@
+# ============================================================
+# SiKUAN — aturan Apache utama
+# 1. Semua URL bersih (mis. /koperasi/pemasukan) diarahkan ke index.php
+# 2. Folder kode dan data tidak bisa dibuka langsung lewat browser
+# 3. Berkas sensitif (SQL, log, konfigurasi) diblokir
+# ============================================================
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Folder kode dan data: tolak akses langsung (403)
+    RewriteRule ^(config|controllers|models|helpers|views|database|logs|reports)(/|$) - [F,L]
+
+    # Berkas tersembunyi (.git, .env, .installed) ditolak
+    RewriteRule (^|/)\. - [F,L]
+
+    # Router: berkas/folder yang ada dilayani langsung, sisanya ke index.php
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Berkas sensitif berdasarkan ekstensi atau nama
+<FilesMatch "(\.(sql|log|bak|ini|env|lock|dist|sh)|^composer\.(json|lock)|^README\.md|^bootstrap\.php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
