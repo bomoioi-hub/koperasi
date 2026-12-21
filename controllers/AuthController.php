@@ -22,7 +22,7 @@ class AuthController
     public function showLogin(): void
     {
         if (isLoggedIn()) {
-            redirect('dashboard');
+            redirect(isAnggota() ? 'laporan/bulanan' : 'dashboard');
         }
 
         $csrfToken = SecurityHelper::getCsrfToken();
@@ -91,7 +91,7 @@ class AuthController
             $redirectUrl = $_SESSION['redirect_after_login'] ?? '';
             unset($_SESSION['redirect_after_login']);
 
-            redirect($redirectUrl ?: 'dashboard');
+            redirect($redirectUrl ?: (isAnggota() ? 'laporan/bulanan' : 'dashboard'));
         } else {
             // Login gagal
             $_SESSION['login_attempts']++;

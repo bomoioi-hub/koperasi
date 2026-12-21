@@ -52,7 +52,8 @@ Sistem ini dibangun dengan pola **MVC sederhana tanpa framework** menggunakan PH
 - Log aktivitas lengkap (audit trail)
 
 ### Manajemen Pengguna
-- 5 role: Administrator, Ketua, Sekretaris, Bendahara, Kasir
+- 6 role: Administrator, Ketua, Sekretaris, Bendahara, Kasir, Anggota
+- Role Anggota hanya melihat rekap keuangan (laporan bulanan dan tahunan) serta mengelola akunnya sendiri
 - Hak akses berbasis peran
 - Upload foto profil dan tanda tangan digital
 
@@ -237,6 +238,7 @@ define('MAX_UPLOAD_SIZE', 5 * 1024 * 1024); // Maks 5 MB
 | `sekretaris` | `Admin@123` | Sekretaris   |
 | `bendahara`  | `Admin@123` | Bendahara    |
 | `kasir`      | `Admin@123` | Kasir        |
+| `anggota`    | `Admin@123` | Anggota (hanya rekap keuangan) |
 
 ---
 
@@ -292,6 +294,18 @@ koperasi/
 ```
 
 ---
+
+## Hak Akses Role Anggota
+
+Akun Anggota dibuat Administrator lewat **Manajemen user** dengan memilih role *Anggota*. Pada instalasi lama, role ini ditambahkan otomatis saat formulir pengguna dibuka.
+
+| Boleh | Tidak boleh |
+|---|---|
+| Laporan bulanan dan tahunan (rekap per kategori dan per bulan), termasuk cetak | Dashboard, laporan harian, arus kas, buku besar (berisi transaksi per anggota) |
+| Profil sendiri dan ganti password | Pemasukan, pengeluaran, persetujuan, kwitansi, data anggota, master data, administrasi |
+| Verifikasi QR kwitansi (publik) | API selain notifikasi |
+
+Pembatasan diterapkan terpusat di `index.php` (`aksesAnggota()` di `helpers/functions.php`), sehingga berlaku juga untuk permintaan POST dan URL yang diketik langsung.
 
 ## Alur Approval Pengeluaran
 

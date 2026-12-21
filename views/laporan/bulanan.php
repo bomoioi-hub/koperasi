@@ -199,6 +199,7 @@ $namaBulan = namaBulan((int)explode('-', $bulan)[1]) . ' ' . (int)explode('-', $
 <?php
 $inlineScript = <<<JS
 (function () {
+    const warna = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
     const DATA  = {$chartHarian};
     const labels = DATA.map(d => d.hari);
     const masuk  = DATA.map(d => d.masuk);
@@ -212,16 +213,16 @@ $inlineScript = <<<JS
                 {
                     label: 'Pemasukan',
                     data: masuk,
-                    backgroundColor: 'rgba(40,167,69,.7)',
-                    borderColor: '#28a745',
+                    backgroundColor: warna('--accent'),
+                    borderColor: warna('--accent'),
                     borderWidth: 1,
                     borderRadius: 4,
                 },
                 {
                     label: 'Pengeluaran',
                     data: keluar,
-                    backgroundColor: 'rgba(220,53,69,.6)',
-                    borderColor: '#dc3545',
+                    backgroundColor: warna('--viz-neutral'),
+                    borderColor: warna('--viz-neutral'),
                     borderWidth: 1,
                     borderRadius: 4,
                 },
@@ -231,7 +232,7 @@ $inlineScript = <<<JS
             responsive: true,
             maintainAspectRatio: true,
             plugins: {
-                legend: { position: 'top', labels: { usePointStyle: true } },
+                legend: { position: 'top', align: 'end', labels: { usePointStyle: true, pointStyle: 'rectRounded', boxWidth: 8, boxHeight: 8 } },
                 tooltip: {
                     callbacks: {
                         label: ctx => ' ' + ctx.dataset.label + ': Rp ' + parseInt(ctx.raw).toLocaleString('id-ID'),

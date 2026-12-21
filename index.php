@@ -74,6 +74,17 @@ if ($controllerName === 'verifikasi') {
     $_GET['action'] = 'verifikasi';
 }
 
+// Peran Anggota: hanya rekap keuangan dan akun sendiri
+if (isLoggedIn() && isAnggota() && !aksesAnggota($controllerName, $segments)) {
+    if ($controllerName === 'api') {
+        http_response_code(403);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['error' => 'Forbidden']);
+        exit;
+    }
+    redirect('laporan/bulanan');
+}
+
 // Muat dan jalankan controller
 $controllerFile = __DIR__ . '/controllers/' . $routes[$controllerName] . '.php';
 

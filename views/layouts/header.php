@@ -64,6 +64,7 @@
     <!-- Menu Navigasi -->
     <nav class="sidebar-nav">
         <ul class="nav flex-column">
+            <?php if (!isAnggota()): ?>
             <!-- Dashboard -->
             <li class="nav-item">
                 <a class="nav-link <?= $activePage === 'dashboard' ? 'active' : '' ?>"
@@ -97,6 +98,8 @@
                 </a>
             </li>
 
+            <?php endif; ?>
+
             <!-- LAPORAN -->
             <li class="nav-section-title">Laporan</li>
             <li class="nav-item">
@@ -106,17 +109,22 @@
                     <span>Laporan keuangan</span>
                     <i class="bi bi-chevron-down ms-auto"></i>
                 </a>
-                <div id="submenuLaporan" class="collapse <?= $activePage === 'laporan' ? 'show' : '' ?>">
+                <div id="submenuLaporan" class="collapse <?= ($activePage === 'laporan' || isAnggota()) ? 'show' : '' ?>">
                     <ul class="nav flex-column sidebar-subnav">
+                        <?php if (!isAnggota()): ?>
                         <li><a class="nav-link" href="<?= url('laporan/harian') ?>">Harian</a></li>
+                        <?php endif; ?>
                         <li><a class="nav-link" href="<?= url('laporan/bulanan') ?>">Bulanan</a></li>
                         <li><a class="nav-link" href="<?= url('laporan/tahunan') ?>">Tahunan</a></li>
+                        <?php if (!isAnggota()): ?>
                         <li><a class="nav-link" href="<?= url('laporan/arus-kas') ?>">Arus kas</a></li>
                         <li><a class="nav-link" href="<?= url('laporan/buku-besar') ?>">Buku besar</a></li>
+                        <?php endif; ?>
                     </ul>
                 </div>
             </li>
 
+            <?php if (!isAnggota()): ?>
             <!-- MASTER DATA -->
             <li class="nav-section-title">Master data</li>
             <li class="nav-item">
@@ -140,6 +148,8 @@
                     <span>Kategori transaksi</span>
                 </a>
             </li>
+
+            <?php endif; ?>
 
             <?php if (hasRole(['admin', 'ketua', 'sekretaris'])): ?>
             <!-- ADMINISTRASI -->
@@ -210,7 +220,7 @@
             <nav aria-label="breadcrumb" class="d-none d-md-block">
                 <ol class="breadcrumb mb-0">
                     <li class="breadcrumb-item">
-                        <a href="<?= url('dashboard') ?>">Beranda</a>
+                        <a href="<?= url(isAnggota() ? 'laporan/bulanan' : 'dashboard') ?>">Beranda</a>
                     </li>
                     <?php if (!empty($breadcrumbs)): ?>
                         <?php foreach ($breadcrumbs as $bc): ?>
