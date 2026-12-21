@@ -91,7 +91,7 @@ if ($action === 'koperasi') {
 // ============================================================
 } elseif ($action === 'akun') {
     $userId = (int)$_SESSION['user_id'];
-    $user   = $db->fetchOne("SELECT * FROM users WHERE id=?", [$userId]);
+    $user   = $db->fetchOne("SELECT u.*, r.nama_role, r.kode_role FROM users u JOIN roles r ON u.id_role = r.id WHERE u.id = ?", [$userId]);
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         SecurityHelper::verifyCsrf();

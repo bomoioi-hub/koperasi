@@ -229,6 +229,14 @@ class UserModel
      */
     public function getAllRoles(): array
     {
+        // Instalasi lama belum punya peran Anggota: tambahkan sekali
+        $ada = $this->db->fetchOne("SELECT id FROM roles WHERE kode_role = 'anggota'");
+        if (!$ada) {
+            $this->db->execute(
+                "INSERT INTO roles (nama_role, kode_role, deskripsi) VALUES (?, ?, ?)",
+                ['Anggota', 'anggota', 'Anggota koperasi, hanya melihat rekap keuangan']
+            );
+        }
         return $this->db->fetchAll("SELECT * FROM roles ORDER BY id");
     }
 }

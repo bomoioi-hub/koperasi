@@ -9,7 +9,9 @@ require_once BASE_PATH . '/bootstrap.php';
 requireLogin();
 
 $db      = Database::getInstance();
-$segment = $_GET['tipe'] ?? ($_SERVER['PATH_INFO'] ?? 'harian');
+// Jenis laporan dari ?tipe=... atau dari URL bersih laporan/<jenis>.
+// PATH_INFO kosong bila URL dialihkan lewat .htaccess, jadi pakai segmen router.
+$segment = $_GET['tipe'] ?? ($segments[1] ?? ($_SERVER['PATH_INFO'] ?? '')) ?: (isAnggota() ? 'bulanan' : 'harian');
 $segment = trim($segment, '/');
 
 // Ambil profil koperasi (dipakai semua laporan)

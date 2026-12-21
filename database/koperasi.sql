@@ -401,7 +401,8 @@ INSERT INTO `roles` (`nama_role`, `kode_role`, `deskripsi`) VALUES
 ('Ketua', 'ketua', 'Ketua koperasi, approver level tertinggi'),
 ('Sekretaris', 'sekretaris', 'Sekretaris koperasi, approver level 2'),
 ('Bendahara', 'bendahara', 'Bendahara koperasi, approver level 1'),
-('Kasir', 'kasir', 'Kasir, operator transaksi harian');
+('Kasir', 'kasir', 'Kasir, operator transaksi harian'),
+('Anggota', 'anggota', 'Anggota koperasi, hanya melihat rekap keuangan');
 
 -- Users default (password: Admin@123)
 INSERT INTO `users` (`id_role`, `nama`, `username`, `email`, `password`, `status`) VALUES
@@ -409,7 +410,8 @@ INSERT INTO `users` (`id_role`, `nama`, `username`, `email`, `password`, `status
 (2, 'Budi Santoso', 'ketua', 'ketua@koperasi.local', '$2y$12$HKAwGE2p2u1lhKXuZoy/ZO7C5OvkN6D2nuh2SYMA.kc9Usz7zH.gS', 1),
 (3, 'Sari Dewi', 'sekretaris', 'sekretaris@koperasi.local', '$2y$12$CmdxqKcooHpTZ3a7nS4gUeEpNRp54w3gg6m1fPXbIXocHWAxDbu42', 1),
 (4, 'Ahmad Riyadi', 'bendahara', 'bendahara@koperasi.local', '$2y$12$SYZZNf2oIObiYDFJFr15E.dkSZNDM.hdsCo.w2nlmtFhhv2dmnG3.', 1),
-(5, 'Nina Kusuma', 'kasir', 'kasir@koperasi.local', '$2y$12$ik5hwCPJ.FaUE8O/aJct2..Pl53/M5YvGpGcOodRzMPamMxqiOMGy', 1);
+(5, 'Nina Kusuma', 'kasir', 'kasir@koperasi.local', '$2y$12$ik5hwCPJ.FaUE8O/aJct2..Pl53/M5YvGpGcOodRzMPamMxqiOMGy', 1),
+(6, 'Rina Anggota', 'anggota', 'anggota@koperasi.local', '$2y$12$k.vev0OPy6pLJ8tsqqFdbe.yBKsTFv4ogg7gWBq5.WAEXsIGhq3VW', 1);
 
 -- Profil koperasi default
 INSERT INTO `profil_koperasi` (`nama_koperasi`, `alamat`, `telepon`, `email`, `moto`, `tanggal_berdiri`, `saldo_awal`) VALUES

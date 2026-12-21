@@ -171,6 +171,7 @@
 <?php
 $inlineScript = <<<JS
 (function () {
+    const warna = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
     const DATA   = {$chartTahunan};
     const labels = DATA.map(d => d.label);
     const masuk  = DATA.map(d => d.masuk);
@@ -185,8 +186,8 @@ $inlineScript = <<<JS
                     type: 'bar',
                     label: 'Pemasukan',
                     data: masuk,
-                    backgroundColor: 'rgba(40,167,69,.75)',
-                    borderColor: '#28a745',
+                    backgroundColor: warna('--accent'),
+                    borderColor: warna('--accent'),
                     borderWidth: 1,
                     borderRadius: 5,
                     order: 2,
@@ -195,8 +196,8 @@ $inlineScript = <<<JS
                     type: 'bar',
                     label: 'Pengeluaran',
                     data: keluar,
-                    backgroundColor: 'rgba(220,53,69,.65)',
-                    borderColor: '#dc3545',
+                    backgroundColor: warna('--viz-neutral'),
+                    borderColor: warna('--viz-neutral'),
                     borderWidth: 1,
                     borderRadius: 5,
                     order: 2,
@@ -205,9 +206,9 @@ $inlineScript = <<<JS
                     type: 'line',
                     label: 'Surplus/Defisit',
                     data: surplus,
-                    borderColor: '#0d6efd',
-                    backgroundColor: 'rgba(13,110,253,.1)',
-                    pointBackgroundColor: surplus.map(v => v >= 0 ? '#0d6efd' : '#dc3545'),
+                    borderColor: warna('--text-2'),
+                    backgroundColor: 'transparent',
+                    pointBackgroundColor: surplus.map(v => v >= 0 ? warna('--pos') : warna('--neg')),
                     pointRadius: 4,
                     tension: 0.3,
                     fill: true,
@@ -219,7 +220,7 @@ $inlineScript = <<<JS
             responsive: true,
             maintainAspectRatio: true,
             plugins: {
-                legend: { position: 'top', labels: { usePointStyle: true } },
+                legend: { position: 'top', align: 'end', labels: { usePointStyle: true, pointStyle: 'rectRounded', boxWidth: 8, boxHeight: 8 } },
                 tooltip: {
                     callbacks: {
                         label: ctx => ' ' + ctx.dataset.label + ': Rp ' + parseInt(ctx.raw).toLocaleString('id-ID'),

@@ -174,6 +174,37 @@ function hasRole(string|array $roles): bool
  *
  * @param string|array $roles Role yang diizinkan
  */
+/**
+ * Peran Anggota hanya boleh melihat rekap keuangan (laporan bulanan dan tahunan)
+ * serta mengelola akunnya sendiri. Laporan harian, arus kas, dan buku besar
+ * tidak termasuk karena menampilkan transaksi per anggota beserta keterangannya.
+ */
+const LAPORAN_ANGGOTA = ['bulanan', 'tahunan'];
+
+function isAnggota(): bool
+{
+    return ($_SESSION['user_role'] ?? '') === 'anggota';
+}
+
+/**
+ * Apakah peran Anggota boleh membuka rute ini.
+ *
+ * @param string $controller Segmen pertama URL (mis. laporan, profil, api)
+ * @param array  $segments   Seluruh segmen URL
+ */
+function aksesAnggota(string $controller, array $segments): bool
+{
+    $sub = $segments[1] ?? '';
+    return match ($controller) {
+        'auth', 'login', 'logout', 'verifikasi' => true,
+        'laporan' => in_array($_GET['tipe'] ?? ($sub ?: 'bulanan'), LAPORAN_ANGGOTA, true),
+        'profil'  => in_array($_GET['action'] ?? $sub, ['akun', 'ganti-password'], true),
+        'api'     => in_array($sub, ['notifikasi', 'notifikasi-baca'], true),
+        'kwitansi' => ($_GET['action'] ?? '') === 'verifikasi',
+        default   => false,
+    };
+}
+
 function requireRole(string|array $roles): void
 {
     requireLogin();
