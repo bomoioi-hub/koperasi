@@ -26,10 +26,15 @@
 - [Persyaratan Sistem](#persyaratan-sistem)
 - [Instalasi](#instalasi)
 - [Konfigurasi](#konfigurasi)
+- [Deploy ke Hosting](#deploy-ke-hosting)
 - [Akun Default](#akun-default)
 - [Struktur Folder](#struktur-folder)
+- [Hak Akses Role Anggota](#hak-akses-role-anggota)
 - [Alur Approval](#alur-approval-pengeluaran)
 - [Library yang Digunakan](#library-yang-digunakan)
+- [Panduan Pengembangan](#panduan-pengembangan)
+- [Keamanan](#keamanan)
+- [Riwayat Perubahan](#riwayat-perubahan)
 - [Lisensi](#lisensi)
 
 ---
@@ -59,7 +64,7 @@ Sistem ini dibangun dengan pola **MVC sederhana tanpa framework** menggunakan PH
 
 ### Transaksi Keuangan
 - **Pemasukan**: Simpanan pokok/wajib/sukarela, angsuran, dan lain-lain
-- **Pengeluaran**: Dengan alur approval 3 tingkat (Bendahara → Sekretaris → Ketua)
+- **Pengeluaran**: Disimpan sebagai draf, lalu diajukan dan disetujui 3 tingkat (Bendahara → Sekretaris → Ketua)
 - Nomor dokumen otomatis (TRM-2026-000001 untuk pemasukan, KLR-… untuk pengeluaran, KWT-… untuk kwitansi)
 - Upload bukti pembayaran
 
@@ -71,7 +76,7 @@ Sistem ini dibangun dengan pola **MVC sederhana tanpa framework** menggunakan PH
 - Tanda tangan digital pengurus (Ketua, Sekretaris, Bendahara, Kasir)
 
 ### Laporan Keuangan
-- Laporan Harian, Bulanan, Tahunan
+- Laporan Harian, Bulanan, Tahunan, dan Buku Besar
 - Laporan Arus Kas dengan running balance
 - Laporan per kategori
 - Preview di browser + cetak (Print CSS)
@@ -80,7 +85,7 @@ Sistem ini dibangun dengan pola **MVC sederhana tanpa framework** menggunakan PH
 - Statistik ringkasan keuangan real-time
 - Grafik arus kas 12 bulan dengan bulan berjalan disorot (Chart.js)
 - Surplus/defisit bertanda +/− dan proporsi pemasukan terhadap pengeluaran
-- Notifikasi pengeluaran yang menunggu approval
+- Antrean pengeluaran yang menunggu persetujuan, dengan notifikasi di lonceng navbar
 - Daftar saldo per rekening
 
 ### Master Data
@@ -111,6 +116,8 @@ Sistem ini dibangun dengan pola **MVC sederhana tanpa framework** menggunakan PH
 | <img src="docs/screenshots/dashboard.jpg" alt="Dashboard mode terang"> | <img src="docs/screenshots/dashboard-gelap.jpg" alt="Dashboard mode gelap"> |
 | **Daftar pemasukan** | **Halaman masuk** |
 | <img src="docs/screenshots/pemasukan.jpg" alt="Daftar transaksi pemasukan"> | <img src="docs/screenshots/login.jpg" alt="Halaman masuk"> |
+| **Akun Anggota: rekap bulanan** | |
+| <img src="docs/screenshots/anggota.jpg" alt="Akun Anggota hanya melihat laporan bulanan dan tahunan"> | |
 
 Tangkapan layar memakai data contoh koperasi, bukan data nyata.
 
@@ -122,7 +129,7 @@ Tangkapan layar memakai data contoh koperasi, bukan data nyata.
 |----------|---------|------------|
 | PHP      | 8.0     | 8.2+       |
 | MySQL    | 5.7     | 8.0 / MariaDB 10.5+ |
-| Apache   | 2.4     | 2.4+       |
+| Apache   | 2.4 dengan `mod_rewrite` dan `AllowOverride All` | 2.4+ |
 | RAM      | 256 MB  | 512 MB+    |
 
 **Ekstensi PHP yang diperlukan:**
@@ -202,6 +209,20 @@ http://localhost/koperasi
 
 ---
 
+## Deploy ke Hosting
+
+Langkah berikut berlaku untuk hosting bersama berbasis Apache, termasuk hosting gratis seperti InfinityFree. Nama menu di panel bisa berbeda antar penyedia.
+
+1. **Buat database** lewat panel hosting. Catat host MySQL, nama database, username, dan password yang ditampilkan panel. Di hosting bersama nama database biasanya berawalan akun (mis. `if0_…`), dan pengguna tidak diizinkan membuat database sendiri; installer menyesuaikan dengan itu.
+2. **Unggah semua berkas** ke folder web (mis. `htdocs/`) lewat FTP (FileZilla) atau file manager. Pastikan berkas yang namanya diawali titik ikut terunggah: `.htaccess` di root dan di folder `config/`, `controllers/`, `models/`, `helpers/`, `views/`, `database/`, `logs/`, `reports/`, `uploads/`. Di FileZilla, aktifkan *Server → Force showing hidden files* bila berkas itu tidak terlihat.
+3. **Buka `https://domain-anda/installer/`** dan isi data database dari langkah 1. Installer mengimpor tabel ke database tersebut, menulis `config/config.php`, mengisi `APP_URL` dari alamat yang sedang dibuka, lalu mengunci dirinya.
+4. **Ubah `APP_ENV` menjadi `production`** di `config/config.php` agar pesan error PHP tidak tampil ke pengunjung. Bila situs memakai HTTPS, ubah juga `session.cookie_secure` menjadi `1` di `bootstrap.php`.
+5. **Masuk sebagai `admin`** dan segera ganti password semua akun bawaan.
+
+Untuk memperbarui instalasi yang sudah berjalan, timpa berkas aplikasi kecuali `config/config.php`, `uploads/`, dan `database/backups/`. Perubahan skema (kolom `kode_verifikasi`, role Anggota) diterapkan otomatis saat fitur terkait pertama kali dipakai.
+
+---
+
 ## Konfigurasi
 
 File konfigurasi utama: `config/config.php` (dibuat installer atau disalin dari `config/config.example.php`, dan diabaikan oleh Git)
@@ -216,7 +237,7 @@ define('DB_PASS',    '');
 
 // Aplikasi
 define('APP_URL',    'http://localhost/koperasi');
-define('APP_ENV',    'development');  // Ganti 'production' saat live
+define('APP_ENV',    'development');  // Ganti 'production' saat live (installer tidak mengubahnya)
 
 // Session
 define('SESSION_LIFETIME', 3600);    // Timeout 1 jam
@@ -271,7 +292,7 @@ koperasi/
 │   ├── TerbilangHelper.php  # Konversi angka ke kata
 │   ├── NomorHelper.php      # Auto-increment nomor dokumen
 │   └── AuditHelper.php      # Pencatatan audit trail
-├── installer/               # Installer otomatis
+├── installer/               # Installer otomatis (terkunci oleh installer/.installed)
 ├── logs/                    # Error log aplikasi
 ├── models/
 │   ├── UserModel.php
@@ -287,9 +308,11 @@ koperasi/
 │   ├── kwitansi/            # Tampil & cetak kwitansi
 │   ├── laporan/             # Halaman laporan
 │   └── ...
-├── bootstrap.php            # Loader utama
+├── docs/screenshots/        # Tangkapan layar untuk README
+├── bootstrap.php            # Loader utama; mengarahkan ke installer bila config.php belum ada
 ├── index.php                # Front controller (router)
 ├── .htaccess                # URL rewrite dan proteksi folder
+├── .gitignore               # config.php, backup, log, unggahan
 └── README.md
 ```
 
@@ -310,13 +333,16 @@ Pembatasan diterapkan terpusat di `index.php` (`aksesAnggota()` di `helpers/func
 ## Alur Approval Pengeluaran
 
 ```
-Kasir/Admin        Bendahara           Sekretaris           Ketua
-     │                  │                   │                  │
-  [Buat]──────►[Menunggu Bendahara]──►[Menunggu Sekretaris]──►[Menunggu Ketua]
-     │                  │                   │                  │
-  Draft          Setuju / Tolak      Setuju / Tolak     Setuju → Kwitansi Dibuat
-                                                         Tolak  → Kembali ke Draft
+Kasir/Admin                 Bendahara             Sekretaris             Ketua
+     │                          │                     │                     │
+  [Simpan] → Draft              │                     │                     │
+  [Ajukan] ──────────► Menunggu Bendahara ──► Menunggu Sekretaris ──► Menunggu Ketua
+                         Setuju / Tolak         Setuju / Tolak       Setuju → Disetujui,
+                                                                       saldo dikurangi,
+                                                                       kwitansi dibuat
 ```
+
+Penolakan di tingkat mana pun mengembalikan pengeluaran ke **Draft**, sehingga bisa diperbaiki lalu diajukan ulang. Setiap keputusan tercatat beserta catatannya di riwayat persetujuan.
 
 ---
 
@@ -346,9 +372,14 @@ Seluruh library dimuat dari CDN publik (jsDelivr, Google Fonts). Tanpa koneksi i
 3. Daftarkan route di `index.php` dalam array `$routes`
 4. Tambahkan menu di `views/layouts/header.php`
 
+Catatan:
+- URL bersih seperti `modul/aksi` tidak mengisi `$_GET['action']`. Baca aksi dari `$_GET['action'] ?? ($segments[1] ?? '')`, seperti di `ProfilController` dan `MasterController`; `$segments` disiapkan oleh `index.php`.
+- Aksi `hapus` dan `toggle` otomatis wajib POST bertoken CSRF (penjaga di `index.php`). Tautan `<a href="...action=hapus...">` di view tetap bisa dipakai: `assets/js/app.js` mengirimnya sebagai POST, dengan dialog konfirmasi bila tautan memiliki atribut `data-confirm-delete`.
+- Role Anggota hanya bisa membuka rute yang diizinkan `aksesAnggota()` di `helpers/functions.php`. Modul baru otomatis tertutup bagi Anggota.
+
 ### Menambah Laporan Baru
 
-Tambahkan kondisi baru di `controllers/LaporanController.php` dengan variabel `$segment` yang sesuai, lalu buat view di `views/laporan/namalaporan.php`.
+Tambahkan kondisi baru di `controllers/LaporanController.php` dengan variabel `$segment` yang sesuai, lalu buat view di `views/laporan/namalaporan.php`. Sertakan `<input type="hidden" name="tipe" value="namalaporan">` di form filternya. Bila laporan boleh dilihat Anggota, tambahkan namanya ke `LAPORAN_ANGGOTA`.
 
 ---
 
@@ -364,8 +395,35 @@ Tambahkan kondisi baru di `controllers/LaporanController.php` dengan variabel `$
 - Setiap folder tersebut juga memiliki `.htaccess` sendiri sebagai lapis kedua
 - Folder `uploads/` hanya melayani gambar dan PDF; skrip PHP di dalamnya tidak dijalankan
 - Installer terkunci setelah instalasi selesai (berkas `installer/.installed`)
-- Aksi yang mengubah data (termasuk pengajuan pengeluaran) hanya lewat form POST bertoken CSRF
+- Aksi yang mengubah data hanya lewat POST bertoken CSRF: simpan, pengajuan, persetujuan, serta seluruh aksi `hapus` dan `toggle` (dijaga terpusat di `index.php`)
+- Role Anggota dibatasi terpusat di `index.php`, termasuk untuk permintaan POST dan API
 - QR kwitansi memuat token acak 20 karakter, sehingga keabsahan kwitansi tidak bisa ditebak dari nomor urut. Kwitansi yang dibuat sebelum fitur ini tetap bisa diverifikasi, tetapi halaman verifikasinya hanya menampilkan nomor, tanggal, nominal, dan status
+
+---
+
+## Riwayat Perubahan
+
+### v2.1.0 — Desember 2026
+
+Diuji ujung ke ujung pada Apache 2.4, PHP 8.3, dan MariaDB 10.11, termasuk kondisi hosting bersama (database sudah dibuat, pengguna tanpa hak `CREATE DATABASE`).
+
+**Baru**
+- Role Anggota yang hanya melihat rekap keuangan ([#7](https://github.com/bomoioi-hub/koperasi/pull/7))
+- Token acak pada QR kwitansi ([#6](https://github.com/bomoioi-hub/koperasi/pull/6))
+- Tampilan baru: tema biru, IBM Plex, grafik arus kas, mode gelap yang dirapikan ([#1](https://github.com/bomoioi-hub/koperasi/pull/1), [#2](https://github.com/bomoioi-hub/koperasi/pull/2))
+- `.htaccess` untuk URL bersih dan proteksi folder ([#3](https://github.com/bomoioi-hub/koperasi/pull/3)); `config.php` keluar dari Git ([#4](https://github.com/bomoioi-hub/koperasi/pull/4))
+
+**Diperbaiki**
+- Tidak ada akun bawaan yang bisa login (hash password rusak) ([#5](https://github.com/bomoioi-hub/koperasi/pull/5))
+- Impor database mengabaikan nama database pilihan dan gagal di hosting bersama ([#5](https://github.com/bomoioi-hub/koperasi/pull/5))
+- Setiap pemasukan baru gagal disimpan karena transaksi database bersarang ([#5](https://github.com/bomoioi-hub/koperasi/pull/5))
+- Semua menu selain beranda 404 tanpa `.htaccess`; berkas SQL, konfigurasi, dan backup bisa diunduh; skrip di `uploads/` ikut dijalankan ([#3](https://github.com/bomoioi-hub/koperasi/pull/3))
+- Installer tidak pernah terkunci ([#3](https://github.com/bomoioi-hub/koperasi/pull/3)); kata sandi berisi tanda kutip merusak `config.php` ([#4](https://github.com/bomoioi-hub/koperasi/pull/4))
+- Menu master, profil, dan laporan selalu membuka halaman yang salah ([#5](https://github.com/bomoioi-hub/koperasi/pull/5), [#7](https://github.com/bomoioi-hub/koperasi/pull/7))
+- Notifikasi tidak pernah dimuat dan menghentikan skrip lain ([#5](https://github.com/bomoioi-hub/koperasi/pull/5))
+- Surplus/defisit tanpa tanda; nama bulan berbahasa Inggris ([#1](https://github.com/bomoioi-hub/koperasi/pull/1))
+- Cetak kwitansi dari daftar pengeluaran selalu "tidak ditemukan" ([#6](https://github.com/bomoioi-hub/koperasi/pull/6))
+- Aksi hapus/toggle bisa dipicu lewat tautan tanpa token CSRF; hapus backup selalu gagal (403); satu pustaka CDN yang gagal menghentikan semua skrip halaman
 
 ---
 
@@ -393,5 +451,5 @@ copies or substantial portions of the Software.
 
 <p align="center">
   Dibuat untuk koperasi Indonesia<br>
-  <strong>SiKUAN v2.0</strong> · Open source · Lisensi MIT
+  <strong>SiKUAN v2.1</strong> · Open source · Lisensi MIT
 </p>
