@@ -74,6 +74,17 @@ if ($controllerName === 'verifikasi') {
     $_GET['action'] = 'verifikasi';
 }
 
+// Aksi hapus/toggle mengubah data: wajib POST bertoken CSRF.
+// Tautan di halaman dikirim sebagai POST oleh assets/js/app.js.
+if (isLoggedIn() && in_array($_GET['action'] ?? '', ['hapus', 'toggle'], true)) {
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        setFlash('warning', 'Aksi ini hanya bisa dijalankan dari tombol di halaman.');
+        $kembali = $controllerName . (isset($_GET['modul']) ? '?modul=' . urlencode((string)$_GET['modul']) : '');
+        redirect($kembali ?: 'dashboard');
+    }
+    SecurityHelper::verifyCsrf();
+}
+
 // Peran Anggota: hanya rekap keuangan dan akun sendiri
 if (isLoggedIn() && isAnggota() && !aksesAnggota($controllerName, $segments)) {
     if ($controllerName === 'api') {

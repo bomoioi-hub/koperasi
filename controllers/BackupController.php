@@ -112,7 +112,7 @@ if ($action === 'list') {
 
     if (file_put_contents($filePath, $sqlContent) !== false) {
         AuditHelper::log('backup', 'database', null, null, ['file' => $namaFile], "Backup database berhasil: {$namaFile}");
-        setFlash('success', "Backup berhasil dibuat: <strong>{$namaFile}</strong>");
+        setFlash('success', "Backup berhasil dibuat: {$namaFile}");
     } else {
         setFlash('danger', 'Gagal membuat file backup. Periksa permission folder database/backups/.');
     }
@@ -154,7 +154,7 @@ if ($action === 'list') {
     if (file_exists($filePath) && pathinfo($namaFile, PATHINFO_EXTENSION) === 'sql') {
         unlink($filePath);
         AuditHelper::log('hapus', 'backup', null, null, ['file' => $namaFile]);
-        setFlash('success', "File backup <strong>{$namaFile}</strong> berhasil dihapus.");
+        setFlash('success', "File backup {$namaFile} berhasil dihapus.");
     } else {
         setFlash('danger', 'File tidak ditemukan atau format tidak valid.');
     }

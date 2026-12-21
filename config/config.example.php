@@ -28,7 +28,7 @@ define('DB_CHARSET', 'utf8mb4');
 // ============================================================
 define('APP_NAME',      'SiKUAN');
 define('APP_FULL_NAME', 'Sistem Informasi Keuangan Koperasi');
-define('APP_VERSION',   '2.0.0');
+define('APP_VERSION',   '2.1.0');
 define('APP_URL',       'http://localhost/koperasi');  // <-- GANTI SESUAI PATH ANDA
 define('APP_ENV',       'development');  // Ganti ke 'production' saat deploy ke server
 

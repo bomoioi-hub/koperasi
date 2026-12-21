@@ -74,6 +74,13 @@ class SecurityHelper
      */
     public static function verifyCsrf(): void
     {
+        // Sudah diverifikasi pada permintaan ini (mis. oleh penjaga di index.php):
+        // jangan periksa ulang, karena token baru sudah dibuat setelah pemeriksaan pertama
+        static $terverifikasi = false;
+        if ($terverifikasi) {
+            return;
+        }
+
         $token = $_POST['csrf_token'] ?? '';
         if (!self::validateCsrfToken($token)) {
             http_response_code(403);
@@ -81,6 +88,7 @@ class SecurityHelper
         }
         // Regenerasi token setelah digunakan
         self::generateCsrfToken();
+        $terverifikasi = true;
     }
 
     /**

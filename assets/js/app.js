@@ -115,28 +115,50 @@ function initDataTables() {
 // ============================================================
 // KONFIRMASI HAPUS — SweetAlert2
 // ============================================================
-function initDeleteConfirm() {
-    document.querySelectorAll('[data-confirm-delete]').forEach(btn => {
-        btn.addEventListener('click', function(e) {
-            e.preventDefault();
-            const target  = this.getAttribute('href') || this.getAttribute('data-url');
-            const itemName = this.getAttribute('data-confirm-delete') || 'data ini';
+/** Kirim aksi sebagai POST bertoken CSRF (aksi hapus/toggle ditolak bila lewat GET) */
+function kirimPost(url) {
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = url;
+    const token = document.createElement('input');
+    token.type  = 'hidden';
+    token.name  = 'csrf_token';
+    token.value = CSRF_TOKEN;
+    form.appendChild(token);
+    document.body.appendChild(form);
+    form.submit();
+}
 
-            Swal.fire({
-                title            : 'Konfirmasi Hapus',
-                html             : `Apakah Anda yakin ingin menghapus <strong>${itemName}</strong>?<br>Tindakan ini tidak dapat dibatalkan.`,
-                icon             : 'warning',
-                showCancelButton : true,
-                confirmButtonColor: '#dc3545',
-                cancelButtonColor : '#6c757d',
-                confirmButtonText : '<i class="bi bi-trash3"></i> Ya, Hapus',
-                cancelButtonText  : 'Batal',
-                reverseButtons   : true,
-            }).then(result => {
-                if (result.isConfirmed) {
-                    window.location.href = target;
-                }
-            });
+function initDeleteConfirm() {
+    // Delegasi: tetap bekerja untuk baris tabel yang digambar ulang DataTables
+    document.addEventListener('click', e => {
+        const el = e.target.closest('[data-confirm-delete], a[href*="action=hapus"], a[href*="action=toggle"]');
+        if (!el) return;
+        const target = el.getAttribute('href') || el.getAttribute('data-url');
+        if (!target || target === '#') return;
+        e.preventDefault();
+
+        if (!el.hasAttribute('data-confirm-delete') || typeof Swal === 'undefined') {
+            if (!el.hasAttribute('data-confirm-delete') || confirm('Hapus data ini? Tindakan ini tidak dapat dibatalkan.')) {
+                kirimPost(target);
+            }
+            return;
+        }
+
+        const itemName = escapeHtml(el.getAttribute('data-confirm-delete') || 'data ini');
+        const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+        Swal.fire({
+            title             : 'Konfirmasi hapus',
+            html              : `Yakin ingin menghapus <strong>${itemName}</strong>? Tindakan ini tidak dapat dibatalkan.`,
+            icon              : 'warning',
+            showCancelButton  : true,
+            confirmButtonColor: css('--neg') || '#c2453d',
+            cancelButtonColor : css('--text-3') || '#687384',
+            confirmButtonText : 'Ya, hapus',
+            cancelButtonText  : 'Batal',
+            reverseButtons    : true,
+        }).then(result => {
+            if (result.isConfirmed) kirimPost(target);
         });
     });
 }
@@ -268,24 +290,24 @@ function initAjaxGlobal() {
 // INISIALISASI UTAMA saat DOM siap
 // ============================================================
 document.addEventListener('DOMContentLoaded', () => {
-    initSidebar();
-    initDarkMode();
-    initDataTables();
-    initDeleteConfirm();
-    initFlashMessages();
-    initRupiahInputs();
-    initNotifikasi();
-    initAjaxGlobal();
-
-    // Aktifkan semua Bootstrap tooltip
-    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
-        new bootstrap.Tooltip(el, { trigger: 'hover' });
+    // Setiap langkah berdiri sendiri: bila satu pustaka CDN gagal dimuat,
+    // fitur lain (tombol hapus, notifikasi, sidebar) tetap berjalan
+    [initSidebar, initDarkMode, initDataTables, initDeleteConfirm, initFlashMessages,
+     initRupiahInputs, initNotifikasi, initAjaxGlobal].forEach(fn => {
+        try { fn(); } catch (err) { console.error('[SiKUAN] ' + fn.name + ':', err); }
     });
 
-    // Aktifkan semua Bootstrap popover
-    document.querySelectorAll('[data-bs-toggle="popover"]').forEach(el => {
-        new bootstrap.Popover(el);
-    });
+    if (typeof bootstrap !== 'undefined') {
+        // Aktifkan semua Bootstrap tooltip
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+            new bootstrap.Tooltip(el, { trigger: 'hover' });
+        });
+
+        // Aktifkan semua Bootstrap popover
+        document.querySelectorAll('[data-bs-toggle="popover"]').forEach(el => {
+            new bootstrap.Popover(el);
+        });
+    }
 });
 
 // Ekspor fungsi utilitas agar bisa dipanggil dari halaman lain

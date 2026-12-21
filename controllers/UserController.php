@@ -149,7 +149,7 @@ if ($action === 'list') {
             }
 
             AuditHelper::log('tambah', 'users', (string)$newId, null, $data, "Pengguna baru: {$username}");
-            setFlash('success', "Pengguna <strong>{$nama}</strong> berhasil ditambahkan.");
+            setFlash('success', "Pengguna {$nama} berhasil ditambahkan.");
         }
     } catch (Throwable $e) {
         error_log('[UserController] ' . $e->getMessage());
@@ -194,7 +194,7 @@ if ($action === 'list') {
 
     $userModel->resetPassword($id, $newPassword);
     AuditHelper::log('edit', 'users', (string)$id, null, null, "Reset password untuk: {$user['username']}");
-    setFlash('success', "Password pengguna <strong>{$user['nama']}</strong> berhasil direset.");
+    setFlash('success', "Password pengguna {$user['nama']} berhasil direset.");
     redirect('users');
 
 // ============================================================
@@ -222,7 +222,7 @@ if ($action === 'list') {
         setFlash('warning', "Pengguna tidak dapat dihapus karena memiliki riwayat transaksi. Status diubah menjadi Nonaktif.");
     } else {
         $userModel->delete($id);
-        setFlash('success', "Pengguna <strong>{$user['nama']}</strong> berhasil dihapus.");
+        setFlash('success', "Pengguna {$user['nama']} berhasil dihapus.");
     }
 
     AuditHelper::log('hapus', 'users', (string)$id, $user, null, "Hapus/nonaktif user: {$user['username']}");
