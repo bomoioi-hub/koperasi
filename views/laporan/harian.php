@@ -4,12 +4,10 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-calendar-day-fill me-2 text-info"></i>Laporan Harian
-        </h4>
-        <p class="text-muted mb-0 small"><?= tanggalIndonesia($tanggal) ?></p>
+        <h1 class="page-title">Laporan harian</h1>
+        <p class="page-sub"><?= tanggalIndonesia($tanggal) ?></p>
     </div>
     <div class="d-flex gap-2 no-print">
         <button onclick="window.print()" class="btn btn-sm btn-outline-secondary">
@@ -25,7 +23,7 @@
             <input type="hidden" name="tipe" value="harian">
             <div class="row g-2 align-items-end">
                 <div class="col-md-3">
-                    <label class="form-label small">Pilih Tanggal</label>
+                    <label class="form-label small">Pilih tanggal</label>
                     <input type="date" name="tanggal" class="form-control form-control-sm"
                            value="<?= e($tanggal) ?>">
                 </div>
@@ -41,7 +39,7 @@
                         <i class="bi bi-chevron-left"></i> Kemarin
                     </a>
                     <a href="<?= url('laporan?tipe=harian&tanggal=' . date('Y-m-d')) ?>"
-                       class="btn btn-sm btn-outline-primary">Hari Ini</a>
+                       class="btn btn-sm btn-outline-primary">Hari ini</a>
                     <a href="<?= url('laporan?tipe=harian&tanggal=' . date('Y-m-d', strtotime($tanggal . ' +1 day'))) ?>"
                        class="btn btn-sm btn-outline-secondary">
                         Besok <i class="bi bi-chevron-right"></i>
@@ -64,23 +62,20 @@
 <div class="row g-3 mb-4">
     <div class="col-md-4">
         <div class="stat-card stat-pemasukan">
-            <div class="stat-icon"><i class="bi bi-arrow-down-circle"></i></div>
+            <div class="stat-label">Total pemasukan (<?= count($pemasukan) ?> transaksi)</div>
             <div class="stat-value"><?= rupiahFormat($totalMasuk) ?></div>
-            <div class="stat-label">Total Pemasukan (<?= count($pemasukan) ?> transaksi)</div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="stat-card stat-pengeluaran">
-            <div class="stat-icon"><i class="bi bi-arrow-up-circle"></i></div>
+            <div class="stat-label">Total pengeluaran (<?= count($pengeluaran) ?> transaksi)</div>
             <div class="stat-value"><?= rupiahFormat($totalKeluar) ?></div>
-            <div class="stat-label">Total Pengeluaran (<?= count($pengeluaran) ?> transaksi)</div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="stat-card stat-saldo">
-            <div class="stat-icon"><i class="bi bi-wallet2"></i></div>
+            <div class="stat-label">Saldo akhir kas</div>
             <div class="stat-value"><?= rupiahFormat((float)$saldoAkhir) ?></div>
-            <div class="stat-label">Saldo Akhir Kas</div>
         </div>
     </div>
 </div>
@@ -89,15 +84,14 @@
     <!-- Tabel Pemasukan -->
     <div class="col-lg-6">
         <div class="card h-100">
-            <div class="card-header bg-success text-white">
-                <i class="bi bi-arrow-down-circle-fill me-2"></i>
+            <div class="card-header">
                 Pemasukan — <?= count($pemasukan) ?> transaksi
             </div>
             <div class="card-body p-0">
                 <table class="table table-sm mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th>No. Transaksi</th>
+                            <th>No. transaksi</th>
                             <th>Kategori</th>
                             <th>Anggota</th>
                             <th class="text-end">Nominal</th>
@@ -121,7 +115,7 @@
                     </tbody>
                     <tfoot class="table-success fw-bold">
                         <tr>
-                            <td colspan="3">TOTAL</td>
+                            <td colspan="3">Total</td>
                             <td class="text-end"><?= rupiahFormat($totalMasuk) ?></td>
                         </tr>
                     </tfoot>
@@ -133,15 +127,14 @@
     <!-- Tabel Pengeluaran -->
     <div class="col-lg-6">
         <div class="card h-100">
-            <div class="card-header bg-danger text-white">
-                <i class="bi bi-arrow-up-circle-fill me-2"></i>
+            <div class="card-header">
                 Pengeluaran — <?= count($pengeluaran) ?> transaksi
             </div>
             <div class="card-body p-0">
                 <table class="table table-sm mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th>No. Pengeluaran</th>
+                            <th>No. pengeluaran</th>
                             <th>Kategori</th>
                             <th>Tujuan</th>
                             <th class="text-end">Nominal</th>
@@ -165,7 +158,7 @@
                     </tbody>
                     <tfoot class="table-danger fw-bold">
                         <tr>
-                            <td colspan="3">TOTAL</td>
+                            <td colspan="3">Total</td>
                             <td class="text-end"><?= rupiahFormat($totalKeluar) ?></td>
                         </tr>
                     </tfoot>
@@ -190,7 +183,7 @@
                         <td class="text-end fw-semibold text-danger">(<?= rupiahFormat($totalKeluar) ?>)</td>
                     </tr>
                     <tr class="border-top">
-                        <td class="fw-bold">Surplus / Defisit Hari Ini</td>
+                        <td class="fw-bold">Surplus/defisit hari ini</td>
                         <?php $surplus = $totalMasuk - $totalKeluar; ?>
                         <td class="text-end fw-bold <?= $surplus >= 0 ? 'text-primary' : 'text-danger' ?>">
                             <?= rupiahFormat(abs($surplus)) ?>

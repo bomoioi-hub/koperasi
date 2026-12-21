@@ -107,7 +107,7 @@ if ($segment === 'harian' || empty($segment)) {
     $totalMasuk  = array_sum(array_column($pemasukanPerKategori,  'total'));
     $totalKeluar = array_sum(array_column($pengeluaranPerKategori,'total'));
 
-    $pageTitle   = 'Laporan Bulanan — ' . date('F Y', mktime(0,0,0,(int)$bln,1,(int)$tahun));
+    $pageTitle   = 'Laporan Bulanan — ' . namaBulan((int)$bln) . ' ' . (int)$tahun;
     $activePage  = 'laporan';
     $breadcrumbs = [
         ['label' => 'Laporan', 'url' => 'laporan/bulanan'],
@@ -208,7 +208,7 @@ if ($segment === 'harian' || empty($segment)) {
         )['t'];
         $rekapBulanan[] = [
             'bulan'   => $m,
-            'label'   => date('F', mktime(0,0,0,$m,1,$tahun)),
+            'label'   => namaBulan((int)$m),
             'masuk'   => (float)$masuk,
             'keluar'  => (float)$keluar,
             'surplus' => (float)$masuk - (float)$keluar,

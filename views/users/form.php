@@ -5,12 +5,9 @@
 $isEdit = !empty($user);
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-person-<?= $isEdit ? 'gear' : 'plus-fill' ?> me-2 text-primary"></i>
-            <?= $isEdit ? 'Edit Pengguna' : 'Tambah Pengguna Baru' ?>
-        </h4>
+        <h1 class="page-title"><?= $isEdit ? 'Edit pengguna' : 'Tambah pengguna baru' ?></h1>
     </div>
     <a href="<?= url('users') ?>" class="btn btn-sm btn-outline-secondary">
         <i class="bi bi-arrow-left me-1"></i>Kembali
@@ -23,7 +20,7 @@ $isEdit = !empty($user);
     <div class="col-lg-8">
         <!-- Form Data Pengguna -->
         <div class="card mb-4">
-            <div class="card-header"><i class="bi bi-person-lines-fill me-2"></i>Data Pengguna</div>
+            <div class="card-header">Data pengguna</div>
             <div class="card-body">
                 <form method="POST"
                       action="<?= url('users?action=save' . ($isEdit ? '&id=' . $user['id'] : '')) ?>"
@@ -32,7 +29,7 @@ $isEdit = !empty($user);
 
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                            <label class="form-label">Nama lengkap <span class="text-danger">*</span></label>
                             <input type="text" name="nama" class="form-control" required
                                    value="<?= e($user['nama'] ?? '') ?>">
                         </div>
@@ -46,7 +43,7 @@ $isEdit = !empty($user);
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Role / Jabatan <span class="text-danger">*</span></label>
+                            <label class="form-label">Role / jabatan <span class="text-danger">*</span></label>
                             <select name="id_role" class="form-select" required>
                                 <option value="">— Pilih Role —</option>
                                 <?php foreach ($daftarRoles as $r): ?>
@@ -67,12 +64,12 @@ $isEdit = !empty($user);
                                    value="<?= e($user['email'] ?? '') ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">No. Identitas (NIP/NIK)</label>
+                            <label class="form-label">No. identitas (NIP/NIK)</label>
                             <input type="text" name="no_identitas" class="form-control"
                                    value="<?= e($user['no_identitas'] ?? '') ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">No. Telepon</label>
+                            <label class="form-label">No. telepon</label>
                             <input type="text" name="telepon" class="form-control"
                                    value="<?= e($user['telepon'] ?? '') ?>">
                         </div>
@@ -85,7 +82,7 @@ $isEdit = !empty($user);
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Foto Profil</label>
+                            <label class="form-label">Foto profil</label>
                             <input type="file" name="foto" class="form-control form-control-sm"
                                    accept="image/jpeg,image/png">
                             <?php if ($isEdit && !empty($user['foto'])): ?>
@@ -112,7 +109,7 @@ $isEdit = !empty($user);
                                    placeholder="<?= $isEdit ? 'Kosongkan jika tidak mengubah' : 'Min. 8 karakter' ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label small">Konfirmasi Password</label>
+                            <label class="form-label small">Konfirmasi password</label>
                             <input type="password" name="password_konfirm" class="form-control"
                                    autocomplete="new-password"
                                    placeholder="Ulangi password">
@@ -123,7 +120,7 @@ $isEdit = !empty($user);
                     <div class="d-flex gap-2 justify-content-end">
                         <a href="<?= url('users') ?>" class="btn btn-outline-secondary">Batal</a>
                         <button type="submit" class="btn btn-primary px-4">
-                            <i class="bi bi-check-circle-fill me-1"></i>
+                            <i class="bi bi-check-circle me-1"></i>
                             <?= $isEdit ? 'Simpan Perubahan' : 'Tambah Pengguna' ?>
                         </button>
                     </div>
@@ -135,9 +132,9 @@ $isEdit = !empty($user);
     <!-- Panel Reset Password (hanya saat edit) -->
     <?php if ($isEdit): ?>
     <div class="col-lg-4">
-        <div class="card border-warning mb-4">
-            <div class="card-header bg-warning bg-opacity-10">
-                <i class="bi bi-key-fill me-2 text-warning"></i>Reset Password
+        <div class="card mb-4">
+            <div class="card-header">
+                Reset password
             </div>
             <div class="card-body">
                 <p class="small text-muted">
@@ -149,12 +146,12 @@ $isEdit = !empty($user);
                       onsubmit="return confirm('Reset password pengguna ini?')">
                     <?= SecurityHelper::csrfField() ?>
                     <div class="mb-3">
-                        <label class="form-label small">Password Baru</label>
+                        <label class="form-label small">Password baru</label>
                         <input type="password" name="new_password" class="form-control form-control-sm"
                                required minlength="8" placeholder="Min. 8 karakter">
                     </div>
                     <button type="submit" class="btn btn-warning btn-sm w-100">
-                        <i class="bi bi-arrow-repeat me-1"></i>Reset Password
+                        <i class="bi bi-arrow-repeat me-1"></i>Reset password
                     </button>
                 </form>
             </div>

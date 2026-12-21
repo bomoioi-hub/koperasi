@@ -4,13 +4,13 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1"><i class="bi bi-building-fill me-2 text-secondary"></i>Unit Usaha</h4>
-        <p class="text-muted mb-0 small">Unit-unit usaha yang dikelola koperasi.</p>
+        <h1 class="page-title">Unit usaha</h1>
+        <p class="page-sub">Unit-unit usaha yang dikelola koperasi.</p>
     </div>
     <a href="<?= url('master?modul=unit&action=form') ?>" class="btn btn-secondary">
-        <i class="bi bi-plus-lg me-1"></i>Tambah Unit Usaha
+        <i class="bi bi-plus-lg me-1"></i>Tambah unit usaha
     </a>
 </div>
 
@@ -22,15 +22,15 @@
         <div class="d-flex gap-2 flex-wrap">
             <a href="<?= url('master?modul=kategori') ?>" class="btn btn-sm btn-outline-secondary"><i class="bi bi-tags me-1"></i>Kategori</a>
             <a href="<?= url('master?modul=rekening') ?>" class="btn btn-sm btn-outline-secondary"><i class="bi bi-wallet2 me-1"></i>Rekening</a>
-            <a href="<?= url('master?modul=sumber') ?>" class="btn btn-sm btn-outline-secondary"><i class="bi bi-layers me-1"></i>Sumber Dana</a>
-            <a href="<?= url('master?modul=unit') ?>" class="btn btn-sm btn-secondary"><i class="bi bi-building me-1"></i>Unit Usaha</a>
-            <?php if (hasRole('admin')): ?><a href="<?= url('master?modul=pengaturan') ?>" class="btn btn-sm btn-outline-secondary ms-auto"><i class="bi bi-gear-fill me-1"></i>Pengaturan</a><?php endif; ?>
+            <a href="<?= url('master?modul=sumber') ?>" class="btn btn-sm btn-outline-secondary"><i class="bi bi-layers me-1"></i>Sumber dana</a>
+            <a href="<?= url('master?modul=unit') ?>" class="btn btn-sm btn-secondary"><i class="bi bi-building me-1"></i>Unit usaha</a>
+            <?php if (hasRole('admin')): ?><a href="<?= url('master?modul=pengaturan') ?>" class="btn btn-sm btn-outline-secondary ms-auto"><i class="bi bi-gear me-1"></i>Pengaturan</a><?php endif; ?>
         </div>
     </div>
 </div>
 
 <div class="card">
-    <div class="card-header"><i class="bi bi-table me-2"></i>Daftar Unit Usaha (<?= count($unitUsahas) ?>)</div>
+    <div class="card-header">Daftar unit usaha (<?= count($unitUsahas) ?>)</div>
     <div class="card-body p-0">
         <div class="table-responsive">
             <table class="table table-sm table-hover dt-table mb-0">
@@ -38,8 +38,8 @@
                     <tr>
                         <th>#</th>
                         <th>Kode</th>
-                        <th>Nama Unit Usaha</th>
-                        <th>Penanggung Jawab</th>
+                        <th>Nama unit usaha</th>
+                        <th>Penanggung jawab</th>
                         <th>Deskripsi</th>
                         <th>Status</th>
                         <th class="text-center">Aksi</th>
@@ -60,11 +60,11 @@
                     <td class="text-center">
                         <div class="btn-group btn-group-sm">
                             <a href="<?= url('master?modul=unit&action=form&id=' . $u['id']) ?>"
-                               class="btn btn-outline-warning"><i class="bi bi-pencil-fill"></i></a>
+                               class="btn btn-outline-warning"><i class="bi bi-pencil"></i></a>
                             <a href="<?= url('master?modul=unit&action=hapus&id=' . $u['id']) ?>"
                                class="btn btn-outline-danger"
                                data-confirm-delete="<?= e($u['nama']) ?>">
-                                <i class="bi bi-trash3-fill"></i></a>
+                                <i class="bi bi-trash3"></i></a>
                         </div>
                     </td>
                 </tr>

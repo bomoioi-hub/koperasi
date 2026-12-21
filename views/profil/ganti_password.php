@@ -4,10 +4,10 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1"><i class="bi bi-key-fill me-2 text-warning"></i>Ganti Password</h4>
-        <p class="text-muted mb-0 small">Perbarui password akun Anda secara berkala untuk keamanan.</p>
+        <h1 class="page-title">Ganti password</h1>
+        <p class="page-sub">Perbarui password akun Anda secara berkala untuk keamanan.</p>
     </div>
 </div>
 
@@ -17,30 +17,30 @@
     <div class="col-lg-5">
         <div class="card">
             <div class="card-header">
-                <i class="bi bi-shield-lock-fill me-2 text-warning"></i>Formulir Ganti Password
+                Formulir ganti password
             </div>
             <div class="card-body">
                 <form method="POST" action="<?= url('profil?action=ganti-password') ?>" id="formGantiPass">
                     <?= SecurityHelper::csrfField() ?>
 
                     <div class="mb-3">
-                        <label class="form-label">Password Lama <span class="text-danger">*</span></label>
+                        <label class="form-label">Password lama <span class="text-danger">*</span></label>
                         <div class="input-group">
                             <input type="password" name="password_lama" id="passLama"
                                    class="form-control" required>
                             <button type="button" class="btn btn-outline-secondary toggle-vis" data-target="passLama">
-                                <i class="bi bi-eye-fill"></i>
+                                <i class="bi bi-eye"></i>
                             </button>
                         </div>
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label">Password Baru <span class="text-danger">*</span></label>
+                        <label class="form-label">Password baru <span class="text-danger">*</span></label>
                         <div class="input-group">
                             <input type="password" name="password_baru" id="passBaru"
                                    class="form-control" required minlength="8">
                             <button type="button" class="btn btn-outline-secondary toggle-vis" data-target="passBaru">
-                                <i class="bi bi-eye-fill"></i>
+                                <i class="bi bi-eye"></i>
                             </button>
                         </div>
 
@@ -55,31 +55,31 @@
                         <!-- Checklist syarat -->
                         <div class="mt-2" id="passwordChecks">
                             <div class="small d-flex gap-2 mb-1" id="chkLen">
-                                <i class="bi bi-x-circle-fill text-danger"></i> Minimal 8 karakter
+                                <i class="bi bi-x-circle"></i> Minimal 8 karakter
                             </div>
                             <div class="small d-flex gap-2 mb-1" id="chkUpper">
-                                <i class="bi bi-x-circle-fill text-danger"></i> Mengandung huruf kapital
+                                <i class="bi bi-x-circle"></i> Mengandung huruf kapital
                             </div>
                             <div class="small d-flex gap-2 mb-1" id="chkNum">
-                                <i class="bi bi-x-circle-fill text-danger"></i> Mengandung angka
+                                <i class="bi bi-x-circle"></i> Mengandung angka
                             </div>
                         </div>
                     </div>
 
                     <div class="mb-4">
-                        <label class="form-label">Konfirmasi Password Baru <span class="text-danger">*</span></label>
+                        <label class="form-label">Konfirmasi password baru <span class="text-danger">*</span></label>
                         <div class="input-group">
                             <input type="password" name="password_konfirm" id="passKonfirm"
                                    class="form-control" required>
                             <button type="button" class="btn btn-outline-secondary toggle-vis" data-target="passKonfirm">
-                                <i class="bi bi-eye-fill"></i>
+                                <i class="bi bi-eye"></i>
                             </button>
                         </div>
                         <small id="matchMsg" class="mt-1 d-block"></small>
                     </div>
 
                     <button type="submit" class="btn btn-warning w-100 fw-semibold" id="btnGanti">
-                        <i class="bi bi-shield-check me-2"></i>Ubah Password
+                        <i class="bi bi-shield-check me-2"></i>Ubah password
                     </button>
                 </form>
             </div>
@@ -88,7 +88,7 @@
         <!-- Tips Keamanan -->
         <div class="card mt-3 border-info">
             <div class="card-body small text-muted">
-                <div class="fw-semibold text-info mb-2"><i class="bi bi-lightbulb-fill me-1"></i>Tips Keamanan Password</div>
+                <div class="fw-semibold text-info mb-2"><i class="bi bi-lightbulb me-1"></i>Tips Keamanan Password</div>
                 <p class="mb-1">Gunakan kombinasi huruf kapital, huruf kecil, angka, dan simbol.</p>
                 <p class="mb-1">Jangan gunakan tanggal lahir, nama, atau kata mudah ditebak.</p>
                 <p class="mb-0">Ganti password minimal setiap 3 bulan sekali.</p>

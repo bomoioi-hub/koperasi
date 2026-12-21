@@ -4,12 +4,10 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-cloud-arrow-up-fill me-2 text-primary"></i>Backup &amp; Restore
-        </h4>
-        <p class="text-muted mb-0 small">Kelola backup database sistem koperasi</p>
+        <h1 class="page-title">Backup &amp; restore</h1>
+        <p class="page-sub">Kelola backup database sistem koperasi</p>
     </div>
 </div>
 
@@ -18,9 +16,9 @@
 <div class="row g-4">
     <!-- Panel Buat Backup -->
     <div class="col-lg-4">
-        <div class="card border-primary h-100">
-            <div class="card-header bg-primary text-white">
-                <i class="bi bi-database-fill-add me-2"></i>Buat Backup Baru
+        <div class="card h-100">
+            <div class="card-header">
+                Buat backup baru
             </div>
             <div class="card-body">
                 <p class="text-muted small">
@@ -31,7 +29,7 @@
                     <?= SecurityHelper::csrfField() ?>
                     <button type="submit" class="btn btn-primary w-100"
                             onclick="return confirm('Buat backup database sekarang?')">
-                        <i class="bi bi-cloud-download-fill me-2"></i>Buat Backup Sekarang
+                        <i class="bi bi-cloud-download me-2"></i>Buat backup sekarang
                     </button>
                 </form>
                 <div class="mt-3 p-2 bg-light rounded small text-muted">
@@ -44,15 +42,14 @@
 
     <!-- Panel Restore -->
     <div class="col-lg-8">
-        <div class="card border-warning h-100">
-            <div class="card-header bg-warning bg-opacity-20">
-                <i class="bi bi-cloud-arrow-up me-2 text-warning"></i>
-                <strong>Restore Database</strong>
+        <div class="card h-100">
+            <div class="card-header">
+                <strong>Restore database</strong>
                 <span class="badge bg-danger ms-2">Hati-hati!</span>
             </div>
             <div class="card-body">
                 <div class="alert alert-danger small">
-                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <i class="bi bi-exclamation-triangle me-2"></i>
                     <strong>Peringatan:</strong> Restore akan <strong>menimpa seluruh data yang ada</strong>.
                     Pastikan Anda sudah membuat backup terbaru sebelum melakukan restore.
                 </div>
@@ -63,7 +60,7 @@
                     <?= SecurityHelper::csrfField() ?>
 
                     <div class="mb-3">
-                        <label class="form-label fw-semibold small">Pilih File Backup Tersimpan</label>
+                        <label class="form-label fw-semibold small">Pilih file backup tersimpan</label>
                         <select name="file_existing" class="form-select form-select-sm">
                             <option value="">— Pilih dari daftar backup —</option>
                             <?php foreach ($daftarBackup as $b): ?>
@@ -77,14 +74,14 @@
                     <div class="text-center small text-muted my-2">— atau —</div>
 
                     <div class="mb-3">
-                        <label class="form-label fw-semibold small">Upload File SQL</label>
+                        <label class="form-label fw-semibold small">Upload file SQL</label>
                         <input type="file" name="file_restore" class="form-control form-control-sm"
                                accept=".sql">
                         <div class="form-text">Format: .sql, maksimal 50MB</div>
                     </div>
 
                     <button type="submit" class="btn btn-warning w-100">
-                        <i class="bi bi-arrow-clockwise me-2"></i>Restore Database
+                        <i class="bi bi-arrow-clockwise me-2"></i>Restore database
                     </button>
                 </form>
             </div>
@@ -95,7 +92,7 @@
 <!-- Daftar File Backup -->
 <div class="card mt-4">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <span><i class="bi bi-archive-fill me-2"></i>File Backup Tersimpan (<?= count($daftarBackup) ?>)</span>
+        <span>File backup tersimpan (<?= count($daftarBackup) ?>)</span>
     </div>
     <div class="card-body p-0">
         <?php if (empty($daftarBackup)): ?>
@@ -109,9 +106,9 @@
                 <thead class="table-light">
                     <tr>
                         <th>#</th>
-                        <th>Nama File</th>
+                        <th>Nama file</th>
                         <th>Ukuran</th>
-                        <th>Tanggal Dibuat</th>
+                        <th>Tanggal dibuat</th>
                         <th class="text-center">Aksi</th>
                     </tr>
                 </thead>
@@ -132,7 +129,7 @@
                                    class="btn btn-outline-danger"
                                    data-confirm-delete="backup <?= e($b['nama']) ?>"
                                    title="Hapus">
-                                    <i class="bi bi-trash3-fill"></i>
+                                    <i class="bi bi-trash3"></i>
                                 </a>
                             </div>
                         </td>

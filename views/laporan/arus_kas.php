@@ -6,12 +6,10 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-arrow-left-right me-2 text-primary"></i>Laporan Arus Kas
-        </h4>
-        <p class="text-muted mb-0 small">
+        <h1 class="page-title">Laporan arus kas</h1>
+        <p class="page-sub">
             Periode: <?= tanggalIndonesia($dari) ?> s/d <?= tanggalIndonesia($sampai) ?>
         </p>
     </div>
@@ -33,12 +31,12 @@
             <input type="hidden" name="tipe" value="arus-kas">
             <div class="row g-2 align-items-end">
                 <div class="col-md-4">
-                    <label class="form-label small">Dari Tanggal</label>
+                    <label class="form-label small">Dari tanggal</label>
                     <input type="date" name="dari" class="form-control form-control-sm"
                            value="<?= e($dari) ?>">
                 </div>
                 <div class="col-md-4">
-                    <label class="form-label small">Sampai Tanggal</label>
+                    <label class="form-label small">Sampai tanggal</label>
                     <input type="date" name="sampai" class="form-control form-control-sm"
                            value="<?= e($sampai) ?>">
                 </div>
@@ -56,31 +54,31 @@
 <div class="row g-3 mb-4">
     <div class="col-md-3">
         <div class="card border-0 bg-light">
-            <div class="card-body text-center py-3">
+            <div class="card-body stat-body">
                 <div class="small text-muted">Saldo Awal</div>
                 <div class="fw-bold"><?= rupiahFormat((float)$saldoAwal) ?></div>
             </div>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card border-success">
-            <div class="card-body text-center py-3">
+        <div class="card">
+            <div class="card-body stat-body">
                 <div class="small text-muted">Total Pemasukan</div>
                 <div class="fw-bold text-success"><?= rupiahFormat($totalMasuk) ?></div>
             </div>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card border-danger">
-            <div class="card-body text-center py-3">
+        <div class="card">
+            <div class="card-body stat-body">
                 <div class="small text-muted">Total Pengeluaran</div>
                 <div class="fw-bold text-danger"><?= rupiahFormat($totalKeluar) ?></div>
             </div>
         </div>
     </div>
     <div class="col-md-3">
-        <div class="card border-primary">
-            <div class="card-body text-center py-3">
+        <div class="card">
+            <div class="card-body stat-body">
                 <div class="small text-muted">Saldo Akhir</div>
                 <div class="fw-bold text-primary"><?= rupiahFormat($saldoAkhir) ?></div>
             </div>
@@ -101,8 +99,7 @@
 <!-- Tabel Arus Kas -->
 <div class="card">
     <div class="card-header">
-        <i class="bi bi-table me-2"></i>
-        Detail Arus Kas (<?= count($arusKas) ?> transaksi)
+        Detail arus kas (<?= count($arusKas) ?> transaksi)
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -110,12 +107,12 @@
                 <thead class="table-dark">
                     <tr>
                         <th>Tanggal</th>
-                        <th>No. Dokumen</th>
+                        <th>No. dokumen</th>
                         <th>Kategori</th>
                         <th>Keterangan</th>
                         <th class="text-end text-success">Pemasukan</th>
                         <th class="text-end text-danger">Pengeluaran</th>
-                        <th class="text-end">Saldo Berjalan</th>
+                        <th class="text-end">Saldo berjalan</th>
                     </tr>
                 </thead>
                 <tbody>

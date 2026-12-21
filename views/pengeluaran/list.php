@@ -4,18 +4,16 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-arrow-up-circle-fill me-2 text-danger"></i>Transaksi Pengeluaran
-        </h4>
-        <p class="text-muted mb-0 small">
+        <h1 class="page-title">Transaksi pengeluaran</h1>
+        <p class="page-sub">
             Daftar seluruh pengeluaran koperasi dengan alur approval multi-level.
         </p>
     </div>
     <?php if (hasRole(['admin', 'kasir'])): ?>
     <a href="<?= url('pengeluaran?action=form') ?>" class="btn btn-danger">
-        <i class="bi bi-plus-lg me-1"></i>Ajukan Pengeluaran
+        <i class="bi bi-plus-lg me-1"></i>Ajukan pengeluaran
     </a>
     <?php endif; ?>
 </div>
@@ -119,12 +117,12 @@ $byStatus = array_count_values(array_column($daftarPengeluaran, 'status'));
                 <thead class="table-light">
                     <tr>
                         <th>#</th>
-                        <th>No. Pengeluaran</th>
+                        <th>No. pengeluaran</th>
                         <th>Tanggal</th>
-                        <th>Tujuan Pembayaran</th>
+                        <th>Tujuan pembayaran</th>
                         <th>Kategori</th>
                         <th class="text-end">Nominal</th>
-                        <th>Status Approval</th>
+                        <th>Status approval</th>
                         <th class="text-center">Aksi</th>
                     </tr>
                 </thead>
@@ -157,12 +155,12 @@ $byStatus = array_count_values(array_column($daftarPengeluaran, 'status'));
                         <div class="btn-group btn-group-sm">
                             <a href="<?= url('pengeluaran?action=detail&id=' . $t['id']) ?>"
                                class="btn btn-outline-primary" title="Detail &amp; Approval">
-                                <i class="bi bi-eye-fill"></i>
+                                <i class="bi bi-eye"></i>
                             </a>
                             <?php if ($t['status'] === 'Draft' && hasRole(['admin','kasir'])): ?>
                             <a href="<?= url('pengeluaran?action=ajukan&id=' . $t['id']) ?>"
                                class="btn btn-outline-warning" title="Ajukan ke Bendahara">
-                                <i class="bi bi-send-fill"></i>
+                                <i class="bi bi-send"></i>
                             </a>
                             <?php endif; ?>
                             <?php if (in_array($t['status'], ['Disetujui','Selesai'])): ?>
@@ -180,7 +178,7 @@ $byStatus = array_count_values(array_column($daftarPengeluaran, 'status'));
                 <?php if (!empty($daftarPengeluaran)): ?>
                 <tfoot>
                     <tr class="table-danger fw-bold">
-                        <td colspan="5" class="text-end">TOTAL</td>
+                        <td colspan="5" class="text-end">Total</td>
                         <td class="text-end"><?= rupiahFormat((float)$totalNominal) ?></td>
                         <td colspan="2"></td>
                     </tr>

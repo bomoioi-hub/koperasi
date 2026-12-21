@@ -61,13 +61,13 @@ function initDarkMode() {
     // Muat preferensi tema dari localStorage
     const savedTheme = localStorage.getItem('theme') || 'light';
     html.setAttribute('data-bs-theme', savedTheme);
-    icon.className = savedTheme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-fill';
+    icon.className = savedTheme === 'dark' ? 'bi bi-sun' : 'bi bi-moon';
 
     btn.addEventListener('click', () => {
         const current = html.getAttribute('data-bs-theme');
         const next    = current === 'dark' ? 'light' : 'dark';
         html.setAttribute('data-bs-theme', next);
-        icon.className = next === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-fill';
+        icon.className = next === 'dark' ? 'bi bi-sun' : 'bi bi-moon';
         localStorage.setItem('theme', next);
     });
 }

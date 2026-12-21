@@ -4,18 +4,16 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-arrow-down-circle-fill me-2 text-success"></i>Transaksi Pemasukan
-        </h4>
-        <p class="text-muted mb-0 small">
+        <h1 class="page-title">Transaksi pemasukan</h1>
+        <p class="page-sub">
             Daftar seluruh pemasukan koperasi
         </p>
     </div>
     <?php if (hasRole(['admin', 'bendahara', 'kasir'])): ?>
     <a href="<?= url('pemasukan?action=form') ?>" class="btn btn-success">
-        <i class="bi bi-plus-lg me-1"></i>Tambah Pemasukan
+        <i class="bi bi-plus-lg me-1"></i>Tambah pemasukan
     </a>
     <?php endif; ?>
 </div>
@@ -25,19 +23,19 @@
 <!-- Filter -->
 <div class="card mb-4">
     <div class="card-header">
-        <i class="bi bi-funnel-fill me-2"></i>Filter &amp; Pencarian
+        Filter &amp; Pencarian
     </div>
     <div class="card-body">
         <form method="GET" action="<?= url('pemasukan') ?>">
             <input type="hidden" name="action" value="list">
             <div class="row g-2 align-items-end">
                 <div class="col-md-2">
-                    <label class="form-label small">Dari Tanggal</label>
+                    <label class="form-label small">Dari tanggal</label>
                     <input type="date" name="dari" class="form-control form-control-sm"
                            value="<?= e($filter['tanggal_dari']) ?>">
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label small">Sampai Tanggal</label>
+                    <label class="form-label small">Sampai tanggal</label>
                     <input type="date" name="sampai" class="form-control form-control-sm"
                            value="<?= e($filter['tanggal_sampai']) ?>">
                 </div>
@@ -81,29 +79,29 @@
 <!-- Kartu Ringkasan -->
 <div class="row g-3 mb-4">
     <div class="col-md-4">
-        <div class="card border-success">
-            <div class="card-body py-3 text-center">
-                <div class="fs-5 fw-bold text-success"><?= count($daftarPemasukan) ?></div>
-                <div class="small text-muted">Total Transaksi</div>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card border-success">
-            <div class="card-body py-3 text-center">
-                <div class="fs-5 fw-bold text-success"><?= rupiahFormat((float)$totalNominal) ?></div>
-                <div class="small text-muted">Total Nominal</div>
+        <div class="card">
+            <div class="card-body stat-body">
+                <div class="stat-label">Total transaksi</div>
+                <div class="stat-value"><?= count($daftarPemasukan) ?></div>
             </div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="card">
-            <div class="card-body py-3 text-center">
+            <div class="card-body stat-body">
+                <div class="stat-label">Total nominal</div>
+                <div class="stat-value"><?= rupiahFormat((float)$totalNominal) ?></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body stat-body">
                 <?php
                 $dikonfirmasi = count(array_filter($daftarPemasukan, fn($t) => $t['status'] === 'Dikonfirmasi'));
                 ?>
-                <div class="fs-5 fw-bold text-primary"><?= $dikonfirmasi ?></div>
-                <div class="small text-muted">Dikonfirmasi</div>
+                <div class="stat-label">Dikonfirmasi</div>
+                <div class="stat-value"><?= $dikonfirmasi ?></div>
             </div>
         </div>
     </div>
@@ -112,7 +110,7 @@
 <!-- Tabel Pemasukan -->
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <span><i class="bi bi-table me-2"></i>Data Pemasukan</span>
+        <span>Data pemasukan</span>
         <div class="d-flex gap-2">
             <a href="<?= url('laporan/pemasukan?' . http_build_query($filter)) ?>"
                class="btn btn-sm btn-outline-secondary" title="Export Excel">
@@ -130,7 +128,7 @@
                 <thead class="table-light">
                     <tr>
                         <th width="30">#</th>
-                        <th>No. Transaksi</th>
+                        <th>No. transaksi</th>
                         <th>Tanggal</th>
                         <th>Kategori</th>
                         <th>Anggota</th>
@@ -173,24 +171,24 @@
                         <div class="btn-group btn-group-sm">
                             <a href="<?= url('pemasukan?action=detail&id=' . $t['id']) ?>"
                                class="btn btn-outline-primary" title="Detail">
-                                <i class="bi bi-eye-fill"></i>
+                                <i class="bi bi-eye"></i>
                             </a>
                             <?php if (hasRole(['admin', 'bendahara', 'kasir']) && $t['status'] !== 'Batal'): ?>
                             <a href="<?= url('pemasukan?action=form&id=' . $t['id']) ?>"
                                class="btn btn-outline-warning" title="Edit">
-                                <i class="bi bi-pencil-fill"></i>
+                                <i class="bi bi-pencil"></i>
                             </a>
                             <?php endif; ?>
                             <a href="<?= url('pemasukan?action=cetak&id=' . $t['id']) ?>"
                                class="btn btn-outline-info" title="Cetak Bukti" target="_blank">
-                                <i class="bi bi-printer-fill"></i>
+                                <i class="bi bi-printer"></i>
                             </a>
                             <?php if (hasRole('admin') && $t['status'] !== 'Batal'): ?>
                             <a href="<?= url('pemasukan?action=hapus&id=' . $t['id']) ?>"
                                class="btn btn-outline-danger"
                                data-confirm-delete="<?= e($t['no_transaksi']) ?>"
                                title="Batalkan">
-                                <i class="bi bi-x-circle-fill"></i>
+                                <i class="bi bi-x-circle"></i>
                             </a>
                             <?php endif; ?>
                         </div>
@@ -202,7 +200,7 @@
                 <?php if (!empty($daftarPemasukan)): ?>
                 <tfoot>
                     <tr class="table-success fw-bold">
-                        <td colspan="6" class="text-end">TOTAL</td>
+                        <td colspan="6" class="text-end">Total</td>
                         <td class="text-end"><?= rupiahFormat((float)$totalNominal) ?></td>
                         <td colspan="2"></td>
                     </tr>

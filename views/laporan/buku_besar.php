@@ -8,12 +8,10 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-journal-bookmark-fill me-2 text-dark"></i>Laporan Buku Besar
-        </h4>
-        <p class="text-muted mb-0 small">
+        <h1 class="page-title">Laporan buku besar</h1>
+        <p class="page-sub">
             Periode: <strong><?= tanggalIndonesia($dari) ?></strong> s/d <strong><?= tanggalIndonesia($sampai) ?></strong>
         </p>
     </div>
@@ -31,12 +29,12 @@
             <input type="hidden" name="tipe" value="buku-besar">
             <div class="row g-2 align-items-end">
                 <div class="col-md-3">
-                    <label class="form-label small">Dari Tanggal</label>
+                    <label class="form-label small">Dari tanggal</label>
                     <input type="date" name="dari" class="form-control form-control-sm"
                            value="<?= e($dari) ?>">
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label small">Sampai Tanggal</label>
+                    <label class="form-label small">Sampai tanggal</label>
                     <input type="date" name="sampai" class="form-control form-control-sm"
                            value="<?= e($sampai) ?>">
                 </div>
@@ -73,7 +71,7 @@
 <?php foreach ($dataPerRekening as $namaRek => $data): ?>
 <!-- Buku Besar per Rekening -->
 <div class="card mb-4">
-    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+    <div class="card-header d-flex justify-content-between align-items-center">
         <span>
             <i class="bi bi-wallet2 me-2"></i>
             <strong><?= e($namaRek) ?></strong>
@@ -90,8 +88,8 @@
                         <th width="110">Tanggal</th>
                         <th>Keterangan</th>
                         <th>Ref.</th>
-                        <th class="text-end text-success">Debit (Masuk)</th>
-                        <th class="text-end text-danger">Kredit (Keluar)</th>
+                        <th class="text-end text-success">Debit (masuk)</th>
+                        <th class="text-end text-danger">Kredit (keluar)</th>
                         <th class="text-end">Saldo</th>
                     </tr>
                 </thead>

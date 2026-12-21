@@ -4,124 +4,135 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login — <?= APP_NAME ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
     <!-- Bootstrap 5 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
         :root {
-            --primary: #2e6b47;
-            --primary-dark: #1a3c2b;
-            --primary-light: #e8f5ee;
+            --bg: #f5f7fa;
+            --surface: #ffffff;
+            --raised: #f8fafc;
+            --line: rgba(15, 30, 55, .08);
+            --line-strong: rgba(15, 30, 55, .14);
+            --text-1: #16202e;
+            --text-2: #475467;
+            --text-3: #687384;
+            --accent: #1f6fbf;
+            --accent-hover: #1a5ea6;
+            --accent-soft: #e7f1fb;
+            --ease: cubic-bezier(.2, 0, 0, 1);
         }
         body {
-            background: linear-gradient(135deg, #1a3c2b 0%, #2e6b47 50%, #3d8b5e 100%);
+            background: var(--bg);
+            color: var(--text-1);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: 'Segoe UI', system-ui, sans-serif;
+            font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            font-size: .875rem;
+            -webkit-font-smoothing: antialiased;
         }
-        .login-wrapper {
-            width: 100%;
-            max-width: 420px;
-            padding: 16px;
-        }
+        .login-wrapper { width: 100%; max-width: 400px; padding: 16px; }
         .login-card {
-            background: #ffffff;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,.25);
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            box-shadow: 0 1px 2px rgba(15, 30, 55, .04), 0 12px 32px rgba(15, 30, 55, .06);
             overflow: hidden;
         }
-        .login-header {
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-            padding: 36px 32px 28px;
-            text-align: center;
-            color: white;
-        }
+        .login-header { padding: 32px 32px 8px; }
         .login-logo {
-            width: 70px;
-            height: 70px;
-            background: rgba(255,255,255,.15);
-            border-radius: 16px;
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 16px;
-            font-size: 2rem;
-            backdrop-filter: blur(10px);
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: #fff;
         }
-        .login-header h4 {
-            font-weight: 700;
-            margin: 0 0 4px;
-            letter-spacing: -.02em;
+        .login-header h1 { font-size: 1.5rem; font-weight: 500; line-height: 1.2; margin: 0 0 4px; }
+        .login-header p { color: var(--text-2); font-size: .875rem; margin: 0; }
+        .login-body { padding: 24px 32px 32px; }
+        .form-floating > .form-control {
+            border-radius: 8px;
+            border-color: var(--line-strong);
+            font-size: .875rem;
+            height: 52px;
+            min-height: 52px;
+            transition: border-color 120ms var(--ease), box-shadow 120ms var(--ease);
         }
-        .login-header p {
-            opacity: .8;
-            font-size: .85rem;
-            margin: 0;
-        }
-        .login-body { padding: 32px; }
-        .form-floating .form-control {
-            border-radius: 10px;
-            border-color: #dee2e6;
-            font-size: .9rem;
-        }
-        .form-floating .form-control:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 .2rem rgba(46,107,71,.15);
+        .form-floating > label { color: var(--text-3); font-size: .875rem; }
+        .form-floating > .form-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
         }
         .btn-login {
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-            border: none;
-            border-radius: 10px;
-            padding: 13px;
-            font-weight: 600;
-            font-size: .95rem;
-            letter-spacing: .02em;
-            transition: all .2s;
+            background: var(--accent);
+            border: 0;
+            border-radius: 8px;
+            height: 44px;
+            font-weight: 500;
+            font-size: .9375rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 120ms var(--ease), transform 120ms var(--ease);
         }
-        .btn-login:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(46,107,71,.35);
-        }
-        .btn-login:active { transform: translateY(0); }
+        .btn-login:hover, .btn-login:focus { background: var(--accent-hover); }
+        .btn-login:active { transform: scale(.98); }
+        .btn-login:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
         .input-icon-wrapper { position: relative; }
         .toggle-password {
             position: absolute;
-            right: 14px;
+            right: 8px;
             top: 50%;
             transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
             background: none;
             border: none;
-            color: #6c757d;
+            color: var(--text-3);
             cursor: pointer;
-            padding: 4px;
             z-index: 5;
+            transition: background-color 120ms var(--ease), color 120ms var(--ease);
         }
-        .toggle-password:hover { color: var(--primary); }
-        .alert { border-radius: 10px; font-size: .875rem; }
+        .toggle-password:hover { color: var(--text-1); background: var(--raised); }
+        .alert { border-radius: 10px; font-size: .8125rem; }
         .login-footer {
-            text-align: center;
-            padding: 16px 32px 24px;
-            color: #6c757d;
-            font-size: .78rem;
-            border-top: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px 32px;
+            color: var(--text-3);
+            font-size: .75rem;
+            border-top: 1px solid var(--line);
+            background: var(--raised);
         }
+        .login-footer .ver { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
         .default-cred {
-            background: #f8fffe;
-            border: 1px solid #c8ecd8;
+            background: var(--raised);
+            border: 1px solid var(--line);
             border-radius: 10px;
-            padding: 12px 14px;
-            font-size: .8rem;
-            color: #2e6b47;
+            padding: 12px 16px;
+            font-size: .8125rem;
+            color: var(--text-2);
         }
-        .default-cred strong { display: block; margin-bottom: 6px; font-size: .82rem; }
+        .default-cred strong { display: block; margin-bottom: 8px; font-size: .8125rem; font-weight: 500; color: var(--text-1); }
         .cred-row {
             display: flex;
             justify-content: space-between;
             padding: 2px 0;
-            font-family: monospace;
+            font-family: 'IBM Plex Mono', ui-monospace, monospace;
+            font-size: .75rem;
         }
     </style>
 </head>
@@ -133,7 +144,7 @@
             <div class="login-logo">
                 <i class="bi bi-bank2"></i>
             </div>
-            <h4><?= APP_NAME ?></h4>
+            <h1>Masuk ke <?= APP_NAME ?></h1>
             <p>Sistem Informasi Keuangan Koperasi</p>
         </div>
 
@@ -142,7 +153,7 @@
             <?php if ($timeout): ?>
             <div class="alert alert-warning">
                 <i class="bi bi-clock me-2"></i>
-                Sesi Anda telah berakhir karena tidak aktif. Silakan login kembali.
+                Sesi berakhir karena tidak ada aktivitas. Silakan masuk kembali.
             </div>
             <?php endif; ?>
 
@@ -169,7 +180,7 @@
                            autocomplete="username"
                            autofocus>
                     <label for="username">
-                        <i class="bi bi-person-fill me-1"></i> Username
+Username
                     </label>
                 </div>
 
@@ -184,17 +195,17 @@
                            autocomplete="current-password"
                            style="padding-right: 44px;">
                     <label for="password">
-                        <i class="bi bi-lock-fill me-1"></i> Password
+Password
                     </label>
                     <button type="button" class="toggle-password" id="togglePwd" title="Tampilkan/sembunyikan password">
-                        <i class="bi bi-eye-fill" id="eyeIcon"></i>
+                        <i class="bi bi-eye" id="eyeIcon"></i>
                     </button>
                 </div>
 
                 <!-- Tombol Login -->
                 <button type="submit" class="btn btn-login btn-primary w-100 text-white" id="btnLogin">
                     <span id="btnText">
-                        <i class="bi bi-box-arrow-in-right me-2"></i>Masuk
+                        Masuk
                     </span>
                     <span id="btnLoading" class="d-none">
                         <span class="spinner-border spinner-border-sm me-2"></span>Memproses…
@@ -205,7 +216,7 @@
             <!-- Informasi Akun Default (tampilkan hanya di development) -->
             <?php if (defined('APP_ENV') && APP_ENV === 'development'): ?>
             <div class="default-cred mt-4">
-                <strong><i class="bi bi-info-circle me-1"></i> Akun Default (Development)</strong>
+                <strong>Akun default untuk pengembangan</strong>
                 <div class="cred-row"><span>admin</span><span>Admin@123</span></div>
                 <div class="cred-row"><span>ketua</span><span>Admin@123</span></div>
                 <div class="cred-row"><span>bendahara</span><span>Admin@123</span></div>
@@ -216,10 +227,8 @@
 
         <!-- Footer -->
         <div class="login-footer">
-            <i class="bi bi-shield-lock-fill me-1 text-success"></i>
-            Dilindungi enkripsi &amp; CSRF Protection
-            <br>
-            &copy; <?= date('Y') ?> <?= APP_NAME ?> v<?= APP_VERSION ?>
+            <span><i class="bi bi-shield-lock me-1"></i>Dilindungi CSRF</span>
+            <span class="ver"><?= APP_NAME ?> v<?= APP_VERSION ?></span>
         </div>
     </div>
 </div>
@@ -232,7 +241,7 @@
         const icon = document.getElementById('eyeIcon');
         const show = pwd.type === 'password';
         pwd.type   = show ? 'text' : 'password';
-        icon.className = show ? 'bi bi-eye-slash-fill' : 'bi bi-eye-fill';
+        icon.className = show ? 'bi bi-eye-slash' : 'bi bi-eye';
     });
 
     // Tampilkan loading state saat submit

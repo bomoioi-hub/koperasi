@@ -6,6 +6,10 @@
     <meta name="csrf-token" content="<?= e(SecurityHelper::getCsrfToken()) ?>">
     <title><?= e($pageTitle ?? 'Dashboard') ?> — <?= APP_NAME ?></title>
 
+    <!-- Huruf: IBM Plex Sans untuk antarmuka, IBM Plex Mono untuk angka dan nomor dokumen -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
     <!-- Bootstrap 5 CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <!-- Bootstrap Icons -->
@@ -34,10 +38,10 @@
         </div>
         <?php endif; ?>
         <div class="sidebar-brand-text">
-            <span class="fw-bold"><?= APP_NAME ?></span>
-            <small class="d-block text-truncate opacity-75" style="max-width:150px;">
+            <span class="sidebar-brand-name"><?= APP_NAME ?></span>
+            <span class="sidebar-brand-org" title="<?= e($profil['nama_koperasi'] ?? 'Koperasi') ?>">
                 <?= e($profil['nama_koperasi'] ?? 'Koperasi') ?>
-            </small>
+            </span>
         </div>
     </div>
 
@@ -47,16 +51,12 @@
             <?php if (!empty($_SESSION['user_foto'])): ?>
             <img src="<?= url('uploads/foto_user/' . e($_SESSION['user_foto'])) ?>" alt="Foto">
             <?php else: ?>
-            <i class="bi bi-person-circle"></i>
+            <?= e(strtoupper(substr($_SESSION['user_nama'] ?? 'U', 0, 1))) ?>
             <?php endif; ?>
         </div>
         <div class="sidebar-user-info">
-            <div class="fw-semibold text-truncate" style="max-width:140px;">
-                <?= e($_SESSION['user_nama'] ?? '') ?>
-            </div>
-            <small class="badge bg-success-subtle text-success-emphasis">
-                <?= e($_SESSION['user_role_name'] ?? '') ?>
-            </small>
+            <div class="sidebar-user-name"><?= e($_SESSION['user_nama'] ?? '') ?></div>
+            <div class="sidebar-user-role"><?= e($_SESSION['user_role_name'] ?? '') ?></div>
         </div>
     </div>
 
@@ -67,101 +67,101 @@
             <li class="nav-item">
                 <a class="nav-link <?= $activePage === 'dashboard' ? 'active' : '' ?>"
                    href="<?= url('dashboard') ?>">
-                    <i class="bi bi-speedometer2"></i>
+                    <i class="bi bi-grid"></i>
                     <span>Dashboard</span>
                 </a>
             </li>
 
             <!-- TRANSAKSI -->
-            <li class="nav-section-title">TRANSAKSI</li>
+            <li class="nav-section-title">Transaksi</li>
             <li class="nav-item">
                 <a class="nav-link <?= $activePage === 'pemasukan' ? 'active' : '' ?>"
                    href="<?= url('pemasukan') ?>">
-                    <i class="bi bi-arrow-down-circle-fill text-success"></i>
+                    <i class="bi bi-arrow-down-left"></i>
                     <span>Pemasukan</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link <?= $activePage === 'pengeluaran' ? 'active' : '' ?>"
                    href="<?= url('pengeluaran') ?>">
-                    <i class="bi bi-arrow-up-circle-fill text-danger"></i>
+                    <i class="bi bi-arrow-up-right"></i>
                     <span>Pengeluaran</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link <?= $activePage === 'kwitansi' ? 'active' : '' ?>"
                    href="<?= url('kwitansi') ?>">
-                    <i class="bi bi-receipt-cutoff text-primary"></i>
+                    <i class="bi bi-receipt"></i>
                     <span>Kwitansi</span>
                 </a>
             </li>
 
             <!-- LAPORAN -->
-            <li class="nav-section-title">LAPORAN</li>
+            <li class="nav-section-title">Laporan</li>
             <li class="nav-item">
                 <a class="nav-link collapsed <?= $activePage === 'laporan' ? 'active' : '' ?>"
                    href="#submenuLaporan" data-bs-toggle="collapse">
-                    <i class="bi bi-file-earmark-bar-graph"></i>
-                    <span>Laporan Keuangan</span>
+                    <i class="bi bi-file-earmark-text"></i>
+                    <span>Laporan keuangan</span>
                     <i class="bi bi-chevron-down ms-auto"></i>
                 </a>
                 <div id="submenuLaporan" class="collapse <?= $activePage === 'laporan' ? 'show' : '' ?>">
-                    <ul class="nav flex-column ps-3">
+                    <ul class="nav flex-column sidebar-subnav">
                         <li><a class="nav-link" href="<?= url('laporan/harian') ?>">Harian</a></li>
                         <li><a class="nav-link" href="<?= url('laporan/bulanan') ?>">Bulanan</a></li>
                         <li><a class="nav-link" href="<?= url('laporan/tahunan') ?>">Tahunan</a></li>
-                        <li><a class="nav-link" href="<?= url('laporan/arus-kas') ?>">Arus Kas</a></li>
-                        <li><a class="nav-link" href="<?= url('laporan/buku-besar') ?>">Buku Besar</a></li>
+                        <li><a class="nav-link" href="<?= url('laporan/arus-kas') ?>">Arus kas</a></li>
+                        <li><a class="nav-link" href="<?= url('laporan/buku-besar') ?>">Buku besar</a></li>
                     </ul>
                 </div>
             </li>
 
             <!-- MASTER DATA -->
-            <li class="nav-section-title">MASTER DATA</li>
+            <li class="nav-section-title">Master data</li>
             <li class="nav-item">
                 <a class="nav-link <?= $activePage === 'anggota' ? 'active' : '' ?>"
                    href="<?= url('anggota') ?>">
-                    <i class="bi bi-people-fill"></i>
-                    <span>Data Anggota</span>
+                    <i class="bi bi-people"></i>
+                    <span>Data anggota</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link <?= $activePage === 'rekening' ? 'active' : '' ?>"
                    href="<?= url('master/rekening') ?>">
                     <i class="bi bi-wallet2"></i>
-                    <span>Rekening & Kas</span>
+                    <span>Rekening & kas</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link <?= $activePage === 'kategori' ? 'active' : '' ?>"
                    href="<?= url('master/kategori') ?>">
-                    <i class="bi bi-tags-fill"></i>
-                    <span>Kategori Transaksi</span>
+                    <i class="bi bi-tags"></i>
+                    <span>Kategori transaksi</span>
                 </a>
             </li>
 
             <?php if (hasRole(['admin', 'ketua', 'sekretaris'])): ?>
             <!-- ADMINISTRASI -->
-            <li class="nav-section-title">ADMINISTRASI</li>
+            <li class="nav-section-title">Administrasi</li>
             <li class="nav-item">
                 <a class="nav-link <?= $activePage === 'users' ? 'active' : '' ?>"
                    href="<?= url('users') ?>">
                     <i class="bi bi-person-badge"></i>
-                    <span>Manajemen User</span>
+                    <span>Manajemen user</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link <?= $activePage === 'pengurus' ? 'active' : '' ?>"
                    href="<?= url('pengurus') ?>">
-                    <i class="bi bi-person-check-fill"></i>
-                    <span>Data Pengurus</span>
+                    <i class="bi bi-person-check"></i>
+                    <span>Data pengurus</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link <?= $activePage === 'profil' ? 'active' : '' ?>"
                    href="<?= url('profil') ?>">
                     <i class="bi bi-building"></i>
-                    <span>Profil Koperasi</span>
+                    <span>Profil koperasi</span>
                 </a>
             </li>
             <?php endif; ?>
@@ -170,15 +170,15 @@
             <li class="nav-item">
                 <a class="nav-link <?= $activePage === 'backup' ? 'active' : '' ?>"
                    href="<?= url('backup') ?>">
-                    <i class="bi bi-cloud-arrow-up-fill"></i>
-                    <span>Backup & Restore</span>
+                    <i class="bi bi-cloud-arrow-up"></i>
+                    <span>Backup & restore</span>
                 </a>
             </li>
             <li class="nav-item">
                 <a class="nav-link <?= $activePage === 'audit' ? 'active' : '' ?>"
                    href="<?= url('audit') ?>">
                     <i class="bi bi-clock-history"></i>
-                    <span>Log Aktivitas</span>
+                    <span>Log aktivitas</span>
                 </a>
             </li>
             <?php endif; ?>
@@ -187,7 +187,7 @@
 
     <!-- Footer Sidebar -->
     <div class="sidebar-footer">
-        <small class="text-muted"><?= APP_NAME ?> v<?= APP_VERSION ?></small>
+        <?= APP_NAME ?> v<?= APP_VERSION ?>
     </div>
 </div>
 <!-- END SIDEBAR -->
@@ -201,17 +201,15 @@
     <nav class="top-navbar navbar sticky-top">
         <div class="container-fluid">
             <!-- Tombol Toggle Sidebar -->
-            <button class="btn btn-sm btn-outline-secondary me-3" id="sidebarToggle" title="Toggle Sidebar">
-                <i class="bi bi-list fs-5"></i>
+            <button class="btn-icon" id="sidebarToggle" title="Buka/tutup sidebar" aria-label="Buka/tutup sidebar">
+                <i class="bi bi-layout-sidebar"></i>
             </button>
 
             <!-- Breadcrumb -->
             <nav aria-label="breadcrumb" class="d-none d-md-block">
                 <ol class="breadcrumb mb-0">
                     <li class="breadcrumb-item">
-                        <a href="<?= url('dashboard') ?>">
-                            <i class="bi bi-house-fill"></i>
-                        </a>
+                        <a href="<?= url('dashboard') ?>">Beranda</a>
                     </li>
                     <?php if (!empty($breadcrumbs)): ?>
                         <?php foreach ($breadcrumbs as $bc): ?>
@@ -227,19 +225,17 @@
                 </ol>
             </nav>
 
-            <div class="ms-auto d-flex align-items-center gap-2">
+            <div class="ms-auto d-flex align-items-center gap-1">
                 <!-- Toggle Dark Mode -->
-                <button class="btn btn-sm btn-outline-secondary" id="darkModeToggle" title="Ganti Tema">
-                    <i class="bi bi-moon-fill"></i>
+                <button class="btn-icon" id="darkModeToggle" title="Ganti tema" aria-label="Ganti tema">
+                    <i class="bi bi-moon"></i>
                 </button>
 
                 <!-- Notifikasi -->
                 <div class="dropdown">
-                    <button class="btn btn-sm btn-outline-secondary position-relative" data-bs-toggle="dropdown">
-                        <i class="bi bi-bell-fill"></i>
-                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger notif-badge d-none">
-                            0
-                        </span>
+                    <button class="btn-icon" data-bs-toggle="dropdown" aria-label="Notifikasi">
+                        <i class="bi bi-bell"></i>
+                        <span class="notif-badge d-none">0</span>
                     </button>
                     <div class="dropdown-menu dropdown-menu-end notif-dropdown" style="width:320px;">
                         <div class="dropdown-header d-flex justify-content-between align-items-center">
@@ -247,8 +243,7 @@
                             <a href="<?= url('notifikasi/baca-semua') ?>" class="text-muted small">Tandai semua dibaca</a>
                         </div>
                         <div id="notifList">
-                            <div class="text-center py-3 text-muted">
-                                <i class="bi bi-bell-slash fs-4 d-block mb-1"></i>
+                            <div class="text-center py-4 text-muted small">
                                 Tidak ada notifikasi baru
                             </div>
                         </div>
@@ -267,7 +262,7 @@
                             <?= strtoupper(substr($_SESSION['user_nama'] ?? 'U', 0, 1)) ?>
                         </div>
                         <?php endif; ?>
-                        <span class="d-none d-md-inline fw-semibold">
+                        <span class="d-none d-md-inline">
                             <?= e($_SESSION['user_nama'] ?? '') ?>
                         </span>
                         <i class="bi bi-chevron-down small"></i>
@@ -282,12 +277,12 @@
                         <li><hr class="dropdown-divider"></li>
                         <li>
                             <a class="dropdown-item" href="<?= url('profil/akun') ?>">
-                                <i class="bi bi-person-circle me-2"></i>Profil Saya
+                                <i class="bi bi-person me-2"></i>Profil saya
                             </a>
                         </li>
                         <li>
                             <a class="dropdown-item" href="<?= url('profil/ganti-password') ?>">
-                                <i class="bi bi-key-fill me-2"></i>Ganti Password
+                                <i class="bi bi-key me-2"></i>Ganti password
                             </a>
                         </li>
                         <li><hr class="dropdown-divider"></li>

@@ -4,15 +4,13 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-wallet-fill me-2 text-warning"></i>Rekening &amp; Kas
-        </h4>
-        <p class="text-muted mb-0 small">Kelola rekening kas dan bank koperasi.</p>
+        <h1 class="page-title">Rekening &amp; kas</h1>
+        <p class="page-sub">Kelola rekening kas dan bank koperasi.</p>
     </div>
     <a href="<?= url('master?modul=rekening&action=form') ?>" class="btn btn-warning">
-        <i class="bi bi-plus-lg me-1"></i>Tambah Rekening
+        <i class="bi bi-plus-lg me-1"></i>Tambah rekening
     </a>
 </div>
 
@@ -26,17 +24,17 @@
                 <i class="bi bi-tags me-1"></i>Kategori
             </a>
             <a href="<?= url('master?modul=rekening') ?>" class="btn btn-sm btn-warning">
-                <i class="bi bi-wallet2 me-1"></i>Rekening &amp; Kas
+                <i class="bi bi-wallet2 me-1"></i>Rekening &amp; kas
             </a>
             <a href="<?= url('master?modul=sumber') ?>" class="btn btn-sm btn-outline-secondary">
-                <i class="bi bi-layers me-1"></i>Sumber Dana
+                <i class="bi bi-layers me-1"></i>Sumber dana
             </a>
             <a href="<?= url('master?modul=unit') ?>" class="btn btn-sm btn-outline-secondary">
-                <i class="bi bi-building me-1"></i>Unit Usaha
+                <i class="bi bi-building me-1"></i>Unit usaha
             </a>
             <?php if (hasRole('admin')): ?>
             <a href="<?= url('master?modul=pengaturan') ?>" class="btn btn-sm btn-outline-secondary ms-auto">
-                <i class="bi bi-gear-fill me-1"></i>Pengaturan
+                <i class="bi bi-gear me-1"></i>Pengaturan
             </a>
             <?php endif; ?>
         </div>
@@ -94,13 +92,13 @@
             <table class="table table-sm table-hover mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th>Nama Rekening</th>
+                        <th>Nama rekening</th>
                         <th>Jenis</th>
                         <th>Bank</th>
-                        <th>No. Rekening</th>
-                        <th>Atas Nama</th>
-                        <th class="text-end">Saldo Awal</th>
-                        <th class="text-end">Saldo Sekarang</th>
+                        <th>No. rekening</th>
+                        <th>Atas nama</th>
+                        <th class="text-end">Saldo awal</th>
+                        <th class="text-end">Saldo sekarang</th>
                         <th>Status</th>
                         <th class="text-center">Aksi</th>
                     </tr>
@@ -128,13 +126,13 @@
                         <div class="btn-group btn-group-sm">
                             <a href="<?= url('master?modul=rekening&action=form&id=' . $r['id']) ?>"
                                class="btn btn-outline-warning" title="Edit">
-                                <i class="bi bi-pencil-fill"></i>
+                                <i class="bi bi-pencil"></i>
                             </a>
                             <a href="<?= url('master?modul=rekening&action=hapus&id=' . $r['id']) ?>"
                                class="btn btn-outline-danger"
                                data-confirm-delete="<?= e($r['nama_rekening']) ?>"
                                title="Hapus">
-                                <i class="bi bi-trash3-fill"></i>
+                                <i class="bi bi-trash3"></i>
                             </a>
                         </div>
                     </td>
@@ -144,7 +142,7 @@
                 <?php if (!empty($rekenings)): ?>
                 <tfoot class="table-warning fw-bold">
                     <tr>
-                        <td colspan="6" class="text-end">TOTAL SALDO</td>
+                        <td colspan="6" class="text-end">Total saldo</td>
                         <td class="text-end"><?= rupiahFormat((float)$totalSaldo) ?></td>
                         <td colspan="2"></td>
                     </tr>

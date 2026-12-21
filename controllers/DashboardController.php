@@ -58,9 +58,10 @@ $dataPemasukan   = [];
 $dataPengeluaran = [];
 
 for ($i = 11; $i >= 0; $i--) {
-    $tsMinus   = strtotime("-{$i} months");
+    // Mulai dari tanggal 1 agar tanggal 29–31 tidak melompati bulan
+    $tsMinus   = strtotime(date('Y-m-01') . " -{$i} months");
     $bulanKey  = date('Y-m', $tsMinus);
-    $bulanNama = strftime('%b %Y', $tsMinus) ?: date('M Y', $tsMinus);
+    $bulanNama = namaBulan((int)date('n', $tsMinus), true) . ' ' . date('y', $tsMinus);
     $bulanLabels[] = $bulanNama;
 
     // Total pemasukan bulan ini

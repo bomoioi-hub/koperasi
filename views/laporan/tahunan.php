@@ -4,12 +4,10 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-calendar-range-fill me-2 text-success"></i>Laporan Tahunan
-        </h4>
-        <p class="text-muted mb-0 small">Rekapitulasi keuangan tahun <strong><?= $tahun ?></strong></p>
+        <h1 class="page-title">Laporan tahunan</h1>
+        <p class="page-sub">Rekapitulasi keuangan tahun <strong><?= $tahun ?></strong></p>
     </div>
     <div class="d-flex gap-2 no-print">
         <button onclick="window.print()" class="btn btn-sm btn-outline-secondary">
@@ -25,7 +23,7 @@
             <input type="hidden" name="tipe" value="tahunan">
             <div class="row g-2 align-items-end">
                 <div class="col-md-2">
-                    <label class="form-label small">Pilih Tahun</label>
+                    <label class="form-label small">Pilih tahun</label>
                     <select name="tahun" class="form-select form-select-sm">
                         <?php for ($y = date('Y'); $y >= 2020; $y--): ?>
                         <option value="<?= $y ?>" <?= $tahun == $y ? 'selected' : '' ?>><?= $y ?></option>
@@ -58,16 +56,14 @@
 <div class="row g-3 mb-4">
     <div class="col-md-3">
         <div class="stat-card stat-pemasukan">
-            <div class="stat-icon"><i class="bi bi-arrow-down-circle"></i></div>
+            <div class="stat-label">Total pemasukan <?= $tahun ?></div>
             <div class="stat-value"><?= rupiahFormat((float)$totalMasuk) ?></div>
-            <div class="stat-label">Total Pemasukan <?= $tahun ?></div>
         </div>
     </div>
     <div class="col-md-3">
         <div class="stat-card stat-pengeluaran">
-            <div class="stat-icon"><i class="bi bi-arrow-up-circle"></i></div>
+            <div class="stat-label">Total pengeluaran <?= $tahun ?></div>
             <div class="stat-value"><?= rupiahFormat((float)$totalKeluar) ?></div>
-            <div class="stat-label">Total Pengeluaran <?= $tahun ?></div>
         </div>
     </div>
     <?php
@@ -76,16 +72,14 @@
     ?>
     <div class="col-md-3">
         <div class="stat-card <?= $surplusTahun >= 0 ? 'stat-saldo' : 'stat-pengeluaran' ?>">
-            <div class="stat-icon"><i class="bi bi-graph-up-arrow"></i></div>
-            <div class="stat-value"><?= rupiahFormat(abs((float)$surplusTahun)) ?></div>
-            <div class="stat-label"><?= $surplusTahun >= 0 ? 'Surplus' : 'Defisit' ?> Tahun <?= $tahun ?></div>
+            <div class="stat-label"><?= $surplusTahun >= 0 ? 'Surplus' : 'Defisit' ?> tahun <?= $tahun ?></div>
+            <div class="stat-value"><?= ($surplusTahun >= 0 ? '+' : '−') . rupiahFormat(abs((float)$surplusTahun)) ?></div>
         </div>
     </div>
     <div class="col-md-3">
         <div class="stat-card stat-anggota">
-            <div class="stat-icon"><i class="bi bi-calendar-check"></i></div>
+            <div class="stat-label">Bulan aktif transaksi</div>
             <div class="stat-value"><?= $bulanAktif ?>/12</div>
-            <div class="stat-label">Bulan Aktif Transaksi</div>
         </div>
     </div>
 </div>
@@ -93,8 +87,7 @@
 <!-- Grafik Tahunan -->
 <div class="card mb-4">
     <div class="card-header">
-        <i class="bi bi-bar-chart-fill me-2 text-success"></i>
-        Grafik Keuangan Bulanan — Tahun <?= $tahun ?>
+        Grafik keuangan bulanan — tahun <?= $tahun ?>
     </div>
     <div class="card-body">
         <canvas id="grafikTahunan" height="90"></canvas>
@@ -104,7 +97,7 @@
 <!-- Tabel Rekap per Bulan -->
 <div class="card">
     <div class="card-header">
-        <i class="bi bi-table me-2"></i>Rekap per Bulan — Tahun <?= $tahun ?>
+        Rekap per bulan — tahun <?= $tahun ?>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -115,7 +108,7 @@
                         <th>Bulan</th>
                         <th class="text-end text-success">Pemasukan</th>
                         <th class="text-end text-danger">Pengeluaran</th>
-                        <th class="text-end">Surplus / Defisit</th>
+                        <th class="text-end">Surplus / defisit</th>
                         <th class="text-center" style="width:120px;">Perbandingan</th>
                     </tr>
                 </thead>
@@ -140,7 +133,7 @@
                     <td class="text-end small fw-bold
                         <?= $baris['surplus'] > 0 ? 'text-primary' : ($baris['surplus'] < 0 ? 'text-danger' : 'text-muted') ?>">
                         <?php if ($aktif): ?>
-                        <?= ($baris['surplus'] >= 0 ? '+' : '') . rupiahFormat(abs((float)$baris['surplus'])) ?>
+                        <?= ($baris['surplus'] >= 0 ? '+' : '−') . rupiahFormat(abs((float)$baris['surplus'])) ?>
                         <?= $baris['surplus'] < 0 ? ' ▼' : ($baris['surplus'] > 0 ? ' ▲' : '') ?>
                         <?php else: ?>
                         —
@@ -161,11 +154,11 @@
                 </tbody>
                 <tfoot class="table-dark fw-bold">
                     <tr>
-                        <td colspan="2" class="text-end">TOTAL <?= $tahun ?></td>
+                        <td colspan="2" class="text-end">Total<?= $tahun ?></td>
                         <td class="text-end text-success"><?= rupiahFormat((float)$totalMasuk) ?></td>
                         <td class="text-end text-danger"><?= rupiahFormat((float)$totalKeluar) ?></td>
                         <td class="text-end <?= $surplusTahun >= 0 ? 'text-warning' : 'text-danger' ?>">
-                            <?= ($surplusTahun >= 0 ? '+' : '') . rupiahFormat(abs((float)$surplusTahun)) ?>
+                            <?= ($surplusTahun >= 0 ? '+' : '−') . rupiahFormat(abs((float)$surplusTahun)) ?>
                         </td>
                         <td></td>
                     </tr>
