@@ -4,12 +4,10 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-receipt-cutoff me-2 text-primary"></i>Daftar Kwitansi
-        </h4>
-        <p class="text-muted mb-0 small">
+        <h1 class="page-title">Daftar kwitansi</h1>
+        <p class="page-sub">
             Seluruh kwitansi yang telah diterbitkan. Setiap kwitansi memiliki QR code verifikasi.
         </p>
     </div>
@@ -23,12 +21,12 @@
         <form method="GET" action="<?= url('kwitansi') ?>">
             <div class="row g-2 align-items-end">
                 <div class="col-md-2">
-                    <label class="form-label small">Dari Tanggal</label>
+                    <label class="form-label small">Dari tanggal</label>
                     <input type="date" name="dari" class="form-control form-control-sm"
                            value="<?= e($dari ?? '') ?>">
                 </div>
                 <div class="col-md-2">
-                    <label class="form-label small">Sampai Tanggal</label>
+                    <label class="form-label small">Sampai tanggal</label>
                     <input type="date" name="sampai" class="form-control form-control-sm"
                            value="<?= e($sampai ?? '') ?>">
                 </div>
@@ -56,8 +54,7 @@
 <!-- Tabel Kwitansi -->
 <div class="card">
     <div class="card-header">
-        <i class="bi bi-table me-2"></i>
-        Data Kwitansi
+        Data kwitansi
         <span class="badge bg-secondary ms-1"><?= count($daftarKwitansi) ?></span>
     </div>
     <div class="card-body p-0">
@@ -66,8 +63,8 @@
                 <thead class="table-light">
                     <tr>
                         <th>#</th>
-                        <th>No. Kwitansi</th>
-                        <th>No. Pengeluaran</th>
+                        <th>No. kwitansi</th>
+                        <th>No. pengeluaran</th>
                         <th>Tanggal</th>
                         <th>Keperluan</th>
                         <th class="text-end">Nominal</th>
@@ -111,7 +108,7 @@
                             <a href="<?= url('kwitansi?action=cetak&no=' . urlencode($k['no_kwitansi'])) ?>"
                                target="_blank"
                                class="btn btn-outline-primary" title="Cetak Kwitansi">
-                                <i class="bi bi-printer-fill"></i>
+                                <i class="bi bi-printer"></i>
                             </a>
                             <a href="<?= url('kwitansi?action=verifikasi&kode=' . urlencode($k['no_kwitansi'])) ?>"
                                target="_blank"
@@ -120,7 +117,7 @@
                             </a>
                             <a href="<?= url('pengeluaran?action=detail&id=' . $k['id_pengeluaran']) ?>"
                                class="btn btn-outline-secondary" title="Lihat Pengeluaran">
-                                <i class="bi bi-eye-fill"></i>
+                                <i class="bi bi-eye"></i>
                             </a>
                         </div>
                     </td>

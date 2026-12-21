@@ -50,7 +50,7 @@
 
         /* Header Koperasi */
         .kwitansi-header {
-            background: linear-gradient(135deg, #1a3c2b, #2e6b47);
+            background: #16365c;
             color: white;
             padding: 24px 32px;
             display: flex;
@@ -86,13 +86,13 @@
         .kwitansi-title {
             text-align: center;
             padding: 16px 32px 0;
-            border-bottom: 2px solid #2e6b47;
+            border-bottom: 2px solid #1f6fbf;
             margin: 0 32px;
         }
         .kwitansi-title h3 {
             font-size: 1.4rem;
             font-weight: 700;
-            color: #1a3c2b;
+            color: #16365c;
             letter-spacing: .08em;
             margin: 0 0 4px;
         }
@@ -120,22 +120,22 @@
 
         /* Box Nominal */
         .nominal-box {
-            border: 2px solid #2e6b47;
+            border: 2px solid #1f6fbf;
             border-radius: 10px;
             padding: 14px 20px;
             margin: 16px 0;
-            background: #f8fffe;
+            background: #f8fafc;
         }
         .nominal-box .nominal-label { font-size: .78rem; color: #6c757d; text-transform: uppercase; }
         .nominal-box .nominal-angka {
             font-size: 1.8rem;
             font-weight: 800;
-            color: #1a3c2b;
+            color: #16365c;
             line-height: 1.1;
         }
         .nominal-box .nominal-terbilang {
             font-size: .83rem;
-            color: #2e6b47;
+            color: #1f6fbf;
             font-style: italic;
             margin-top: 4px;
         }
@@ -153,7 +153,7 @@
             border-radius: 8px;
             padding: 12px 8px;
         }
-        .ttd-jabatan { font-size: .72rem; font-weight: 700; color: #1a3c2b; text-transform: uppercase; }
+        .ttd-jabatan { font-size: .72rem; font-weight: 700; color: #16365c; text-transform: uppercase; }
         .ttd-space {
             height: 64px;
             display: flex;
@@ -184,7 +184,7 @@
         .qr-label { font-size: .68rem; color: #6c757d; margin-top: 4px; }
 
         .validity-info { font-size: .75rem; color: #6c757d; }
-        .validity-info strong { display: block; color: #28a745; }
+        .validity-info strong { display: block; color: #2f8a5b; }
 
         /* ─── Print Styles ─── */
         @media print {
@@ -224,7 +224,7 @@
             <?php if (!empty($profil['logo'])): ?>
             <img src="<?= url('uploads/logo/' . e($profil['logo'])) ?>" alt="Logo" class="kop-logo">
             <?php else: ?>
-            <div class="kop-logo-placeholder">🏦</div>
+            <div class="kop-logo-placeholder"><i class="bi bi-bank2"></i></div>
             <?php endif; ?>
             <div>
                 <div class="kop-nama"><?= e($profil['nama_koperasi'] ?? 'Koperasi') ?></div>
@@ -232,11 +232,11 @@
                 <div class="kop-moto"><em>"<?= e($profil['moto']) ?>"</em></div>
                 <?php endif; ?>
                 <div class="kop-alamat">
-                    <i>📍</i> <?= e($profil['alamat'] ?? '') ?>
+                    <i class="bi bi-geo-alt"></i> <?= e($profil['alamat'] ?? '') ?>
                 </div>
                 <div class="kop-norek">
-                    <?= !empty($profil['telepon']) ? '📞 ' . e($profil['telepon']) : '' ?>
-                    <?= !empty($profil['email'])   ? ' | ✉ ' . e($profil['email']) : '' ?>
+                    <?= !empty($profil['telepon']) ? 'Telp. ' . e($profil['telepon']) : '' ?>
+                    <?= !empty($profil['email'])   ? ' · ' . e($profil['email']) : '' ?>
                     <?= !empty($profil['no_badan_hukum']) ? ' | No. BH: ' . e($profil['no_badan_hukum']) : '' ?>
                 </div>
             </div>
@@ -339,7 +339,7 @@
     QRCode.toCanvas(document.getElementById('qrCanvas'), verifikasiUrl, {
         width  : 80,
         margin : 1,
-        color  : { dark: '#1a3c2b', light: '#ffffff' },
+        color  : { dark: '#16365c', light: '#ffffff' },
     });
 </script>
 </body>

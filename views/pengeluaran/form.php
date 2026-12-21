@@ -5,13 +5,10 @@
 $isEdit = !empty($pengeluaran);
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-<?= $isEdit ? 'pencil-square' : 'plus-circle-fill' ?> me-2 text-danger"></i>
-            <?= $isEdit ? 'Edit Pengeluaran' : 'Ajukan Pengeluaran Baru' ?>
-        </h4>
-        <p class="text-muted mb-0 small">
+        <h1 class="page-title"><?= $isEdit ? 'Edit pengeluaran' : 'Ajukan pengeluaran baru' ?></h1>
+        <p class="page-sub">
             Pengeluaran yang diajukan akan melalui proses persetujuan bertahap.
         </p>
     </div>
@@ -26,7 +23,7 @@ $isEdit = !empty($pengeluaran);
     <div class="col-lg-8">
         <div class="card">
             <div class="card-header">
-                <i class="bi bi-file-earmark-plus me-2"></i>Formulir Pengeluaran
+                Formulir pengeluaran
             </div>
             <div class="card-body">
                 <form action="<?= url('pengeluaran?action=save' . ($isEdit ? '&id=' . $pengeluaran['id'] : '')) ?>"
@@ -40,7 +37,7 @@ $isEdit = !empty($pengeluaran);
                                    value="<?= e($pengeluaran['tanggal'] ?? date('Y-m-d')) ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Rekening Sumber <span class="text-danger">*</span></label>
+                            <label class="form-label">Rekening sumber <span class="text-danger">*</span></label>
                             <select name="id_rekening" class="form-select" required>
                                 <option value="">— Pilih Rekening —</option>
                                 <?php foreach ($rekenings as $r): ?>
@@ -53,7 +50,7 @@ $isEdit = !empty($pengeluaran);
                             </select>
                         </div>
                         <div class="col-12">
-                            <label class="form-label">Tujuan Pembayaran <span class="text-danger">*</span></label>
+                            <label class="form-label">Tujuan pembayaran <span class="text-danger">*</span></label>
                             <input type="text" name="tujuan" class="form-control" required
                                    placeholder="Untuk keperluan apa pengeluaran ini..."
                                    value="<?= e($pengeluaran['tujuan'] ?? '') ?>">
@@ -81,7 +78,7 @@ $isEdit = !empty($pengeluaran);
                             <div id="terbilangKeluar" class="form-text text-danger fw-semibold mt-1"></div>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Unit Usaha <small class="text-muted">(opsional)</small></label>
+                            <label class="form-label">Unit usaha <small class="text-muted">(opsional)</small></label>
                             <select name="id_unit_usaha" class="form-select">
                                 <option value="">— Pilih Unit Usaha —</option>
                                 <?php foreach ($unitUsahas as $u): ?>
@@ -93,7 +90,7 @@ $isEdit = !empty($pengeluaran);
                             </select>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Upload Bukti <small class="text-muted">(opsional)</small></label>
+                            <label class="form-label">Upload bukti <small class="text-muted">(opsional)</small></label>
                             <input type="file" name="bukti" class="form-control" accept=".jpg,.jpeg,.png,.pdf">
                         </div>
                         <div class="col-12">
@@ -107,7 +104,7 @@ $isEdit = !empty($pengeluaran);
                     <div class="d-flex gap-2 justify-content-end">
                         <a href="<?= url('pengeluaran') ?>" class="btn btn-outline-secondary">Batal</a>
                         <button type="submit" class="btn btn-danger">
-                            <i class="bi bi-send-fill me-1"></i>Simpan sebagai Draft
+                            <i class="bi bi-send me-1"></i>Simpan sebagai draft
                         </button>
                     </div>
                 </form>
@@ -117,9 +114,9 @@ $isEdit = !empty($pengeluaran);
 
     <!-- Info Alur Approval -->
     <div class="col-lg-4">
-        <div class="card border-info">
-            <div class="card-header bg-info bg-opacity-10">
-                <i class="bi bi-diagram-3 me-2 text-info"></i>Alur Persetujuan
+        <div class="card">
+            <div class="card-header">
+                Alur persetujuan
             </div>
             <div class="card-body small">
                 <p class="text-muted">Setelah disimpan sebagai Draft, pengeluaran harus melewati proses:</p>

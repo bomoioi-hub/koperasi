@@ -4,18 +4,16 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-person-circle me-2 text-primary"></i>Detail Anggota
-        </h4>
+        <h1 class="page-title">Detail anggota</h1>
         <p class="text-muted mb-0 small font-monospace"><?= e($anggota['no_anggota']) ?></p>
     </div>
     <div class="d-flex gap-2 flex-wrap">
         <?php if (hasRole(['admin','sekretaris'])): ?>
         <a href="<?= url('anggota?action=form&id=' . $anggota['id']) ?>"
            class="btn btn-sm btn-outline-warning">
-            <i class="bi bi-pencil-fill me-1"></i>Edit
+            <i class="bi bi-pencil me-1"></i>Edit
         </a>
         <?php endif; ?>
         <a href="<?= url('anggota') ?>" class="btn btn-sm btn-outline-secondary">
@@ -55,7 +53,7 @@
 
         <!-- Statistik Keuangan -->
         <div class="card">
-            <div class="card-header"><i class="bi bi-wallet2 me-2 text-success"></i>Statistik Keuangan</div>
+            <div class="card-header">Statistik keuangan</div>
             <div class="card-body">
                 <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
                     <span class="small text-muted">Total Setoran</span>
@@ -83,7 +81,7 @@
     <div class="col-lg-8">
         <!-- Data Lengkap -->
         <div class="card mb-4">
-            <div class="card-header"><i class="bi bi-info-circle me-2"></i>Data Identitas</div>
+            <div class="card-header">Data identitas</div>
             <div class="card-body">
                 <div class="row g-0">
                     <?php
@@ -113,7 +111,7 @@
         <!-- Riwayat Transaksi -->
         <div class="card">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-clock-history me-2"></i>Riwayat Transaksi</span>
+                <span>Riwayat transaksi</span>
                 <span class="badge bg-secondary"><?= count($riwayatTransaksi) ?></span>
             </div>
             <div class="card-body p-0">
@@ -127,7 +125,7 @@
                     <table class="table table-sm table-hover mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th>No. Transaksi</th>
+                                <th>No. transaksi</th>
                                 <th>Tanggal</th>
                                 <th>Kategori</th>
                                 <th class="text-end">Nominal</th>

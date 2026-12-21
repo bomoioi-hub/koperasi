@@ -13,12 +13,9 @@ $bisaApproval = isset($levelMap[$roleUser])
     && $pengeluaran['status'] === $statusMap[$levelMap[$roleUser]];
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-file-earmark-text-fill me-2 text-danger"></i>
-            Detail Pengeluaran
-        </h4>
+        <h1 class="page-title">Detail pengeluaran</h1>
         <p class="text-muted mb-0 small font-monospace"><?= e($pengeluaran['no_pengeluaran']) ?></p>
     </div>
     <div class="d-flex gap-2 flex-wrap">
@@ -28,13 +25,13 @@ $bisaApproval = isset($levelMap[$roleUser])
         <?php if (in_array($pengeluaran['status'], ['Disetujui','Selesai']) && $kwitansi): ?>
         <a href="<?= url('kwitansi?action=cetak&no=' . urlencode($kwitansi['no_kwitansi'])) ?>"
            class="btn btn-sm btn-primary" target="_blank">
-            <i class="bi bi-printer-fill me-1"></i>Cetak Kwitansi
+            <i class="bi bi-printer me-1"></i>Cetak kwitansi
         </a>
         <?php endif; ?>
         <?php if ($pengeluaran['status'] === 'Draft' && hasRole(['admin','kasir'])): ?>
         <a href="<?= url('pengeluaran?action=ajukan&id=' . $pengeluaran['id']) ?>"
            class="btn btn-sm btn-warning">
-            <i class="bi bi-send-fill me-1"></i>Ajukan Approval
+            <i class="bi bi-send me-1"></i>Ajukan approval
         </a>
         <?php endif; ?>
     </div>
@@ -47,7 +44,7 @@ $bisaApproval = isset($levelMap[$roleUser])
     <div class="col-lg-7">
         <div class="card mb-4">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-info-circle me-2"></i>Informasi Pengeluaran</span>
+                <span>Informasi pengeluaran</span>
                 <?= statusBadge($pengeluaran['status']) ?>
             </div>
             <div class="card-body">
@@ -95,24 +92,24 @@ $bisaApproval = isset($levelMap[$roleUser])
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <div class="text-muted small">Nominal Pengeluaran</div>
-                            <div class="fs-4 fw-bold text-danger">
+                            <div class="stat-value">
                                 <?= rupiahFormat((float)$pengeluaran['nominal']) ?>
                             </div>
                             <div class="text-muted small">
                                 Terbilang: <?= TerbilangHelper::convert((float)$pengeluaran['nominal']) ?>
                             </div>
                         </div>
-                        <i class="bi bi-cash-stack fs-1 text-danger opacity-25"></i>
+                        <i class="bi bi-cash-stack fs-1 opacity-25"></i>
                     </div>
                 </div>
 
                 <!-- Bukti -->
                 <?php if (!empty($pengeluaran['bukti'])): ?>
                 <div class="mt-3">
-                    <label class="form-label small text-muted">Bukti Pendukung</label><br>
+                    <label class="form-label small text-muted">Bukti pendukung</label><br>
                     <a href="<?= url('uploads/' . e($pengeluaran['bukti'])) ?>"
                        target="_blank" class="btn btn-sm btn-outline-secondary">
-                        <i class="bi bi-file-earmark-fill me-1"></i>Lihat Bukti
+                        <i class="bi bi-file-earmark me-1"></i>Lihat bukti
                     </a>
                 </div>
                 <?php endif; ?>
@@ -121,10 +118,9 @@ $bisaApproval = isset($levelMap[$roleUser])
 
         <!-- Form Approval (jika berwenang) -->
         <?php if ($bisaApproval): ?>
-        <div class="card border-warning">
-            <div class="card-header bg-warning bg-opacity-10">
-                <i class="bi bi-shield-check me-2 text-warning"></i>
-                Tindakan Persetujuan
+        <div class="card">
+            <div class="card-header">
+                Tindakan persetujuan
             </div>
             <div class="card-body">
                 <p class="small text-muted mb-3">
@@ -143,12 +139,12 @@ $bisaApproval = isset($levelMap[$roleUser])
                         <button type="submit" name="status_approval" value="setuju"
                                 class="btn btn-success flex-fill"
                                 onclick="return confirm('Yakin menyetujui pengeluaran ini?')">
-                            <i class="bi bi-check-circle-fill me-2"></i>Setujui
+                            <i class="bi bi-check-circle me-2"></i>Setujui
                         </button>
                         <button type="submit" name="status_approval" value="tolak"
                                 class="btn btn-danger flex-fill"
                                 onclick="return confirm('Yakin menolak pengeluaran ini? Akan dikembalikan ke Draft.')">
-                            <i class="bi bi-x-circle-fill me-2"></i>Tolak
+                            <i class="bi bi-x-circle me-2"></i>Tolak
                         </button>
                     </div>
                 </form>
@@ -158,10 +154,9 @@ $bisaApproval = isset($levelMap[$roleUser])
 
         <!-- Kwitansi Info -->
         <?php if ($kwitansi): ?>
-        <div class="card border-success mt-4">
-            <div class="card-header bg-success bg-opacity-10">
-                <i class="bi bi-receipt-cutoff me-2 text-success"></i>
-                Kwitansi Tersedia
+        <div class="card mt-4">
+            <div class="card-header">
+                Kwitansi tersedia
             </div>
             <div class="card-body d-flex justify-content-between align-items-center">
                 <div>
@@ -170,7 +165,7 @@ $bisaApproval = isset($levelMap[$roleUser])
                 </div>
                 <a href="<?= url('kwitansi?action=cetak&no=' . urlencode($kwitansi['no_kwitansi'])) ?>"
                    target="_blank" class="btn btn-sm btn-success">
-                    <i class="bi bi-printer-fill me-1"></i>Cetak PDF
+                    <i class="bi bi-printer me-1"></i>Cetak PDF
                 </a>
             </div>
         </div>
@@ -181,7 +176,7 @@ $bisaApproval = isset($levelMap[$roleUser])
     <div class="col-lg-5">
         <div class="card">
             <div class="card-header">
-                <i class="bi bi-diagram-3-fill me-2 text-primary"></i>Alur Approval
+                Alur approval
             </div>
             <div class="card-body">
                 <?php

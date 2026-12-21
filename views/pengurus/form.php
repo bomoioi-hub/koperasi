@@ -5,11 +5,8 @@
 $isEdit = !empty($pengurus);
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h4 class="fw-bold mb-0">
-        <i class="bi bi-person-check me-2 text-success"></i>
-        <?= $isEdit ? 'Edit Data Pengurus' : 'Tambah Pengurus Baru' ?>
-    </h4>
+<div class="page-head">
+    <h1 class="page-title"><?= $isEdit ? 'Edit data pengurus' : 'Tambah pengurus baru' ?></h1>
     <a href="<?= url('pengurus') ?>" class="btn btn-sm btn-outline-secondary">
         <i class="bi bi-arrow-left me-1"></i>Kembali
     </a>
@@ -20,7 +17,7 @@ $isEdit = !empty($pengurus);
 <div class="row justify-content-center">
     <div class="col-lg-8">
         <div class="card">
-            <div class="card-header"><i class="bi bi-person-lines-fill me-2"></i>Formulir Pengurus</div>
+            <div class="card-header">Formulir pengurus</div>
             <div class="card-body">
                 <form method="POST"
                       action="<?= url('pengurus?action=save' . ($isEdit ? '&id=' . $pengurus['id'] : '')) ?>"
@@ -29,7 +26,7 @@ $isEdit = !empty($pengurus);
 
                     <div class="row g-3">
                         <div class="col-12">
-                            <label class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                            <label class="form-label">Nama lengkap <span class="text-danger">*</span></label>
                             <input type="text" name="nama" class="form-control" required
                                    value="<?= e($pengurus['nama'] ?? '') ?>">
                         </div>
@@ -51,17 +48,17 @@ $isEdit = !empty($pengurus);
                                    value="<?= e($pengurus['nip_nik'] ?? '') ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Periode Mulai</label>
+                            <label class="form-label">Periode mulai</label>
                             <input type="date" name="periode_mulai" class="form-control"
                                    value="<?= e($pengurus['periode_mulai'] ?? '') ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Periode Akhir</label>
+                            <label class="form-label">Periode akhir</label>
                             <input type="date" name="periode_akhir" class="form-control"
                                    value="<?= e($pengurus['periode_akhir'] ?? '') ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Link ke Akun Sistem</label>
+                            <label class="form-label">Link ke akun sistem</label>
                             <select name="id_user" class="form-select">
                                 <option value="">— Tidak terhubung —</option>
                                 <?php foreach ($daftarUser as $u): ?>
@@ -94,7 +91,7 @@ $isEdit = !empty($pengurus);
                         </div>
 
                         <div class="col-md-6">
-                            <label class="form-label">Tanda Tangan Digital</label>
+                            <label class="form-label">Tanda tangan digital</label>
                             <input type="file" name="tanda_tangan" class="form-control form-control-sm"
                                    accept="image/jpeg,image/png">
                             <div class="form-text">PNG transparan disarankan. Akan muncul di kwitansi.</div>
@@ -111,7 +108,7 @@ $isEdit = !empty($pengurus);
                     <div class="d-flex gap-2 justify-content-end">
                         <a href="<?= url('pengurus') ?>" class="btn btn-outline-secondary">Batal</a>
                         <button type="submit" class="btn btn-success px-4">
-                            <i class="bi bi-check-circle-fill me-1"></i>Simpan
+                            <i class="bi bi-check-circle me-1"></i>Simpan
                         </button>
                     </div>
                 </form>

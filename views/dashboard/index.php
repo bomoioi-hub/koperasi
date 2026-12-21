@@ -1,26 +1,47 @@
 <?php
 /**
  * View Dashboard
- * Menampilkan statistik ringkasan keuangan, grafik bulanan,
- * notifikasi approval, dan aktivitas terbaru.
+ * Menampilkan statistik ringkasan keuangan, grafik arus kas bulanan,
+ * antrean persetujuan, saldo per rekening, dan aktivitas terbaru.
  */
+
+$bulanIndo = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+              'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+$periodeBulan = $bulanIndo[(int)date('n')] . ' ' . date('Y');
+$hariIndo = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+// Surplus/defisit dengan tanda yang jelas (sebelumnya memakai abs())
+$selisih   = (float)$totalMasukTahun - (float)$totalKeluarTahun;
+$isSurplus = $selisih >= 0;
+
+// Proporsi pemasukan : pengeluaran tahun berjalan
+$totalArus  = max(1, (float)$totalMasukTahun + (float)$totalKeluarTahun);
+$pctMasuk   = round((float)$totalMasukTahun / $totalArus * 100, 1);
+$pctKeluar  = round(100 - $pctMasuk, 1);
+
+/** Angka rupiah dengan "Rp" sebagai satuan kecil */
+$rp = fn(float $v): string => '<span class="cur">Rp</span>' . rupiahFormat($v, false);
+
+$aksiLabel = [
+    'login' => 'Login', 'logout' => 'Logout', 'tambah' => 'Tambah', 'edit' => 'Edit',
+    'hapus' => 'Hapus', 'cetak' => 'Cetak', 'approval' => 'Persetujuan',
+];
+$aksiWarna = [
+    'tambah' => 'var(--pos)', 'hapus' => 'var(--neg)', 'edit' => 'var(--warn)',
+    'approval' => 'var(--accent)',
+];
 ?>
 
 <!-- ============================================================
-     HEADING HALAMAN
+     KEPALA HALAMAN
      ============================================================ -->
-<div class="d-flex justify-content-between align-items-start mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-speedometer2 me-2 text-success"></i>Dashboard
-        </h4>
-        <p class="text-muted mb-0 small">
-            Selamat datang, <strong><?= e($_SESSION['user_nama']) ?></strong>
-            — <?= tanggalIndonesia(date('Y-m-d')) ?>
-        </p>
+        <h1 class="page-title">Ringkasan <?= e($periodeBulan) ?></h1>
+        <p class="page-sub"><?= $hariIndo[(int)date('w')] ?>, <?= tanggalIndonesia(date('Y-m-d')) ?></p>
     </div>
-    <a href="<?= url('laporan/harian') ?>" class="btn btn-sm btn-outline-primary">
-        <i class="bi bi-file-earmark-text me-1"></i>Laporan Harian
+    <a href="<?= url('laporan/harian') ?>" class="btn btn-outline-secondary">
+        <i class="bi bi-file-earmark-text"></i>Laporan harian
     </a>
 </div>
 
@@ -29,105 +50,126 @@
 <!-- ============================================================
      KARTU STATISTIK UTAMA
      ============================================================ -->
-<div class="row g-3 mb-4">
+<div class="row g-3 mb-3">
     <div class="col-sm-6 col-xl-3">
-        <div class="stat-card stat-saldo h-100">
-            <div class="stat-icon"><i class="bi bi-wallet2"></i></div>
-            <div class="stat-value"><?= rupiahFormat((float)$summary['total_saldo']) ?></div>
-            <div class="stat-label">Total Saldo Aktif</div>
+        <div class="stat-card h-100">
+            <div class="stat-label">Saldo aktif</div>
+            <div class="stat-value is-key"><?= $rp((float)$summary['total_saldo']) ?></div>
+            <div class="stat-note"><?= count($rekenings) ?> rekening kas dan bank</div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-3">
-        <div class="stat-card stat-pemasukan h-100">
-            <div class="stat-icon"><i class="bi bi-arrow-down-circle-fill"></i></div>
-            <div class="stat-value"><?= rupiahFormat((float)$summary['total_pemasukan_bulan']) ?></div>
-            <div class="stat-label">Pemasukan Bulan Ini</div>
+        <div class="stat-card h-100">
+            <div class="stat-label">Pemasukan bulan ini</div>
+            <div class="stat-value"><?= $rp((float)$summary['total_pemasukan_bulan']) ?></div>
+            <div class="stat-note"><?= e($periodeBulan) ?></div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-3">
-        <div class="stat-card stat-pengeluaran h-100">
-            <div class="stat-icon"><i class="bi bi-arrow-up-circle-fill"></i></div>
-            <div class="stat-value"><?= rupiahFormat((float)$summary['total_pengeluaran_bulan']) ?></div>
-            <div class="stat-label">Pengeluaran Bulan Ini</div>
+        <div class="stat-card h-100">
+            <div class="stat-label">Pengeluaran bulan ini</div>
+            <div class="stat-value"><?= $rp((float)$summary['total_pengeluaran_bulan']) ?></div>
+            <div class="stat-note"><?= e($periodeBulan) ?></div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-3">
-        <div class="stat-card stat-anggota h-100">
-            <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
-            <div class="stat-value"><?= number_format((int)$summary['total_anggota']) ?></div>
-            <div class="stat-label">Total Anggota Aktif</div>
+        <div class="stat-card h-100">
+            <div class="stat-label">Anggota aktif</div>
+            <div class="stat-value"><?= number_format((int)$summary['total_anggota'], 0, ',', '.') ?></div>
+            <div class="stat-note">Terdaftar di koperasi</div>
         </div>
     </div>
 </div>
 
 <!-- ============================================================
-     STATISTIK SEKUNDER (Hari Ini & Menunggu Approval)
+     STATISTIK SEKUNDER (Hari Ini, Menunggu Approval, Surplus/Defisit)
      ============================================================ -->
-<div class="row g-3 mb-4">
-    <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body text-center py-4">
-                <div class="fs-1 fw-bold text-primary"><?= (int)$summary['transaksi_hari_ini'] ?></div>
-                <div class="text-muted small">Transaksi Hari Ini</div>
-            </div>
+<div class="card mb-4">
+    <div class="stat-strip">
+        <div>
+            <span class="label">Transaksi hari ini</span>
+            <span class="value"><?= (int)$summary['transaksi_hari_ini'] ?></span>
         </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body text-center py-4">
-                <div class="fs-1 fw-bold text-warning"><?= (int)$summary['menunggu_approval'] ?></div>
-                <div class="text-muted small">Menunggu Approval</div>
-            </div>
+        <div>
+            <span class="label">Menunggu persetujuan</span>
+            <span class="value" style="<?= (int)$summary['menunggu_approval'] > 0 ? 'color:var(--warn)' : '' ?>">
+                <?= (int)$summary['menunggu_approval'] ?>
+            </span>
         </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body text-center py-4">
-                <?php
-                $selisih = (float)$totalMasukTahun - (float)$totalKeluarTahun;
-                $warna   = $selisih >= 0 ? 'success' : 'danger';
-                ?>
-                <div class="fs-1 fw-bold text-<?= $warna ?>"><?= rupiahFormat(abs($selisih)) ?></div>
-                <div class="text-muted small">Surplus/Defisit Tahun <?= date('Y') ?></div>
-            </div>
+        <div>
+            <span class="label"><?= $isSurplus ? 'Surplus' : 'Defisit' ?> tahun <?= date('Y') ?></span>
+            <span class="value" style="color:var(<?= $isSurplus ? '--pos' : '--neg' ?>)">
+                <?= $isSurplus ? '+' : '−' ?><?= rupiahFormat(abs($selisih)) ?>
+            </span>
         </div>
     </div>
 </div>
 
 <!-- ============================================================
-     GRAFIK KEUANGAN BULANAN
+     GRAFIK ARUS KAS & PROPORSI TAHUNAN
      ============================================================ -->
 <div class="row g-3 mb-4">
     <div class="col-lg-8">
         <div class="card h-100">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-bar-chart-fill me-2 text-primary"></i>Grafik Keuangan 12 Bulan Terakhir</span>
-                <div class="btn-group btn-group-sm" role="group">
-                    <button type="button" class="btn btn-outline-secondary active" id="btnBarChart">Bar</button>
-                    <button type="button" class="btn btn-outline-secondary" id="btnLineChart">Line</button>
+            <div class="card-header d-flex justify-content-between align-items-center gap-3 flex-wrap">
+                <span>Arus kas 12 bulan terakhir</span>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="legend">
+                        <span><i style="background:var(--accent)"></i>Pemasukan</span>
+                        <span><i style="background:var(--viz-neutral)"></i>Pengeluaran</span>
+                    </div>
+                    <div class="btn-group" role="group" aria-label="Jenis grafik">
+                        <button type="button" class="btn btn-outline-secondary active" id="btnBarChart">Batang</button>
+                        <button type="button" class="btn btn-outline-secondary" id="btnLineChart">Garis</button>
+                    </div>
                 </div>
             </div>
             <div class="card-body">
-                <canvas id="grafikBulanan" height="100"></canvas>
+                <div style="position:relative;height:280px;">
+                    <canvas id="grafikBulanan"></canvas>
+                </div>
             </div>
         </div>
     </div>
     <div class="col-lg-4">
         <div class="card h-100">
-            <div class="card-header">
-                <i class="bi bi-pie-chart-fill me-2 text-success"></i>Proporsi Tahun <?= date('Y') ?>
-            </div>
-            <div class="card-body d-flex flex-column align-items-center justify-content-center">
-                <canvas id="grafikProporsi" style="max-height:200px;"></canvas>
-                <div class="d-flex gap-3 mt-3 flex-wrap justify-content-center">
-                    <div class="text-center">
-                        <div class="badge bg-success mb-1">Pemasukan</div>
-                        <div class="small fw-semibold"><?= rupiahFormat((float)$totalMasukTahun) ?></div>
+            <div class="card-header">Pemasukan dan pengeluaran <?= date('Y') ?></div>
+            <div class="card-body d-flex flex-column justify-content-between gap-4">
+                <div>
+                    <div class="stat-label mb-2"><?= $isSurplus ? 'Surplus' : 'Defisit' ?> berjalan</div>
+                    <div class="stat-value" style="color:var(<?= $isSurplus ? '--pos' : '--neg' ?>)">
+                        <span class="cur" style="color:inherit;opacity:.7"><?= $isSurplus ? '+' : '−' ?>Rp</span><?= rupiahFormat(abs($selisih), false) ?>
                     </div>
-                    <div class="text-center">
-                        <div class="badge bg-danger mb-1">Pengeluaran</div>
-                        <div class="small fw-semibold"><?= rupiahFormat((float)$totalKeluarTahun) ?></div>
+                </div>
+
+                <div class="share-bar" role="img"
+                     aria-label="Pemasukan <?= $pctMasuk ?> persen, pengeluaran <?= $pctKeluar ?> persen">
+                    <span style="width:<?= $pctMasuk ?>%;background:var(--accent)"></span>
+                    <span style="width:<?= $pctKeluar ?>%;background:var(--viz-neutral)"></span>
+                </div>
+
+                <div class="d-flex flex-column gap-3">
+                    <div class="d-flex justify-content-between align-items-baseline">
+                        <span class="d-inline-flex align-items-center gap-2 small text-secondary">
+                            <span class="status-dot" style="background:var(--accent)"></span>Pemasukan
+                        </span>
+                        <span class="num fw-medium"><?= rupiahFormat((float)$totalMasukTahun) ?>
+                            <span class="text-muted small ms-1"><?= number_format($pctMasuk, 1, ',', '.') ?>%</span></span>
                     </div>
+                    <div class="d-flex justify-content-between align-items-baseline">
+                        <span class="d-inline-flex align-items-center gap-2 small text-secondary">
+                            <span class="status-dot" style="background:var(--viz-neutral)"></span>Pengeluaran
+                        </span>
+                        <span class="num fw-medium"><?= rupiahFormat((float)$totalKeluarTahun) ?>
+                            <span class="text-muted small ms-1"><?= number_format($pctKeluar, 1, ',', '.') ?>%</span></span>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-baseline pt-3" style="border-top:1px solid var(--line)">
+                    <span class="small text-secondary">Rasio pengeluaran terhadap pemasukan</span>
+                    <span class="num fw-medium"><?= (float)$totalMasukTahun > 0
+                        ? number_format((float)$totalKeluarTahun / (float)$totalMasukTahun * 100, 1, ',', '.') . '%'
+                        : '—' ?></span>
                 </div>
             </div>
         </div>
@@ -135,50 +177,46 @@
 </div>
 
 <!-- ============================================================
-     NOTIFIKASI APPROVAL & TRANSAKSI TERBARU
+     ANTREAN PERSETUJUAN & SALDO PER REKENING
      ============================================================ -->
 <div class="row g-3 mb-4">
-    <!-- Menunggu Approval (sesuai role) -->
     <?php if (!empty($menungguApproval)): ?>
     <div class="col-lg-6">
-        <div class="card border-warning h-100">
-            <div class="card-header bg-warning bg-opacity-10">
-                <i class="bi bi-hourglass-split me-2 text-warning"></i>
-                <strong>Menunggu Persetujuan Anda</strong>
-                <span class="badge bg-warning text-dark ms-2"><?= count($menungguApproval) ?></span>
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span class="d-inline-flex align-items-center gap-2">
+                    <span class="status-dot" style="background:var(--warn)"></span>
+                    Menunggu persetujuan Anda
+                </span>
+                <span class="card-meta num"><?= count($menungguApproval) ?> pengajuan</span>
             </div>
-            <div class="card-body p-0">
-                <div class="list-group list-group-flush">
-                    <?php foreach ($menungguApproval as $ap): ?>
-                    <div class="list-group-item list-group-item-action">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <div>
-                                <div class="fw-semibold small"><?= e($ap['no_pengeluaran']) ?></div>
-                                <div class="text-muted" style="font-size:.8rem;">
-                                    <?= e($ap['tujuan']) ?> &bull; <?= e($ap['nama_kategori']) ?>
-                                </div>
-                                <div class="text-muted" style="font-size:.78rem;">
-                                    Diajukan: <?= e($ap['nama_user']) ?> &bull; <?= tanggalIndonesia($ap['tanggal']) ?>
-                                </div>
+            <div class="list-group list-group-flush">
+                <?php foreach ($menungguApproval as $ap): ?>
+                <a href="<?= url('pengeluaran/detail/' . $ap['id']) ?>"
+                   class="list-group-item list-group-item-action px-4 py-3">
+                    <div class="d-flex justify-content-between align-items-start gap-3">
+                        <div class="min-w-0">
+                            <div class="fw-medium text-truncate"><?= e($ap['tujuan']) ?></div>
+                            <div class="small text-muted mt-1">
+                                <span class="docno"><?= e($ap['no_pengeluaran']) ?></span>
+                                · <?= e($ap['nama_kategori']) ?>
                             </div>
-                            <div class="text-end">
-                                <div class="fw-bold text-danger small">
-                                    <?= rupiahFormat((float)$ap['nominal']) ?>
-                                </div>
-                                <a href="<?= url('pengeluaran/detail/' . $ap['id']) ?>"
-                                   class="btn btn-xs btn-warning mt-1" style="font-size:.75rem;padding:2px 8px;">
-                                    <i class="bi bi-eye-fill"></i> Review
-                                </a>
+                            <div class="small text-muted">
+                                Diajukan <?= e($ap['nama_user']) ?>, <?= tanggalIndonesia($ap['tanggal']) ?>
                             </div>
                         </div>
+                        <div class="text-end flex-shrink-0">
+                            <div class="num fw-medium"><?= rupiahFormat((float)$ap['nominal']) ?></div>
+                            <div class="small mt-1" style="color:var(--accent-ink)">Tinjau <i class="bi bi-arrow-right"></i></div>
+                        </div>
                     </div>
-                    <?php endforeach; ?>
-                </div>
+                </a>
+                <?php endforeach; ?>
             </div>
             <?php if ((int)$summary['menunggu_approval'] > 5): ?>
             <div class="card-footer text-center">
                 <a href="<?= url('pengeluaran?status=' . urlencode($statusWaiting)) ?>" class="small">
-                    Lihat semua (<?= (int)$summary['menunggu_approval'] ?> transaksi)
+                    Lihat semua <?= (int)$summary['menunggu_approval'] ?> pengajuan
                 </a>
             </div>
             <?php endif; ?>
@@ -186,141 +224,128 @@
     </div>
     <?php endif; ?>
 
-    <!-- Rekening & Saldo -->
     <div class="col-lg-<?= !empty($menungguApproval) ? '6' : '12' ?>">
         <div class="card h-100">
-            <div class="card-header">
-                <i class="bi bi-wallet-fill me-2 text-success"></i>Saldo per Rekening
-            </div>
-            <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-sm mb-0">
-                        <thead class="table-light">
-                            <tr>
-                                <th>Rekening</th>
-                                <th>Jenis</th>
-                                <th class="text-end">Saldo</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        <?php foreach ($rekenings as $rek): ?>
-                        <tr>
-                            <td class="fw-semibold small"><?= e($rek['nama_rekening']) ?></td>
-                            <td>
-                                <span class="badge bg-<?= $rek['jenis'] === 'Kas' ? 'success' : 'primary' ?>-subtle
-                                      text-<?= $rek['jenis'] === 'Kas' ? 'success' : 'primary' ?>-emphasis small">
-                                    <?= e($rek['jenis']) ?>
-                                </span>
-                            </td>
-                            <td class="text-end fw-semibold small">
-                                <?= rupiahFormat((float)$rek['saldo_sekarang']) ?>
-                            </td>
-                        </tr>
-                        <?php endforeach; ?>
-                        </tbody>
-                        <tfoot class="table-success">
-                            <tr>
-                                <td colspan="2" class="fw-bold small">TOTAL</td>
-                                <td class="text-end fw-bold small">
-                                    <?= rupiahFormat((float)$summary['total_saldo']) ?>
-                                </td>
-                            </tr>
-                        </tfoot>
-                    </table>
+            <div class="card-header">Saldo per rekening</div>
+            <?php $saldoTotal = max(1, (float)$summary['total_saldo']); ?>
+            <div class="px-4 pt-3 pb-1">
+                <div class="share-bar" role="img" aria-label="Sebaran saldo per rekening">
+                    <?php foreach ($rekenings as $i => $rek):
+                        $w = max(0, (float)$rek['saldo_sekarang']) / $saldoTotal * 100;
+                        $op = max(.25, 1 - $i * .3); ?>
+                    <span style="width:<?= round($w, 2) ?>%;background:var(--accent);opacity:<?= $op ?>"></span>
+                    <?php endforeach; ?>
                 </div>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead>
+                        <tr>
+                            <th>Rekening</th>
+                            <th>Jenis</th>
+                            <th class="text-end">Saldo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($rekenings as $i => $rek): ?>
+                    <tr>
+                        <td>
+                            <span class="d-inline-flex align-items-center gap-2">
+                                <span class="status-dot" style="background:var(--accent);opacity:<?= max(.25, 1 - $i * .3) ?>"></span>
+                                <?= e($rek['nama_rekening']) ?>
+                            </span>
+                        </td>
+                        <td class="text-secondary small"><?= e($rek['jenis']) ?></td>
+                        <td class="text-end"><?= rupiahFormat((float)$rek['saldo_sekarang']) ?></td>
+                    </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">Total</td>
+                            <td class="text-end"><?= rupiahFormat((float)$summary['total_saldo']) ?></td>
+                        </tr>
+                    </tfoot>
+                </table>
             </div>
         </div>
     </div>
 </div>
 
 <!-- ============================================================
-     TRANSAKSI PEMASUKAN TERBARU
+     PEMASUKAN TERBARU & AKTIVITAS
      ============================================================ -->
 <div class="row g-3">
     <div class="col-lg-7">
-        <div class="card">
+        <div class="card h-100">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-arrow-down-circle me-2 text-success"></i>Pemasukan Terbaru</span>
-                <a href="<?= url('pemasukan') ?>" class="btn btn-sm btn-outline-success">Lihat Semua</a>
+                <span>Pemasukan terbaru</span>
+                <a href="<?= url('pemasukan') ?>" class="btn btn-sm btn-outline-secondary">Lihat semua</a>
             </div>
-            <div class="card-body p-0">
-                <div class="table-responsive">
-                    <table class="table table-sm mb-0 table-hover">
-                        <thead class="table-light">
-                            <tr>
-                                <th>No. Transaksi</th>
-                                <th>Kategori</th>
-                                <th>Anggota</th>
-                                <th class="text-end">Nominal</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        <?php if (empty($transaksiTerbaru)): ?>
-                        <tr><td colspan="4" class="text-center text-muted py-3">Belum ada transaksi</td></tr>
-                        <?php else: ?>
-                        <?php foreach ($transaksiTerbaru as $t): ?>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0 table-hover">
+                    <thead>
                         <tr>
-                            <td class="small">
-                                <span class="badge bg-light text-dark border"><?= e($t['no_transaksi']) ?></span>
-                                <div class="text-muted" style="font-size:.73rem;"><?= tanggalIndonesia($t['tanggal']) ?></div>
-                            </td>
-                            <td class="small"><?= e($t['nama_kategori']) ?></td>
-                            <td class="small text-muted"><?= e($t['nama_anggota'] ?: '—') ?></td>
-                            <td class="text-end fw-semibold small text-success">
-                                <?= rupiahFormat((float)$t['nominal']) ?>
-                            </td>
+                            <th>No. transaksi</th>
+                            <th>Kategori</th>
+                            <th>Anggota</th>
+                            <th class="text-end">Nominal</th>
                         </tr>
-                        <?php endforeach; ?>
-                        <?php endif; ?>
-                        </tbody>
-                    </table>
-                </div>
+                    </thead>
+                    <tbody>
+                    <?php if (empty($transaksiTerbaru)): ?>
+                    <tr><td colspan="4" class="text-center text-muted py-4">Belum ada transaksi</td></tr>
+                    <?php else: ?>
+                    <?php foreach ($transaksiTerbaru as $t): ?>
+                    <tr>
+                        <td>
+                            <div class="docno"><?= e($t['no_transaksi']) ?></div>
+                            <div class="text-muted" style="font-size:.75rem;"><?= tanggalIndonesia($t['tanggal']) ?></div>
+                        </td>
+                        <td><?= e($t['nama_kategori']) ?></td>
+                        <td class="text-secondary"><?= e($t['nama_anggota'] ?: '—') ?></td>
+                        <td class="text-end fw-medium"><?= rupiahFormat((float)$t['nominal']) ?></td>
+                    </tr>
+                    <?php endforeach; ?>
+                    <?php endif; ?>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
 
-    <!-- Log Aktivitas -->
     <div class="col-lg-5">
-        <div class="card">
+        <div class="card h-100">
             <div class="card-header d-flex justify-content-between align-items-center">
-                <span><i class="bi bi-clock-history me-2"></i>Aktivitas Terbaru</span>
+                <span>Aktivitas terbaru</span>
                 <?php if (hasRole('admin')): ?>
-                <a href="<?= url('audit') ?>" class="btn btn-sm btn-outline-secondary">Semua Log</a>
+                <a href="<?= url('audit') ?>" class="btn btn-sm btn-outline-secondary">Semua log</a>
                 <?php endif; ?>
             </div>
-            <div class="card-body p-0">
-                <div class="list-group list-group-flush" style="max-height:320px;overflow-y:auto;">
-                    <?php foreach ($aktivitasTerbaru as $log): ?>
-                    <div class="list-group-item px-3 py-2">
-                        <div class="d-flex gap-2 align-items-start">
-                            <div class="badge bg-<?= match($log['aksi']) {
-                                'login','logout' => 'secondary',
-                                'tambah'         => 'success',
-                                'edit'           => 'warning',
-                                'hapus'          => 'danger',
-                                'cetak'          => 'info',
-                                'approval'       => 'primary',
-                                default          => 'light text-dark'
-                            } ?> mt-1" style="font-size:.68rem;min-width:52px;text-align:center;">
-                                <?= e(strtoupper($log['aksi'])) ?>
+            <div class="list-group list-group-flush" style="max-height:340px;overflow-y:auto;">
+                <?php foreach ($aktivitasTerbaru as $log): ?>
+                <div class="list-group-item px-4 py-3">
+                    <div class="d-flex gap-3 align-items-start">
+                        <span class="status-dot mt-2" style="background:<?= $aksiWarna[$log['aksi']] ?? 'var(--text-3)' ?>"></span>
+                        <div class="flex-grow-1 min-w-0">
+                            <div class="d-flex justify-content-between gap-2">
+                                <span class="fw-medium text-truncate">
+                                    <?= e($log['nama_user'] ?? 'Sistem') ?>
+                                    <span class="text-secondary fw-normal">· <?= e($aksiLabel[$log['aksi']] ?? ucfirst($log['aksi'])) ?></span>
+                                </span>
+                                <span class="docno flex-shrink-0" style="color:var(--text-3)"><?= e(substr($log['created_at'], 11, 5)) ?></span>
                             </div>
-                            <div>
-                                <div class="small fw-semibold"><?= e($log['nama_user'] ?? 'Sistem') ?></div>
-                                <div class="text-muted" style="font-size:.78rem;">
-                                    <?= e($log['modul']) ?>
-                                    <?= $log['keterangan'] ? ' — ' . truncate($log['keterangan'], 40) : '' ?>
-                                </div>
-                                <div class="text-muted" style="font-size:.73rem;">
-                                    <?= datetimeIndonesia($log['created_at']) ?>
-                                </div>
+                            <div class="small text-muted text-truncate">
+                                <?= e($log['modul']) ?><?= $log['keterangan'] ? ' — ' . truncate($log['keterangan'], 48) : '' ?>
                             </div>
+                            <div class="text-muted" style="font-size:.75rem;"><?= tanggalIndonesia(substr($log['created_at'], 0, 10)) ?></div>
                         </div>
                     </div>
-                    <?php endforeach; ?>
-                    <?php if (empty($aktivitasTerbaru)): ?>
-                    <div class="list-group-item text-center text-muted py-3 small">Belum ada aktivitas</div>
-                    <?php endif; ?>
                 </div>
+                <?php endforeach; ?>
+                <?php if (empty($aktivitasTerbaru)): ?>
+                <div class="list-group-item text-center text-muted py-4 small">Belum ada aktivitas</div>
+                <?php endif; ?>
             </div>
         </div>
     </div>
@@ -333,97 +358,116 @@
 $inlineScript = <<<JS
 (function () {
     const DATA = {$chartData};
+    const css  = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const last = DATA.labels.length - 1;
 
-    // ── Grafik Bar Bulanan ──
-    const ctxBar  = document.getElementById('grafikBulanan').getContext('2d');
-    let chartType = 'bar';
+    // Bulan berjalan memakai aksen penuh, bulan lain diredam
+    const alpha = (hex, a) => {
+        const h = hex.replace('#', '');
+        if (h.length !== 6) return hex;
+        const n = parseInt(h, 16);
+        return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+    };
+    const ringkas = v => {
+        v = Number(v);
+        if (Math.abs(v) >= 1e9) return 'Rp ' + (v / 1e9).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' M';
+        if (Math.abs(v) >= 1e6) return 'Rp ' + (v / 1e6).toLocaleString('id-ID', { maximumFractionDigits: 0 }) + ' jt';
+        return 'Rp ' + v.toLocaleString('id-ID');
+    };
 
-    const chartConfig = {
-        type: chartType,
-        data: {
-            labels  : DATA.labels,
-            datasets: [
-                {
-                    label          : 'Pemasukan',
-                    data           : DATA.pemasukan,
-                    backgroundColor: 'rgba(40,167,69,.75)',
-                    borderColor    : '#28a745',
-                    borderWidth    : 2,
-                    borderRadius   : 6,
-                    tension        : .4,
-                    fill           : false,
-                },
-                {
-                    label          : 'Pengeluaran',
-                    data           : DATA.pengeluaran,
-                    backgroundColor: 'rgba(220,53,69,.65)',
-                    borderColor    : '#dc3545',
-                    borderWidth    : 2,
-                    borderRadius   : 6,
-                    tension        : .4,
-                    fill           : false,
-                },
-            ],
-        },
+    function palette() {
+        const acc = css('--accent'), neu = css('--viz-neutral');
+        return {
+            acc, neu,
+            accBars: DATA.labels.map((_, i) => i === last ? acc : alpha(acc, .55)),
+            neuBars: DATA.labels.map((_, i) => i === last ? neu : alpha(neu, .75)),
+            grid: css('--line'), tick: css('--text-3'), mono: css('--font-mono') || 'monospace',
+        };
+    }
+
+    function datasets(type, p) {
+        const isLine = type === 'line';
+        return [
+            {
+                label: 'Pemasukan', data: DATA.pemasukan,
+                backgroundColor: isLine ? p.acc : p.accBars, borderColor: p.acc,
+                borderWidth: isLine ? 2 : 0, borderRadius: 4, borderSkipped: false,
+                pointRadius: isLine ? DATA.labels.map((_, i) => i === last ? 4 : 0) : 0,
+                pointBackgroundColor: p.acc, tension: .35, fill: false,
+                barPercentage: .7, categoryPercentage: .7,
+            },
+            {
+                label: 'Pengeluaran', data: DATA.pengeluaran,
+                backgroundColor: isLine ? p.neu : p.neuBars, borderColor: p.neu,
+                borderWidth: isLine ? 2 : 0, borderRadius: 4, borderSkipped: false,
+                pointRadius: isLine ? DATA.labels.map((_, i) => i === last ? 4 : 0) : 0,
+                pointBackgroundColor: p.neu, tension: .35, fill: false,
+                barPercentage: .7, categoryPercentage: .7,
+            },
+        ];
+    }
+
+    const ctx = document.getElementById('grafikBulanan').getContext('2d');
+    let type  = 'bar';
+    let p     = palette();
+
+    const grafikBulanan = new Chart(ctx, {
+        type,
+        data: { labels: DATA.labels, datasets: datasets(type, p) },
         options: {
-            responsive     : true,
-            maintainAspectRatio: true,
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: { duration: 300 },
+            interaction: { mode: 'index', intersect: false },
             plugins: {
-                legend   : { position: 'top', labels: { usePointStyle: true } },
-                tooltip  : {
+                legend: { display: false },
+                tooltip: {
+                    padding: 10, cornerRadius: 8, boxPadding: 4,
                     callbacks: {
-                        label(ctx) {
-                            return ' ' + ctx.dataset.label + ': Rp ' +
-                                   parseInt(ctx.raw).toLocaleString('id-ID');
+                        label(c) { return ' ' + c.dataset.label + ': Rp ' + parseInt(c.raw).toLocaleString('id-ID'); },
+                        footer(items) {
+                            const d = items.reduce((s, it) => s + (it.datasetIndex === 0 ? it.raw : -it.raw), 0);
+                            return 'Selisih: ' + (d >= 0 ? '+' : '−') + 'Rp ' + Math.abs(parseInt(d)).toLocaleString('id-ID');
                         }
                     }
                 }
             },
             scales: {
-                y: { ticks: { callback: v => 'Rp ' + parseInt(v).toLocaleString('id-ID') } }
+                x: {
+                    grid: { display: false }, border: { display: false },
+                    ticks: { color: p.tick, font: { family: p.mono, size: 11 } }
+                },
+                y: {
+                    beginAtZero: true,
+                    grid: { color: p.grid }, border: { display: false },
+                    ticks: { color: p.tick, font: { family: p.mono, size: 11 }, maxTicksLimit: 5, callback: ringkas }
+                }
             }
         }
-    };
+    });
 
-    const grafikBulanan = new Chart(ctxBar, chartConfig);
-
-    // Toggle Bar ↔ Line
-    document.getElementById('btnBarChart').addEventListener('click', function () {
-        grafikBulanan.config.type = 'bar';
+    function render(nextType) {
+        type = nextType || type;
+        p = palette();
+        grafikBulanan.config.type = type;
+        grafikBulanan.data.datasets = datasets(type, p);
+        const s = grafikBulanan.options.scales;
+        s.y.grid.color = p.grid; s.x.ticks.color = p.tick; s.y.ticks.color = p.tick;
         grafikBulanan.update();
-        this.classList.add('active');
-        document.getElementById('btnLineChart').classList.remove('active');
+    }
+
+    // Ganti Batang ↔ Garis
+    const btnBar = document.getElementById('btnBarChart');
+    const btnLine = document.getElementById('btnLineChart');
+    btnBar.addEventListener('click', function () {
+        render('bar'); this.classList.add('active'); btnLine.classList.remove('active');
     });
-    document.getElementById('btnLineChart').addEventListener('click', function () {
-        grafikBulanan.config.type = 'line';
-        grafikBulanan.update();
-        this.classList.add('active');
-        document.getElementById('btnBarChart').classList.remove('active');
+    btnLine.addEventListener('click', function () {
+        render('line'); this.classList.add('active'); btnBar.classList.remove('active');
     });
 
-    // ── Grafik Doughnut Proporsi ──
-    const ctxPie = document.getElementById('grafikProporsi').getContext('2d');
-    const totalM = DATA.pemasukan.reduce((a, b) => a + b, 0);
-    const totalK = DATA.pengeluaran.reduce((a, b) => a + b, 0);
-
-    new Chart(ctxPie, {
-        type: 'doughnut',
-        data: {
-            labels  : ['Pemasukan', 'Pengeluaran'],
-            datasets: [{
-                data           : [totalM, totalK],
-                backgroundColor: ['rgba(40,167,69,.8)', 'rgba(220,53,69,.8)'],
-                borderWidth    : 2,
-                hoverOffset    : 4,
-            }],
-        },
-        options: {
-            responsive          : true,
-            maintainAspectRatio : true,
-            plugins             : { legend: { display: false } },
-            cutout              : '68%',
-        }
-    });
+    // Warna grafik mengikuti tema terang/gelap
+    new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] });
 })();
 JS;
 ?>

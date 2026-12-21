@@ -4,16 +4,14 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-people-fill me-2 text-primary"></i>Data Anggota Koperasi
-        </h4>
-        <p class="text-muted mb-0 small">Kelola seluruh data anggota aktif dan riwayat keanggotaan.</p>
+        <h1 class="page-title">Data anggota koperasi</h1>
+        <p class="page-sub">Kelola seluruh data anggota aktif dan riwayat keanggotaan.</p>
     </div>
     <?php if (hasRole(['admin','sekretaris'])): ?>
     <a href="<?= url('anggota?action=form') ?>" class="btn btn-primary">
-        <i class="bi bi-person-plus-fill me-1"></i>Tambah Anggota
+        <i class="bi bi-person-plus me-1"></i>Tambah anggota
     </a>
     <?php endif; ?>
 </div>
@@ -23,34 +21,34 @@
 <!-- Kartu Statistik Anggota -->
 <div class="row g-3 mb-4">
     <div class="col-sm-6 col-xl-3">
-        <div class="card border-0 bg-primary bg-opacity-10 h-100">
-            <div class="card-body text-center py-3">
-                <div class="fs-2 fw-bold text-primary"><?= number_format((int)$statsAnggota['total']) ?></div>
-                <div class="small text-muted">Total Anggota</div>
+        <div class="card h-100">
+            <div class="card-body stat-body">
+                <div class="stat-label">Total anggota</div>
+                <div class="stat-value"><?= number_format((int)$statsAnggota['total']) ?></div>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-3">
-        <div class="card border-0 bg-success bg-opacity-10 h-100">
-            <div class="card-body text-center py-3">
-                <div class="fs-2 fw-bold text-success"><?= number_format((int)$statsAnggota['aktif']) ?></div>
-                <div class="small text-muted">Anggota Aktif</div>
+        <div class="card h-100">
+            <div class="card-body stat-body">
+                <div class="stat-label">Anggota aktif</div>
+                <div class="stat-value"><?= number_format((int)$statsAnggota['aktif']) ?></div>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-3">
-        <div class="card border-0 bg-warning bg-opacity-10 h-100">
-            <div class="card-body text-center py-3">
-                <div class="fs-2 fw-bold text-warning"><?= number_format((int)$statsAnggota['tidak_aktif']) ?></div>
-                <div class="small text-muted">Tidak Aktif</div>
+        <div class="card h-100">
+            <div class="card-body stat-body">
+                <div class="stat-label">Tidak aktif</div>
+                <div class="stat-value"><?= number_format((int)$statsAnggota['tidak_aktif']) ?></div>
             </div>
         </div>
     </div>
     <div class="col-sm-6 col-xl-3">
-        <div class="card border-0 bg-danger bg-opacity-10 h-100">
-            <div class="card-body text-center py-3">
-                <div class="fs-2 fw-bold text-danger"><?= number_format((int)$statsAnggota['keluar']) ?></div>
-                <div class="small text-muted">Keluar</div>
+        <div class="card h-100">
+            <div class="card-body stat-body">
+                <div class="stat-label">Keluar</div>
+                <div class="stat-value"><?= number_format((int)$statsAnggota['keluar']) ?></div>
             </div>
         </div>
     </div>
@@ -62,7 +60,7 @@
         <form method="GET" action="<?= url('anggota') ?>">
             <div class="row g-2 align-items-end">
                 <div class="col-md-5">
-                    <label class="form-label small">Cari Anggota</label>
+                    <label class="form-label small">Cari anggota</label>
                     <input type="text" name="search" class="form-control form-control-sm"
                            placeholder="Nama, No. Anggota, NIK, atau No. HP..."
                            value="<?= e($search) ?>">
@@ -97,8 +95,7 @@
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
         <span>
-            <i class="bi bi-table me-2"></i>
-            Daftar Anggota
+            Daftar anggota
             <span class="badge bg-secondary ms-1"><?= count($daftarAnggota) ?></span>
         </span>
         <div class="d-flex gap-2">
@@ -114,11 +111,11 @@
                 <thead class="table-light">
                     <tr>
                         <th width="36">Foto</th>
-                        <th>No. Anggota</th>
-                        <th>Nama Lengkap</th>
+                        <th>No. anggota</th>
+                        <th>Nama lengkap</th>
                         <th>NIK</th>
                         <th>No. HP</th>
-                        <th>Tgl. Masuk</th>
+                        <th>Tgl. masuk</th>
                         <th>Status</th>
                         <th class="text-center no-sort" width="110">Aksi</th>
                     </tr>
@@ -140,7 +137,7 @@
                              class="rounded-circle object-fit-cover"
                              width="32" height="32" alt="Foto">
                         <?php else: ?>
-                        <div class="rounded-circle bg-primary bg-opacity-15 d-flex align-items-center justify-content-center"
+                        <div class="rounded-circle avatar-soft d-flex align-items-center justify-content-center"
                              style="width:32px;height:32px;">
                             <span class="text-primary fw-bold" style="font-size:.7rem;">
                                 <?= strtoupper(substr($a['nama'], 0, 2)) ?>
@@ -162,19 +159,19 @@
                         <div class="btn-group btn-group-sm">
                             <a href="<?= url('anggota?action=detail&id=' . $a['id']) ?>"
                                class="btn btn-outline-primary" title="Detail">
-                                <i class="bi bi-eye-fill"></i>
+                                <i class="bi bi-eye"></i>
                             </a>
                             <?php if (hasRole(['admin','sekretaris'])): ?>
                             <a href="<?= url('anggota?action=form&id=' . $a['id']) ?>"
                                class="btn btn-outline-warning" title="Edit">
-                                <i class="bi bi-pencil-fill"></i>
+                                <i class="bi bi-pencil"></i>
                             </a>
                             <?php if (hasRole('admin')): ?>
                             <a href="<?= url('anggota?action=hapus&id=' . $a['id']) ?>"
                                class="btn btn-outline-danger"
                                data-confirm-delete="<?= e($a['nama']) ?>"
                                title="Hapus">
-                                <i class="bi bi-trash3-fill"></i>
+                                <i class="bi bi-trash3"></i>
                             </a>
                             <?php endif; ?>
                             <?php endif; ?>

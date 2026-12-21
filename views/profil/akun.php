@@ -4,10 +4,10 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1"><i class="bi bi-person-circle me-2 text-primary"></i>Profil Saya</h4>
-        <p class="text-muted mb-0 small">Kelola informasi akun dan identitas digital Anda.</p>
+        <h1 class="page-title">Profil saya</h1>
+        <p class="page-sub">Kelola informasi akun dan identitas digital Anda.</p>
     </div>
 </div>
 
@@ -46,7 +46,7 @@
 
         <!-- Tanda Tangan Digital -->
         <div class="card">
-            <div class="card-header small"><i class="bi bi-pen me-1"></i>Tanda Tangan Digital</div>
+            <div class="card-header small">Tanda tangan digital</div>
             <div class="card-body text-center p-3">
                 <?php if (!empty($user['tanda_tangan'])): ?>
                 <div class="border rounded p-2 mb-2 bg-light">
@@ -68,14 +68,14 @@
     <!-- Form Edit -->
     <div class="col-lg-9">
         <div class="card">
-            <div class="card-header"><i class="bi bi-person-lines-fill me-2"></i>Edit Informasi Akun</div>
+            <div class="card-header">Edit informasi akun</div>
             <div class="card-body">
                 <form method="POST" action="<?= url('profil?action=akun') ?>" enctype="multipart/form-data">
                     <?= SecurityHelper::csrfField() ?>
 
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                            <label class="form-label">Nama lengkap <span class="text-danger">*</span></label>
                             <input type="text" name="nama" class="form-control" required
                                    value="<?= e($user['nama']) ?>">
                         </div>
@@ -91,18 +91,18 @@
                                    value="<?= e($user['email'] ?? '') ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">No. Telepon</label>
+                            <label class="form-label">No. telepon</label>
                             <input type="text" name="telepon" class="form-control"
                                    value="<?= e($user['telepon'] ?? '') ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Foto Profil</label>
+                            <label class="form-label">Foto profil</label>
                             <input type="file" name="foto" class="form-control form-control-sm"
                                    accept="image/jpeg,image/png" id="inputFotoAkun">
                             <div class="form-text">JPG/PNG, maks 2MB.</div>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Upload Tanda Tangan Digital</label>
+                            <label class="form-label">Upload tanda tangan digital</label>
                             <input type="file" name="tanda_tangan" class="form-control form-control-sm"
                                    accept="image/jpeg,image/png" id="inputTtd">
                             <div class="form-text">PNG transparan disarankan, maks 2MB.</div>
@@ -132,10 +132,10 @@
 
                     <div class="d-flex gap-2 justify-content-between align-items-center">
                         <a href="<?= url('profil?action=ganti-password') ?>" class="btn btn-outline-warning btn-sm">
-                            <i class="bi bi-key-fill me-1"></i>Ganti Password
+                            <i class="bi bi-key me-1"></i>Ganti password
                         </a>
                         <button type="submit" class="btn btn-primary px-4">
-                            <i class="bi bi-check-circle-fill me-1"></i>Simpan Perubahan
+                            <i class="bi bi-check-circle me-1"></i>Simpan perubahan
                         </button>
                     </div>
                 </form>

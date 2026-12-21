@@ -9,16 +9,14 @@ foreach ($daftarPengurus as $p) {
 }
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-person-check-fill me-2 text-success"></i>Data Pengurus Koperasi
-        </h4>
-        <p class="text-muted mb-0 small">Pengurus aktif yang berwenang menandatangani dokumen keuangan.</p>
+        <h1 class="page-title">Data pengurus koperasi</h1>
+        <p class="page-sub">Pengurus aktif yang berwenang menandatangani dokumen keuangan.</p>
     </div>
     <?php if (hasRole('admin')): ?>
     <a href="<?= url('pengurus?action=form') ?>" class="btn btn-success">
-        <i class="bi bi-person-plus-fill me-1"></i>Tambah Pengurus
+        <i class="bi bi-person-plus me-1"></i>Tambah pengurus
     </a>
     <?php endif; ?>
 </div>
@@ -89,12 +87,12 @@ foreach ($daftarPengurus as $p) {
             <div class="card-footer bg-transparent d-flex justify-content-center gap-2 py-2">
                 <a href="<?= url('pengurus?action=form&id=' . $p['id']) ?>"
                    class="btn btn-sm btn-outline-warning" title="Edit">
-                    <i class="bi bi-pencil-fill"></i> Edit
+                    <i class="bi bi-pencil"></i> Edit
                 </a>
                 <a href="<?= url('pengurus?action=hapus&id=' . $p['id']) ?>"
                    class="btn btn-sm btn-outline-danger"
                    data-confirm-delete="<?= e($p['nama'] . ' (' . $p['jabatan'] . ')') ?>">
-                    <i class="bi bi-trash3-fill"></i> Hapus
+                    <i class="bi bi-trash3"></i> Hapus
                 </a>
             </div>
             <?php endif; ?>
@@ -105,7 +103,7 @@ foreach ($daftarPengurus as $p) {
 
 <!-- Tabel ringkasan -->
 <div class="card">
-    <div class="card-header"><i class="bi bi-table me-2"></i>Tabel Pengurus</div>
+    <div class="card-header">Tabel pengurus</div>
     <div class="card-body p-0">
         <div class="table-responsive">
             <table class="table table-sm table-hover mb-0">
@@ -114,7 +112,7 @@ foreach ($daftarPengurus as $p) {
                         <th>Jabatan</th>
                         <th>Nama</th>
                         <th>NIP/NIK</th>
-                        <th>Akun Sistem</th>
+                        <th>Akun sistem</th>
                         <th>Periode</th>
                         <th>TTD</th>
                         <th>Status</th>
@@ -132,9 +130,9 @@ foreach ($daftarPengurus as $p) {
                     </td>
                     <td class="text-center">
                         <?php if (!empty($p['tanda_tangan'])): ?>
-                        <i class="bi bi-check-circle-fill text-success" title="TTD tersedia"></i>
+                        <i class="bi bi-check-circle" title="TTD tersedia"></i>
                         <?php else: ?>
-                        <i class="bi bi-x-circle-fill text-danger" title="Belum ada TTD"></i>
+                        <i class="bi bi-x-circle" title="Belum ada TTD"></i>
                         <?php endif; ?>
                     </td>
                     <td><?= statusBadge($p['status'] ? 'Aktif' : 'Tidak Aktif') ?></td>

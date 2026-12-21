@@ -4,10 +4,10 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1"><i class="bi bi-building me-2 text-success"></i>Profil Koperasi</h4>
-        <p class="text-muted mb-0 small">Data identitas koperasi yang tampil di laporan dan kwitansi.</p>
+        <h1 class="page-title">Profil koperasi</h1>
+        <p class="page-sub">Data identitas koperasi yang tampil di laporan dan kwitansi.</p>
     </div>
 </div>
 
@@ -20,11 +20,11 @@
         <!-- Kolom Kiri -->
         <div class="col-lg-8">
             <div class="card mb-4">
-                <div class="card-header"><i class="bi bi-info-circle me-2"></i>Identitas Koperasi</div>
+                <div class="card-header">Identitas koperasi</div>
                 <div class="card-body">
                     <div class="row g-3">
                         <div class="col-12">
-                            <label class="form-label">Nama Koperasi <span class="text-danger">*</span></label>
+                            <label class="form-label">Nama koperasi <span class="text-danger">*</span></label>
                             <input type="text" name="nama_koperasi" class="form-control" required
                                    value="<?= e($profil['nama_koperasi'] ?? '') ?>">
                         </div>
@@ -49,18 +49,18 @@
                                    value="<?= e($profil['website'] ?? '') ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Tanggal Berdiri</label>
+                            <label class="form-label">Tanggal berdiri</label>
                             <input type="date" name="tanggal_berdiri" class="form-control"
                                    value="<?= e($profil['tanggal_berdiri'] ?? '') ?>">
                         </div>
                         <div class="col-12">
-                            <label class="form-label">Moto / Tagline</label>
+                            <label class="form-label">Moto / tagline</label>
                             <input type="text" name="moto" class="form-control"
                                    placeholder="Contoh: Bersama Menuju Kesejahteraan"
                                    value="<?= e($profil['moto'] ?? '') ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Nomor Badan Hukum</label>
+                            <label class="form-label">Nomor badan hukum</label>
                             <input type="text" name="no_badan_hukum" class="form-control"
                                    value="<?= e($profil['no_badan_hukum'] ?? '') ?>">
                         </div>
@@ -78,7 +78,7 @@
         <!-- Kolom Kanan: Logo & Stempel -->
         <div class="col-lg-4">
             <div class="card mb-4">
-                <div class="card-header"><i class="bi bi-image me-2"></i>Logo Koperasi</div>
+                <div class="card-header">Logo koperasi</div>
                 <div class="card-body text-center">
                     <?php if (!empty($profil['logo'])): ?>
                     <img src="<?= url('uploads/logo/' . e($profil['logo'])) ?>"
@@ -96,7 +96,7 @@
             </div>
 
             <div class="card mb-4">
-                <div class="card-header"><i class="bi bi-patch-check me-2"></i>Stempel Digital</div>
+                <div class="card-header">Stempel digital</div>
                 <div class="card-body text-center">
                     <?php if (!empty($profil['stempel'])): ?>
                     <img src="<?= url('uploads/stempel/' . e($profil['stempel'])) ?>"
@@ -119,7 +119,7 @@
             <div class="d-flex gap-2 justify-content-end">
                 <button type="reset" class="btn btn-outline-secondary">Reset</button>
                 <button type="submit" class="btn btn-success px-4">
-                    <i class="bi bi-check-circle-fill me-2"></i>Simpan Profil
+                    <i class="bi bi-check-circle me-2"></i>Simpan profil
                 </button>
             </div>
         </div>

@@ -9,11 +9,11 @@
         body { background: #f0f4f0; font-family: 'Segoe UI', Georgia, serif; }
         .bukti-wrapper { max-width: 700px; margin: 24px auto; }
         .bukti-card { background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,.1); overflow: hidden; }
-        .bukti-header { background: linear-gradient(135deg, #1a3c2b, #2e6b47); color: white; padding: 20px 28px; display: flex; align-items: center; gap: 16px; }
+        .bukti-header { background: #16365c; color: white; padding: 20px 28px; display: flex; align-items: center; gap: 16px; }
         .bukti-body { padding: 24px 28px; }
         .kw-field { display: grid; grid-template-columns: 180px 12px 1fr; gap: 4px; margin-bottom: 10px; font-size: .9rem; }
         .kw-label { color: #555; font-weight: 500; }
-        .nominal-box { border: 2px solid #28a745; border-radius: 8px; padding: 12px 18px; margin: 16px 0; background: #f8fffe; }
+        .nominal-box { border: 2px solid #2f8a5b; border-radius: 8px; padding: 12px 18px; margin: 16px 0; background: #f8fafc; }
         .bukti-footer { background: #f8f9fa; border-top: 1px solid #e9ecef; padding: 12px 28px; text-align: right; font-size: .78rem; color: #6c757d; }
         @media print { body{background:white;} .no-print{display:none!important;} .bukti-card{box-shadow:none;} @page{margin:8mm;} }
     </style>
@@ -38,7 +38,7 @@
         </div>
         <div class="bukti-body">
             <div class="text-center mb-4">
-                <h5 class="fw-bold text-uppercase" style="letter-spacing:.1em;color:#1a3c2b;">
+                <h5 class="fw-bold text-uppercase" style="letter-spacing:.1em;color:#16365c;">
                     Bukti Penerimaan
                 </h5>
                 <div class="text-muted small font-monospace"><?= e($pemasukan['no_transaksi']) ?></div>
@@ -74,10 +74,10 @@
 
             <div class="nominal-box">
                 <div style="font-size:.75rem;color:#6c757d;text-transform:uppercase;">Uang Sejumlah</div>
-                <div style="font-size:1.6rem;font-weight:800;color:#1a3c2b;">
+                <div style="font-size:1.6rem;font-weight:600;color:#16365c;">
                     <?= rupiahFormat((float)$pemasukan['nominal']) ?>
                 </div>
-                <div style="font-size:.82rem;color:#2e6b47;font-style:italic;">
+                <div style="font-size:.82rem;color:#1f6fbf;font-style:italic;">
                     — <?= e($pemasukan['terbilang']) ?> —
                 </div>
             </div>

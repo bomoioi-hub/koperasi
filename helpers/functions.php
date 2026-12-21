@@ -77,6 +77,22 @@ function tanggalIndonesia(string $tanggal): string
 }
 
 /**
+ * Nama bulan dalam Bahasa Indonesia.
+ * Contoh: namaBulan(12) → Desember, namaBulan(12, true) → Des
+ *
+ * @param int  $bulan  Nomor bulan 1–12
+ * @param bool $pendek Pakai singkatan tiga huruf
+ * @return string      Nama bulan
+ */
+function namaBulan(int $bulan, bool $pendek = false): string
+{
+    $nama = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+             'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    $n = $nama[max(1, min(12, $bulan))];
+    return $pendek ? ($bulan === 8 ? 'Agu' : substr($n, 0, 3)) : $n;
+}
+
+/**
  * Memformat tanggal dan waktu.
  * Contoh: 2026-06-29 14:30:00 → 29 Juni 2026, 14:30 WIB
  *

@@ -5,11 +5,8 @@
 $isEdit = !empty($rekening);
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h4 class="fw-bold mb-0">
-        <i class="bi bi-wallet2 me-2 text-warning"></i>
-        <?= $isEdit ? 'Edit Rekening' : 'Tambah Rekening Baru' ?>
-    </h4>
+<div class="page-head">
+    <h1 class="page-title"><?= $isEdit ? 'Edit rekening' : 'Tambah rekening baru' ?></h1>
     <a href="<?= url('master?modul=rekening') ?>" class="btn btn-sm btn-outline-secondary">
         <i class="bi bi-arrow-left me-1"></i>Kembali
     </a>
@@ -20,7 +17,7 @@ $isEdit = !empty($rekening);
 <div class="row justify-content-center">
     <div class="col-lg-7">
         <div class="card">
-            <div class="card-header"><i class="bi bi-bank me-2"></i>Data Rekening</div>
+            <div class="card-header">Data rekening</div>
             <div class="card-body">
                 <form method="POST"
                       action="<?= url('master?modul=rekening&action=save' . ($isEdit ? '&id=' . $rekening['id'] : '')) ?>">
@@ -28,7 +25,7 @@ $isEdit = !empty($rekening);
 
                     <div class="row g-3">
                         <div class="col-12">
-                            <label class="form-label">Nama Rekening <span class="text-danger">*</span></label>
+                            <label class="form-label">Nama rekening <span class="text-danger">*</span></label>
                             <input type="text" name="nama_rekening" class="form-control" required
                                    placeholder="contoh: Kas Utama, BRI Simpanan"
                                    value="<?= e($rekening['nama_rekening'] ?? '') ?>">
@@ -43,27 +40,27 @@ $isEdit = !empty($rekening);
                         </div>
                         <div class="col-md-6" id="wrapperBank"
                              style="<?= ($rekening['jenis'] ?? 'Kas') !== 'Kas' ? '' : 'display:none;' ?>">
-                            <label class="form-label">Nama Bank</label>
+                            <label class="form-label">Nama bank</label>
                             <input type="text" name="nama_bank" class="form-control"
                                    placeholder="contoh: BRI, BNI, Mandiri"
                                    value="<?= e($rekening['nama_bank'] ?? '') ?>">
                         </div>
                         <div class="col-md-6" id="wrapperNoRek"
                              style="<?= ($rekening['jenis'] ?? 'Kas') !== 'Kas' ? '' : 'display:none;' ?>">
-                            <label class="form-label">Nomor Rekening</label>
+                            <label class="form-label">Nomor rekening</label>
                             <input type="text" name="no_rekening" class="form-control font-monospace"
                                    placeholder="xxxx-xxxx-xxxx"
                                    value="<?= e($rekening['no_rekening'] ?? '') ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Atas Nama</label>
+                            <label class="form-label">Atas nama</label>
                             <input type="text" name="atas_nama" class="form-control"
                                    placeholder="Nama pemilik rekening"
                                    value="<?= e($rekening['atas_nama'] ?? '') ?>">
                         </div>
                         <?php if (!$isEdit): ?>
                         <div class="col-md-6">
-                            <label class="form-label">Saldo Awal (Rp)</label>
+                            <label class="form-label">Saldo awal (Rp)</label>
                             <div class="input-group">
                                 <span class="input-group-text">Rp</span>
                                 <input type="text" name="saldo_awal" class="form-control"
@@ -74,7 +71,7 @@ $isEdit = !empty($rekening);
                         </div>
                         <?php else: ?>
                         <div class="col-md-6">
-                            <label class="form-label">Saldo Sekarang</label>
+                            <label class="form-label">Saldo sekarang</label>
                             <div class="form-control bg-light fw-bold text-success">
                                 <?= rupiahFormat((float)($rekening['saldo_sekarang'] ?? 0)) ?>
                             </div>
@@ -87,7 +84,7 @@ $isEdit = !empty($rekening);
                     <div class="d-flex gap-2 justify-content-end">
                         <a href="<?= url('master?modul=rekening') ?>" class="btn btn-outline-secondary">Batal</a>
                         <button type="submit" class="btn btn-warning px-4">
-                            <i class="bi bi-check-circle-fill me-1"></i>Simpan Rekening
+                            <i class="bi bi-check-circle me-1"></i>Simpan rekening
                         </button>
                     </div>
                 </form>

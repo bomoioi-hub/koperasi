@@ -2,15 +2,13 @@
 /**
  * View: Laporan Bulanan
  */
-$namaBulan = date('F Y', mktime(0,0,0,(int)explode('-',$bulan)[1],1,(int)explode('-',$bulan)[0]));
+$namaBulan = namaBulan((int)explode('-', $bulan)[1]) . ' ' . (int)explode('-', $bulan)[0];
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-calendar-month-fill me-2 text-primary"></i>Laporan Bulanan
-        </h4>
-        <p class="text-muted mb-0 small"><?= $namaBulan ?></p>
+        <h1 class="page-title">Laporan bulanan</h1>
+        <p class="page-sub"><?= $namaBulan ?></p>
     </div>
     <div class="d-flex gap-2 no-print">
         <button onclick="window.print()" class="btn btn-sm btn-outline-secondary">
@@ -26,7 +24,7 @@ $namaBulan = date('F Y', mktime(0,0,0,(int)explode('-',$bulan)[1],1,(int)explode
             <input type="hidden" name="tipe" value="bulanan">
             <div class="row g-2 align-items-end">
                 <div class="col-md-3">
-                    <label class="form-label small">Pilih Bulan</label>
+                    <label class="form-label small">Pilih bulan</label>
                     <input type="month" name="bulan" class="form-control form-control-sm"
                            value="<?= e($bulan) ?>">
                 </div>
@@ -46,7 +44,7 @@ $namaBulan = date('F Y', mktime(0,0,0,(int)explode('-',$bulan)[1],1,(int)explode
                         <i class="bi bi-chevron-left"></i>
                     </a>
                     <a href="<?= url('laporan?tipe=bulanan&bulan=' . date('Y-m')) ?>"
-                       class="btn btn-sm btn-outline-primary">Bulan Ini</a>
+                       class="btn btn-sm btn-outline-primary">Bulan ini</a>
                     <a href="<?= url("laporan?tipe=bulanan&bulan={$nextBulan}") ?>"
                        class="btn btn-sm btn-outline-secondary">
                         <i class="bi bi-chevron-right"></i>
@@ -61,24 +59,21 @@ $namaBulan = date('F Y', mktime(0,0,0,(int)explode('-',$bulan)[1],1,(int)explode
 <div class="row g-3 mb-4">
     <div class="col-md-4">
         <div class="stat-card stat-pemasukan">
-            <div class="stat-icon"><i class="bi bi-arrow-down-circle-fill"></i></div>
+            <div class="stat-label">Total pemasukan <?= $namaBulan ?></div>
             <div class="stat-value"><?= rupiahFormat((float)$totalMasuk) ?></div>
-            <div class="stat-label">Total Pemasukan <?= $namaBulan ?></div>
         </div>
     </div>
     <div class="col-md-4">
         <div class="stat-card stat-pengeluaran">
-            <div class="stat-icon"><i class="bi bi-arrow-up-circle-fill"></i></div>
+            <div class="stat-label">Total pengeluaran <?= $namaBulan ?></div>
             <div class="stat-value"><?= rupiahFormat((float)$totalKeluar) ?></div>
-            <div class="stat-label">Total Pengeluaran <?= $namaBulan ?></div>
         </div>
     </div>
     <div class="col-md-4">
         <?php $surplus = $totalMasuk - $totalKeluar; ?>
         <div class="stat-card <?= $surplus >= 0 ? 'stat-saldo' : 'stat-pengeluaran' ?>">
-            <div class="stat-icon"><i class="bi bi-graph-up-arrow"></i></div>
-            <div class="stat-value"><?= rupiahFormat(abs((float)$surplus)) ?></div>
-            <div class="stat-label"><?= $surplus >= 0 ? 'Surplus' : 'Defisit' ?> Bulan Ini</div>
+            <div class="stat-label"><?= $surplus >= 0 ? 'Surplus' : 'Defisit' ?> bulan ini</div>
+            <div class="stat-value"><?= ($surplus >= 0 ? '+' : '−') . rupiahFormat(abs((float)$surplus)) ?></div>
         </div>
     </div>
 </div>
@@ -86,8 +81,7 @@ $namaBulan = date('F Y', mktime(0,0,0,(int)explode('-',$bulan)[1],1,(int)explode
 <!-- Grafik Harian dalam Bulan -->
 <div class="card mb-4">
     <div class="card-header">
-        <i class="bi bi-bar-chart-line me-2 text-primary"></i>
-        Grafik Harian — <?= $namaBulan ?>
+        Grafik harian — <?= $namaBulan ?>
     </div>
     <div class="card-body">
         <canvas id="grafikHarian" height="80"></canvas>
@@ -98,9 +92,8 @@ $namaBulan = date('F Y', mktime(0,0,0,(int)explode('-',$bulan)[1],1,(int)explode
 <div class="row g-4">
     <div class="col-md-6">
         <div class="card h-100">
-            <div class="card-header bg-success text-white">
-                <i class="bi bi-arrow-down-circle-fill me-2"></i>
-                Pemasukan per Kategori
+            <div class="card-header">
+                Pemasukan per kategori
             </div>
             <div class="card-body p-0">
                 <table class="table table-sm mb-0">
@@ -131,7 +124,7 @@ $namaBulan = date('F Y', mktime(0,0,0,(int)explode('-',$bulan)[1],1,(int)explode
                                 <div class="progress flex-grow-1" style="height:4px;min-width:40px;">
                                     <div class="progress-bar bg-success" style="width:<?= $pct ?>%"></div>
                                 </div>
-                                <span><?= $pct ?>%</span>
+                                <span><?= number_format((float)$pct, 1, ',', '.') ?>%</span>
                             </div>
                         </td>
                     </tr>
@@ -140,7 +133,7 @@ $namaBulan = date('F Y', mktime(0,0,0,(int)explode('-',$bulan)[1],1,(int)explode
                     </tbody>
                     <tfoot class="table-success fw-bold">
                         <tr>
-                            <td colspan="3" class="text-end small">TOTAL</td>
+                            <td colspan="3" class="text-end small">Total</td>
                             <td class="text-end small"><?= rupiahFormat((float)$totalMasuk) ?></td>
                             <td class="text-end small">100%</td>
                         </tr>
@@ -151,9 +144,8 @@ $namaBulan = date('F Y', mktime(0,0,0,(int)explode('-',$bulan)[1],1,(int)explode
     </div>
     <div class="col-md-6">
         <div class="card h-100">
-            <div class="card-header bg-danger text-white">
-                <i class="bi bi-arrow-up-circle-fill me-2"></i>
-                Pengeluaran per Kategori
+            <div class="card-header">
+                Pengeluaran per kategori
             </div>
             <div class="card-body p-0">
                 <table class="table table-sm mb-0">
@@ -184,7 +176,7 @@ $namaBulan = date('F Y', mktime(0,0,0,(int)explode('-',$bulan)[1],1,(int)explode
                                 <div class="progress flex-grow-1" style="height:4px;min-width:40px;">
                                     <div class="progress-bar bg-danger" style="width:<?= $pct ?>%"></div>
                                 </div>
-                                <span><?= $pct ?>%</span>
+                                <span><?= number_format((float)$pct, 1, ',', '.') ?>%</span>
                             </div>
                         </td>
                     </tr>
@@ -193,7 +185,7 @@ $namaBulan = date('F Y', mktime(0,0,0,(int)explode('-',$bulan)[1],1,(int)explode
                     </tbody>
                     <tfoot class="table-danger fw-bold">
                         <tr>
-                            <td colspan="3" class="text-end small">TOTAL</td>
+                            <td colspan="3" class="text-end small">Total</td>
                             <td class="text-end small"><?= rupiahFormat((float)$totalKeluar) ?></td>
                             <td class="text-end small">100%</td>
                         </tr>

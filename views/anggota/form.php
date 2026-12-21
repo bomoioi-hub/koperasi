@@ -5,14 +5,11 @@
 $isEdit = !empty($anggota);
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-person-<?= $isEdit ? 'gear' : 'plus-fill' ?> me-2 text-primary"></i>
-            <?= $isEdit ? 'Edit Data Anggota' : 'Tambah Anggota Baru' ?>
-        </h4>
+        <h1 class="page-title"><?= $isEdit ? 'Edit data anggota' : 'Tambah anggota baru' ?></h1>
         <?php if ($isEdit): ?>
-        <p class="text-muted mb-0 small">
+        <p class="page-sub">
             No. Anggota: <strong class="font-monospace"><?= e($anggota['no_anggota']) ?></strong>
         </p>
         <?php endif; ?>
@@ -34,25 +31,25 @@ $isEdit = !empty($anggota);
         <!-- Kolom Kiri: Data Utama -->
         <div class="col-lg-8">
             <div class="card mb-4">
-                <div class="card-header"><i class="bi bi-person-lines-fill me-2"></i>Data Identitas</div>
+                <div class="card-header">Data identitas</div>
                 <div class="card-body">
                     <div class="row g-3">
                         <div class="col-12">
-                            <label class="form-label">Nama Lengkap <span class="text-danger">*</span></label>
+                            <label class="form-label">Nama lengkap <span class="text-danger">*</span></label>
                             <input type="text" name="nama" class="form-control" required
                                    placeholder="Nama lengkap sesuai KTP"
                                    value="<?= e($anggota['nama'] ?? '') ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">NIK (No. KTP)</label>
+                            <label class="form-label">NIK (no. KTP)</label>
                             <input type="text" name="nik" class="form-control" maxlength="16"
                                    placeholder="16 digit NIK"
                                    value="<?= e($anggota['nik'] ?? '') ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">No. HP / WhatsApp</label>
+                            <label class="form-label">No. HP / whatsApp</label>
                             <div class="input-group">
-                                <span class="input-group-text"><i class="bi bi-telephone-fill"></i></span>
+                                <span class="input-group-text"><i class="bi bi-telephone"></i></span>
                                 <input type="text" name="no_hp" class="form-control"
                                        placeholder="08xxxxxxxxxx"
                                        value="<?= e($anggota['no_hp'] ?? '') ?>">
@@ -65,12 +62,12 @@ $isEdit = !empty($anggota);
                                    value="<?= e($anggota['email'] ?? '') ?>">
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Tanggal Masuk <span class="text-danger">*</span></label>
+                            <label class="form-label">Tanggal masuk <span class="text-danger">*</span></label>
                             <input type="date" name="tanggal_masuk" class="form-control" required
                                    value="<?= e($anggota['tanggal_masuk'] ?? date('Y-m-d')) ?>">
                         </div>
                         <div class="col-12">
-                            <label class="form-label">Alamat Lengkap</label>
+                            <label class="form-label">Alamat lengkap</label>
                             <textarea name="alamat" class="form-control" rows="3"
                                       placeholder="Alamat lengkap sesuai KTP..."><?= e($anggota['alamat'] ?? '') ?></textarea>
                         </div>
@@ -79,7 +76,7 @@ $isEdit = !empty($anggota);
             </div>
 
             <div class="card">
-                <div class="card-header"><i class="bi bi-info-circle me-2"></i>Status Keanggotaan</div>
+                <div class="card-header">Status keanggotaan</div>
                 <div class="card-body">
                     <div class="row g-3">
                         <div class="col-md-6">
@@ -92,7 +89,7 @@ $isEdit = !empty($anggota);
                         </div>
                         <div class="col-md-6" id="wrapperTglKeluar"
                              style="<?= in_array($anggota['status'] ?? '', ['Keluar','Tidak Aktif']) ? '' : 'display:none;' ?>">
-                            <label class="form-label">Tanggal Keluar / Nonaktif</label>
+                            <label class="form-label">Tanggal keluar / nonaktif</label>
                             <input type="date" name="tanggal_keluar" class="form-control"
                                    value="<?= e($anggota['tanggal_keluar'] ?? '') ?>">
                         </div>
@@ -109,7 +106,7 @@ $isEdit = !empty($anggota);
         <!-- Kolom Kanan: Foto -->
         <div class="col-lg-4">
             <div class="card mb-4">
-                <div class="card-header"><i class="bi bi-camera-fill me-2"></i>Foto Anggota</div>
+                <div class="card-header">Foto anggota</div>
                 <div class="card-body text-center">
                     <div id="previewContainer" class="mb-3">
                         <?php if ($isEdit && !empty($anggota['foto'])): ?>
@@ -121,7 +118,7 @@ $isEdit = !empty($anggota);
                              class="rounded-circle bg-primary bg-opacity-10 border d-flex align-items-center
                                     justify-content-center mx-auto"
                              style="width:120px;height:120px;">
-                            <i class="bi bi-person-fill text-primary" style="font-size:3rem;"></i>
+                            <i class="bi bi-person" style="font-size:3rem;"></i>
                         </div>
                         <img id="fotoPreview" class="rounded-circle object-fit-cover border d-none"
                              width="120" height="120" alt="Preview">
@@ -134,7 +131,7 @@ $isEdit = !empty($anggota);
             </div>
 
             <!-- Info Nomor Anggota -->
-            <div class="card border-info">
+            <div class="card">
                 <div class="card-body small">
                     <div class="fw-semibold text-info mb-1">
                         <i class="bi bi-hash me-1"></i>Nomor Anggota
@@ -162,7 +159,7 @@ $isEdit = !empty($anggota);
                     <i class="bi bi-x-circle me-1"></i>Batal
                 </a>
                 <button type="submit" class="btn btn-primary px-4">
-                    <i class="bi bi-check-circle-fill me-1"></i>
+                    <i class="bi bi-check-circle me-1"></i>
                     <?= $isEdit ? 'Simpan Perubahan' : 'Daftarkan Anggota' ?>
                 </button>
             </div>

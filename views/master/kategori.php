@@ -4,17 +4,15 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-tags-fill me-2 text-warning"></i>Kategori Transaksi
-        </h4>
-        <p class="text-muted mb-0 small">
+        <h1 class="page-title">Kategori transaksi</h1>
+        <p class="page-sub">
             Kelola kategori untuk pengelompokan pemasukan dan pengeluaran koperasi.
         </p>
     </div>
     <a href="<?= url('master?modul=kategori&action=form') ?>" class="btn btn-primary">
-        <i class="bi bi-plus-lg me-1"></i>Tambah Kategori
+        <i class="bi bi-plus-lg me-1"></i>Tambah kategori
     </a>
 </div>
 
@@ -43,7 +41,7 @@
             <?php if (hasRole('admin')): ?>
             <a href="<?= url('master?modul=pengaturan') ?>"
                class="btn btn-sm btn-<?= $modul === 'pengaturan' ? 'primary' : 'outline-secondary' ?> ms-auto">
-                <i class="bi bi-gear-fill me-1"></i>Pengaturan
+                <i class="bi bi-gear me-1"></i>Pengaturan
             </a>
             <?php endif; ?>
         </div>
@@ -54,9 +52,8 @@
     <!-- Pemasukan -->
     <div class="col-md-6">
         <div class="card h-100">
-            <div class="card-header bg-success bg-opacity-10">
-                <i class="bi bi-arrow-down-circle-fill me-2 text-success"></i>
-                <strong>Kategori Pemasukan</strong>
+            <div class="card-header">
+                <strong>Kategori pemasukan</strong>
                 <span class="badge bg-success ms-2">
                     <?= count(array_filter($kategoris, fn($k) => $k['jenis'] === 'Pemasukan')) ?>
                 </span>
@@ -66,7 +63,7 @@
                     <thead class="table-light">
                         <tr>
                             <th>Kode</th>
-                            <th>Nama Kategori</th>
+                            <th>Nama kategori</th>
                             <th class="text-center">Transaksi</th>
                             <th class="text-center">Status</th>
                             <th class="text-center">Aksi</th>
@@ -93,13 +90,13 @@
                             <div class="btn-group btn-group-sm">
                                 <a href="<?= url('master?modul=kategori&action=form&id=' . $k['id']) ?>"
                                    class="btn btn-outline-warning btn-sm" title="Edit">
-                                    <i class="bi bi-pencil-fill"></i>
+                                    <i class="bi bi-pencil"></i>
                                 </a>
                                 <a href="<?= url('master?modul=kategori&action=hapus&id=' . $k['id']) ?>"
                                    class="btn btn-outline-danger btn-sm"
                                    data-confirm-delete="<?= e($k['nama']) ?>"
                                    title="Hapus">
-                                    <i class="bi bi-trash3-fill"></i>
+                                    <i class="bi bi-trash3"></i>
                                 </a>
                             </div>
                         </td>
@@ -115,9 +112,8 @@
     <!-- Pengeluaran -->
     <div class="col-md-6">
         <div class="card h-100">
-            <div class="card-header bg-danger bg-opacity-10">
-                <i class="bi bi-arrow-up-circle-fill me-2 text-danger"></i>
-                <strong>Kategori Pengeluaran</strong>
+            <div class="card-header">
+                <strong>Kategori pengeluaran</strong>
                 <span class="badge bg-danger ms-2">
                     <?= count(array_filter($kategoris, fn($k) => $k['jenis'] === 'Pengeluaran')) ?>
                 </span>
@@ -127,7 +123,7 @@
                     <thead class="table-light">
                         <tr>
                             <th>Kode</th>
-                            <th>Nama Kategori</th>
+                            <th>Nama kategori</th>
                             <th class="text-center">Transaksi</th>
                             <th class="text-center">Status</th>
                             <th class="text-center">Aksi</th>
@@ -153,12 +149,12 @@
                             <div class="btn-group btn-group-sm">
                                 <a href="<?= url('master?modul=kategori&action=form&id=' . $k['id']) ?>"
                                    class="btn btn-outline-warning btn-sm">
-                                    <i class="bi bi-pencil-fill"></i>
+                                    <i class="bi bi-pencil"></i>
                                 </a>
                                 <a href="<?= url('master?modul=kategori&action=hapus&id=' . $k['id']) ?>"
                                    class="btn btn-outline-danger btn-sm"
                                    data-confirm-delete="<?= e($k['nama']) ?>">
-                                    <i class="bi bi-trash3-fill"></i>
+                                    <i class="bi bi-trash3"></i>
                                 </a>
                             </div>
                         </td>

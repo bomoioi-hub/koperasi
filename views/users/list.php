@@ -4,15 +4,13 @@
  */
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-person-badge-fill me-2 text-primary"></i>Manajemen Pengguna
-        </h4>
-        <p class="text-muted mb-0 small">Kelola akun dan hak akses seluruh pengguna sistem.</p>
+        <h1 class="page-title">Manajemen pengguna</h1>
+        <p class="page-sub">Kelola akun dan hak akses seluruh pengguna sistem.</p>
     </div>
     <a href="<?= url('users?action=form') ?>" class="btn btn-primary">
-        <i class="bi bi-person-plus-fill me-1"></i>Tambah Pengguna
+        <i class="bi bi-person-plus me-1"></i>Tambah pengguna
     </a>
 </div>
 
@@ -34,8 +32,8 @@
     ?>
     <div class="col">
         <div class="card border-<?= $color ?> h-100">
-            <div class="card-body text-center py-3">
-                <div class="fs-4 fw-bold text-<?= $color ?>"><?= $jml ?></div>
+            <div class="card-body stat-body">
+                <div class="stat-value"><?= $jml ?></div>
                 <div class="small text-muted"><?= e($role['nama_role']) ?></div>
             </div>
         </div>
@@ -46,7 +44,7 @@
 <!-- Tabel Pengguna -->
 <div class="card">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <span><i class="bi bi-people-fill me-2"></i>Daftar Pengguna (<?= count($daftarUser) ?>)</span>
+        <span>Daftar pengguna (<?= count($daftarUser) ?>)</span>
     </div>
     <div class="card-body p-0">
         <div class="table-responsive">
@@ -58,7 +56,7 @@
                         <th>Username</th>
                         <th>Email</th>
                         <th>Role</th>
-                        <th>Login Terakhir</th>
+                        <th>Login terakhir</th>
                         <th>Status</th>
                         <th class="text-center no-sort" width="130">Aksi</th>
                     </tr>
@@ -109,7 +107,7 @@
                         <div class="btn-group btn-group-sm">
                             <a href="<?= url('users?action=form&id=' . $u['id']) ?>"
                                class="btn btn-outline-warning" title="Edit">
-                                <i class="bi bi-pencil-fill"></i>
+                                <i class="bi bi-pencil"></i>
                             </a>
                             <?php if ($u['id'] !== 1 && $u['id'] != $_SESSION['user_id']): ?>
                             <a href="<?= url('users?action=toggle&id=' . $u['id']) ?>"
@@ -122,7 +120,7 @@
                                class="btn btn-outline-danger"
                                data-confirm-delete="<?= e($u['nama']) ?>"
                                title="Hapus">
-                                <i class="bi bi-trash3-fill"></i>
+                                <i class="bi bi-trash3"></i>
                             </a>
                             <?php else: ?>
                             <button class="btn btn-outline-secondary" disabled title="Akun terlindungi">

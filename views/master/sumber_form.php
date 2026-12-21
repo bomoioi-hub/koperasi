@@ -4,11 +4,8 @@
  */
 $isEdit = !empty($sumber);
 ?>
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h4 class="fw-bold mb-0">
-        <i class="bi bi-layers me-2 text-info"></i>
-        <?= $isEdit ? 'Edit Sumber Dana' : 'Tambah Sumber Dana' ?>
-    </h4>
+<div class="page-head">
+    <h1 class="page-title"><?= $isEdit ? 'Edit sumber dana' : 'Tambah sumber dana' ?></h1>
     <a href="<?= url('master?modul=sumber') ?>" class="btn btn-sm btn-outline-secondary">
         <i class="bi bi-arrow-left me-1"></i>Kembali
     </a>
@@ -22,7 +19,7 @@ $isEdit = !empty($sumber);
                       action="<?= url('master?modul=sumber&action=save' . ($isEdit ? '&id=' . $sumber['id'] : '')) ?>">
                     <?= SecurityHelper::csrfField() ?>
                     <div class="mb-3">
-                        <label class="form-label">Nama Sumber Dana <span class="text-danger">*</span></label>
+                        <label class="form-label">Nama sumber dana <span class="text-danger">*</span></label>
                         <input type="text" name="nama" class="form-control" required
                                value="<?= e($sumber['nama'] ?? '') ?>">
                     </div>
@@ -33,7 +30,7 @@ $isEdit = !empty($sumber);
                     <div class="d-flex gap-2 justify-content-end">
                         <a href="<?= url('master?modul=sumber') ?>" class="btn btn-outline-secondary">Batal</a>
                         <button type="submit" class="btn btn-info text-white px-4">
-                            <i class="bi bi-check-circle-fill me-1"></i>Simpan
+                            <i class="bi bi-check-circle me-1"></i>Simpan
                         </button>
                     </div>
                 </form>

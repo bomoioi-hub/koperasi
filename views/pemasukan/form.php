@@ -5,14 +5,11 @@
 $isEdit = !empty($pemasukan);
 ?>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="page-head">
     <div>
-        <h4 class="fw-bold mb-1">
-            <i class="bi bi-<?= $isEdit ? 'pencil-square' : 'plus-circle-fill' ?> me-2 text-success"></i>
-            <?= $isEdit ? 'Edit Pemasukan' : 'Tambah Pemasukan' ?>
-        </h4>
+        <h1 class="page-title"><?= $isEdit ? 'Edit pemasukan' : 'Tambah pemasukan' ?></h1>
         <?php if ($isEdit): ?>
-        <p class="text-muted mb-0 small">ID: <?= e($pemasukan['no_transaksi']) ?></p>
+        <p class="page-sub">ID: <?= e($pemasukan['no_transaksi']) ?></p>
         <?php endif; ?>
     </div>
     <a href="<?= url('pemasukan') ?>" class="btn btn-sm btn-outline-secondary">
@@ -26,7 +23,7 @@ $isEdit = !empty($pemasukan);
     <div class="col-lg-8">
         <div class="card">
             <div class="card-header">
-                <i class="bi bi-form me-2"></i>Formulir Transaksi Pemasukan
+                Formulir transaksi pemasukan
             </div>
             <div class="card-body">
                 <form action="<?= url('pemasukan?action=save' . ($isEdit ? "&id={$pemasukan['id']}" : '')) ?>"
@@ -39,14 +36,14 @@ $isEdit = !empty($pemasukan);
                     <div class="row g-3">
                         <!-- Tanggal -->
                         <div class="col-md-6">
-                            <label class="form-label">Tanggal Transaksi <span class="text-danger">*</span></label>
+                            <label class="form-label">Tanggal transaksi <span class="text-danger">*</span></label>
                             <input type="date" name="tanggal" class="form-control" required
                                    value="<?= e($pemasukan['tanggal'] ?? date('Y-m-d')) ?>">
                         </div>
 
                         <!-- Rekening -->
                         <div class="col-md-6">
-                            <label class="form-label">Rekening / Kas <span class="text-danger">*</span></label>
+                            <label class="form-label">Rekening / kas <span class="text-danger">*</span></label>
                             <select name="id_rekening" class="form-select" required>
                                 <option value="">— Pilih Rekening —</option>
                                 <?php foreach ($rekenings as $rek): ?>
@@ -62,7 +59,7 @@ $isEdit = !empty($pemasukan);
 
                         <!-- Kategori -->
                         <div class="col-md-6">
-                            <label class="form-label">Kategori Pemasukan <span class="text-danger">*</span></label>
+                            <label class="form-label">Kategori pemasukan <span class="text-danger">*</span></label>
                             <select name="id_kategori" class="form-select" required>
                                 <option value="">— Pilih Kategori —</option>
                                 <?php foreach ($kategoris as $kat): ?>
@@ -102,7 +99,7 @@ $isEdit = !empty($pemasukan);
 
                         <!-- Sumber Dana -->
                         <div class="col-md-6">
-                            <label class="form-label">Sumber Dana <span class="text-muted small">(opsional)</span></label>
+                            <label class="form-label">Sumber dana <span class="text-muted small">(opsional)</span></label>
                             <select name="id_sumber_dana" class="form-select">
                                 <option value="">— Pilih Sumber Dana —</option>
                                 <?php foreach ($sumberDanas as $sd): ?>
@@ -116,7 +113,7 @@ $isEdit = !empty($pemasukan);
 
                         <!-- Unit Usaha -->
                         <div class="col-md-6">
-                            <label class="form-label">Unit Usaha <span class="text-muted small">(opsional)</span></label>
+                            <label class="form-label">Unit usaha <span class="text-muted small">(opsional)</span></label>
                             <select name="id_unit_usaha" class="form-select">
                                 <option value="">— Pilih Unit Usaha —</option>
                                 <?php foreach ($unitUsahas as $uu): ?>
@@ -137,7 +134,7 @@ $isEdit = !empty($pemasukan);
 
                         <!-- Upload Bukti -->
                         <div class="col-12">
-                            <label class="form-label">Bukti Pembayaran <span class="text-muted small">(JPG/PNG/PDF, maks 5MB)</span></label>
+                            <label class="form-label">Bukti pembayaran <span class="text-muted small">(JPG/PNG/PDF, maks 5MB)</span></label>
                             <input type="file" name="bukti" class="form-control" accept=".jpg,.jpeg,.png,.pdf"
                                    id="inputBukti">
                             <?php if ($isEdit && !empty($pemasukan['bukti'])): ?>
@@ -145,7 +142,7 @@ $isEdit = !empty($pemasukan);
                                 <small class="text-muted">Bukti saat ini:</small>
                                 <a href="<?= url('uploads/' . e($pemasukan['bukti'])) ?>"
                                    target="_blank" class="ms-2 small">
-                                    <i class="bi bi-file-earmark-fill me-1"></i>Lihat Bukti
+                                    <i class="bi bi-file-earmark me-1"></i>Lihat Bukti
                                 </a>
                             </div>
                             <?php endif; ?>
@@ -158,7 +155,7 @@ $isEdit = !empty($pemasukan);
                             <i class="bi bi-x-circle me-1"></i>Batal
                         </a>
                         <button type="submit" class="btn btn-success" id="btnSimpan">
-                            <i class="bi bi-check-circle-fill me-1"></i>
+                            <i class="bi bi-check-circle me-1"></i>
                             <?= $isEdit ? 'Simpan Perubahan' : 'Simpan Transaksi' ?>
                         </button>
                     </div>
@@ -169,9 +166,9 @@ $isEdit = !empty($pemasukan);
 
     <!-- Panduan Sidebar -->
     <div class="col-lg-4">
-        <div class="card border-info">
-            <div class="card-header bg-info bg-opacity-10">
-                <i class="bi bi-info-circle-fill me-2 text-info"></i>Panduan Pengisian
+        <div class="card">
+            <div class="card-header">
+                Panduan pengisian
             </div>
             <div class="card-body small text-muted">
                 <p>Pastikan seluruh data yang diisi sudah benar sebelum menyimpan, karena akan langsung memengaruhi saldo rekening.</p>

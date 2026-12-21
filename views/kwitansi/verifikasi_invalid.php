@@ -7,19 +7,20 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <style>
         body {
-            background: linear-gradient(135deg, #6c1f1f, #c0392b);
+            background: #f5f7fa;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-family: "IBM Plex Sans", system-ui, sans-serif;
         }
         .card-invalid {
             max-width: 400px;
             width: 100%;
             background: white;
-            border-radius: 20px;
+            border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 20px 60px rgba(0,0,0,.3);
+            box-shadow: 0 12px 32px rgba(15,30,55,.08);
             padding: 36px 28px;
             text-align: center;
         }
@@ -27,8 +28,8 @@
 </head>
 <body>
 <div class="card-invalid">
-    <div style="font-size:5rem;">❌</div>
-    <h4 class="fw-bold text-danger mt-3">Kwitansi Tidak Valid</h4>
+    <div style="width:56px;height:56px;border-radius:50%;background:rgba(194,69,61,.1);color:#c2453d;display:flex;align-items:center;justify-content:center;margin:0 auto;font-size:24px;"><i class="bi bi-x-lg"></i></div>
+    <h4 class="mt-3" style="font-weight:500;color:#16202e;">Kwitansi tidak valid</h4>
     <p class="text-muted">
         Kode QR yang Anda pindai tidak ditemukan dalam sistem
         atau kode verifikasi tidak valid.
@@ -43,7 +44,7 @@
         koperasi dengan membawa dokumen tersebut.
     </p>
     <a href="<?= url('') ?>" class="btn btn-outline-danger btn-sm mt-2">
-        Kembali ke Beranda
+        Kembali ke beranda
     </a>
 </div>
 </body>
