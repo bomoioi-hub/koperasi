@@ -365,18 +365,83 @@ class TransaksiModel
      */
     private function buatKwitansi(int $idPengeluaran): string
     {
+        self::pastikanKolomKodeVerifikasi($this->db);
+
         $noKwitansi = NomorHelper::generate('kwitansi');
+        // Token acak 20 karakter: QR tidak bisa ditebak dari nomor urut kwitansi
+        $kode       = bin2hex(random_bytes(10));
         $qrData     = json_encode([
             'no_kwitansi' => $noKwitansi,
             'id'          => $idPengeluaran,
-            'url'         => url('verifikasi?kode=' . urlencode($noKwitansi)),
+            'url'         => self::urlVerifikasi($noKwitansi, $kode),
         ]);
 
         return $this->db->insert(
-            "INSERT INTO kwitansi (no_kwitansi, id_pengeluaran, id_user, qr_data)
-             VALUES (?, ?, ?, ?)",
-            [$noKwitansi, $idPengeluaran, $_SESSION['user_id'], $qrData]
+            "INSERT INTO kwitansi (no_kwitansi, id_pengeluaran, id_user, qr_data, kode_verifikasi)
+             VALUES (?, ?, ?, ?, ?)",
+            [$noKwitansi, $idPengeluaran, $_SESSION['user_id'], $qrData, $kode]
         );
+    }
+
+    /** URL verifikasi publik yang dicetak sebagai QR di kwitansi */
+    public static function urlVerifikasi(string $noKwitansi, ?string $kode): string
+    {
+        return $kode
+            ? url('verifikasi?no=' . urlencode($noKwitansi) . '&kode=' . urlencode($kode))
+            : url('verifikasi?kode=' . urlencode($noKwitansi)); // format lama
+    }
+
+    /**
+     * Menambahkan kolom kode_verifikasi pada instalasi lama (sekali saja).
+     * Memakai information_schema agar jalan di MySQL maupun MariaDB.
+     */
+    public static function pastikanKolomKodeVerifikasi(Database $db): void
+    {
+        static $sudah = false;
+        if ($sudah) return;
+        $ada = $db->fetchOne(
+            "SELECT COUNT(*) AS n FROM information_schema.COLUMNS
+             WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'kwitansi' AND COLUMN_NAME = 'kode_verifikasi'"
+        );
+        if (empty($ada['n'])) {
+            $db->execute("ALTER TABLE kwitansi ADD COLUMN kode_verifikasi CHAR(20) DEFAULT NULL AFTER barcode");
+        }
+        $sudah = true;
+    }
+
+    /**
+     * Mencari kwitansi untuk halaman verifikasi publik.
+     * - Kwitansi baru: wajib nomor + token yang cocok; data lengkap ditampilkan.
+     * - Kwitansi lama (token NULL, QR hanya berisi nomor): tetap diakui,
+     *   tetapi hanya data dasar yang ditampilkan.
+     *
+     * @return array|false Data kwitansi dengan kunci 'terbatas' (bool), atau false
+     */
+    public function cariUntukVerifikasi(?string $no, string $kode): array|false
+    {
+        self::pastikanKolomKodeVerifikasi($this->db);
+        $nomor = $no ?: $kode; // format lama: ?kode=KWT-...
+        $k = $this->db->fetchOne(
+            "SELECT k.no_kwitansi, k.kode_verifikasi, k.created_at, k.jumlah_cetak,
+                    tp.tanggal, tp.tujuan, tp.nominal, tp.status,
+                    u.nama AS nama_kasir
+             FROM kwitansi k
+             JOIN transaksi_pengeluaran tp ON k.id_pengeluaran = tp.id
+             JOIN users u ON k.id_user = u.id
+             WHERE k.no_kwitansi = ?",
+            [$nomor]
+        );
+        if (!$k) return false;
+
+        if ($k['kode_verifikasi'] !== null) {
+            // Kwitansi bertoken: tolak bila token tidak ada atau tidak cocok
+            if (!$no || !hash_equals($k['kode_verifikasi'], $kode)) return false;
+            $k['terbatas'] = false;
+        } else {
+            $k['terbatas'] = true;
+        }
+        unset($k['kode_verifikasi']);
+        return $k;
     }
 
     /**

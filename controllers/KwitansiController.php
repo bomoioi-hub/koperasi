@@ -72,6 +72,20 @@ if ($action === 'list') {
     $transaksiModel = new TransaksiModel();
     $kwitansi       = $transaksiModel->getKwitansiByNomor($no);
 
+    // Tombol cetak di daftar pengeluaran mengirim nomor pengeluaran (KLR-...)
+    if (!$kwitansi) {
+        $row = Database::getInstance()->fetchOne(
+            "SELECT k.no_kwitansi FROM kwitansi k
+             JOIN transaksi_pengeluaran tp ON k.id_pengeluaran = tp.id
+             WHERE tp.no_pengeluaran = ?",
+            [$no]
+        );
+        if ($row) {
+            $no       = $row['no_kwitansi'];
+            $kwitansi = $transaksiModel->getKwitansiByNomor($no);
+        }
+    }
+
     if (!$kwitansi) {
         setFlash('danger', 'Kwitansi tidak ditemukan.');
         redirect('kwitansi');
@@ -88,25 +102,16 @@ if ($action === 'list') {
 // VERIFIKASI QR CODE (akses publik tanpa login)
 // ============================================================
 } elseif ($action === 'verifikasi') {
-    $kode = SecurityHelper::sanitizeString($_GET['kode'] ?? '');
+    $kode = trim((string)($_GET['kode'] ?? ''));
+    $no   = isset($_GET['no']) ? trim((string)$_GET['no']) : null;
 
-    if (empty($kode)) {
+    if ($kode === '' || strlen($kode) > 40 || ($no !== null && strlen($no) > 40)) {
         http_response_code(400);
         require_once BASE_PATH . '/views/kwitansi/verifikasi_invalid.php';
         exit;
     }
 
-    $db = Database::getInstance();
-    $kwitansi = $db->fetchOne(
-        "SELECT k.no_kwitansi, k.created_at, k.jumlah_cetak,
-                tp.tanggal, tp.tujuan, tp.nominal, tp.status,
-                u.nama AS nama_kasir
-         FROM kwitansi k
-         JOIN transaksi_pengeluaran tp ON k.id_pengeluaran = tp.id
-         JOIN users u ON k.id_user = u.id
-         WHERE k.no_kwitansi = ?",
-        [$kode]
-    );
+    $kwitansi = (new TransaksiModel())->cariUntukVerifikasi($no, $kode);
 
     require_once BASE_PATH . '/views/kwitansi/verifikasi.php';
 
