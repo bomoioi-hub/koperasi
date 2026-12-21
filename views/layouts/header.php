@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="<?= e(SecurityHelper::getCsrfToken()) ?>">
+    <meta name="app-url" content="<?= e(APP_URL) ?>">
     <title><?= e($pageTitle ?? 'Dashboard') ?> — <?= APP_NAME ?></title>
 
     <!-- Huruf: IBM Plex Sans untuk antarmuka, IBM Plex Mono untuk angka dan nomor dokumen -->
@@ -240,7 +241,7 @@
                     <div class="dropdown-menu dropdown-menu-end notif-dropdown" style="width:320px;">
                         <div class="dropdown-header d-flex justify-content-between align-items-center">
                             <strong>Notifikasi</strong>
-                            <a href="<?= url('notifikasi/baca-semua') ?>" class="text-muted small">Tandai semua dibaca</a>
+                            <a href="#" id="notifReadAll" class="text-muted small">Tandai semua dibaca</a>
                         </div>
                         <div id="notifList">
                             <div class="text-center py-4 text-muted small">

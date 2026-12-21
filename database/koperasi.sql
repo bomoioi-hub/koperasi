@@ -12,11 +12,8 @@ SET AUTOCOMMIT = 0;
 START TRANSACTION;
 SET time_zone = "+07:00";
 
--- Buat dan pilih database
-CREATE DATABASE IF NOT EXISTS `db_koperasi` 
-    CHARACTER SET utf8mb4 
-    COLLATE utf8mb4_unicode_ci;
-USE `db_koperasi`;
+-- Database tidak dibuat di sini: pilih database tujuan saat impor
+-- (installer, phpMyAdmin, atau: mysql -u root -p NAMA_DATABASE < koperasi.sql)
 
 -- ============================================================
 -- TABEL: profil_koperasi
@@ -407,11 +404,11 @@ INSERT INTO `roles` (`nama_role`, `kode_role`, `deskripsi`) VALUES
 
 -- Users default (password: Admin@123)
 INSERT INTO `users` (`id_role`, `nama`, `username`, `email`, `password`, `status`) VALUES
-(1, 'Administrator Sistem', 'admin', 'admin@koperasi.local', '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1),
-(2, 'Budi Santoso', 'ketua', 'ketua@koperasi.local', '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1),
-(3, 'Sari Dewi', 'sekretaris', 'sekretaris@koperasi.local', '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1),
-(4, 'Ahmad Riyadi', 'bendahara', 'bendahara@koperasi.local', '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1),
-(5, 'Nina Kusuma', 'kasir', 'kasir@koperasi.local', '$2y$12$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 1);
+(1, 'Administrator Sistem', 'admin', 'admin@koperasi.local', '$2y$12$AJ4YfasgN194ldorZ4ydI.uK0NeReMQ0R0tqE2OMjP6ZSwMWoXLoe', 1),
+(2, 'Budi Santoso', 'ketua', 'ketua@koperasi.local', '$2y$12$HKAwGE2p2u1lhKXuZoy/ZO7C5OvkN6D2nuh2SYMA.kc9Usz7zH.gS', 1),
+(3, 'Sari Dewi', 'sekretaris', 'sekretaris@koperasi.local', '$2y$12$CmdxqKcooHpTZ3a7nS4gUeEpNRp54w3gg6m1fPXbIXocHWAxDbu42', 1),
+(4, 'Ahmad Riyadi', 'bendahara', 'bendahara@koperasi.local', '$2y$12$SYZZNf2oIObiYDFJFr15E.dkSZNDM.hdsCo.w2nlmtFhhv2dmnG3.', 1),
+(5, 'Nina Kusuma', 'kasir', 'kasir@koperasi.local', '$2y$12$ik5hwCPJ.FaUE8O/aJct2..Pl53/M5YvGpGcOodRzMPamMxqiOMGy', 1);
 
 -- Profil koperasi default
 INSERT INTO `profil_koperasi` (`nama_koperasi`, `alamat`, `telepon`, `email`, `moto`, `tanggal_berdiri`, `saldo_awal`) VALUES

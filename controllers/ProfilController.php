@@ -8,7 +8,8 @@ require_once BASE_PATH . '/bootstrap.php';
 requireLogin();
 
 $db     = Database::getInstance();
-$action = $_GET['action'] ?? 'koperasi';
+// Aksi dari ?action=... atau dari URL bersih profil/<aksi> (dipakai menu pengguna)
+$action = $_GET['action'] ?? ($segments[1] ?? '') ?: 'koperasi';
 
 // ============================================================
 // PROFIL KOPERASI

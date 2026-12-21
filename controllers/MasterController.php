@@ -10,7 +10,10 @@ requireLogin();
 requireRole(['admin', 'ketua', 'sekretaris']);
 
 $db      = Database::getInstance();
-$modul   = $_GET['modul']  ?? 'kategori';
+// Modul dari ?modul=... atau dari URL bersih master/<modul> (dipakai sidebar)
+$modulAlias = ['sumber-dana' => 'sumber', 'unit-usaha' => 'unit'];
+$modul   = $_GET['modul'] ?? ($segments[1] ?? '') ?: 'kategori';
+$modul   = $modulAlias[$modul] ?? $modul;
 $action  = $_GET['action'] ?? 'list';
 $id      = isset($_GET['id']) ? (int)$_GET['id'] : 0;
 
@@ -273,8 +276,10 @@ function prosesPengaturan(Database $db, string $action): void
 function tampilView(string $judul, string $viewName, array $vars = []): void
 {
     extract($vars);
+    $modul       = $GLOBALS['modul'] ?? 'kategori';
     $pageTitle   = $judul;
-    $activePage  = 'master';
+    // Sorot menu sidebar yang sesuai (Rekening & kas / Kategori transaksi)
+    $activePage  = in_array($modul, ['rekening', 'kategori'], true) ? $modul : 'master';
     $breadcrumbs = [
         ['label' => 'Master Data', 'url' => 'master'],
         ['label' => $judul,        'url' => ''],

@@ -115,7 +115,7 @@ if ($action === 'list') {
     try {
         $newId = $transaksiModel->createPengeluaran($data);
         AuditHelper::log('tambah', 'pengeluaran', (string)$newId, null, $data);
-        setFlash('success', 'Pengeluaran berhasil diajukan dan menunggu persetujuan Bendahara.');
+        setFlash('success', 'Pengeluaran tersimpan sebagai draf. Tekan "Ajukan" untuk mengirimkannya ke Bendahara.');
     } catch (Throwable $e) {
         error_log('[PengeluaranController] ' . $e->getMessage());
         setFlash('danger', 'Gagal menyimpan pengeluaran.');

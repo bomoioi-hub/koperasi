@@ -7,6 +7,9 @@
 
 class Database
 {
+    /** Kedalaman transaksi bersarang */
+    private int $transactionDepth = 0;
+
     // Instance tunggal (Singleton)
     private static ?Database $instance = null;
 
@@ -157,19 +160,32 @@ class Database
     /** Memulai transaksi database */
     public function beginTransaction(): void
     {
-        $this->pdo->beginTransaction();
+        // Transaksi bersarang (controller + model) dihitung; hanya yang terluar dibuka di PDO
+        if ($this->transactionDepth === 0 && !$this->pdo->inTransaction()) {
+            $this->pdo->beginTransaction();
+        }
+        $this->transactionDepth++;
     }
 
     /** Mengonfirmasi (commit) transaksi database */
     public function commit(): void
     {
-        $this->pdo->commit();
+        if ($this->transactionDepth > 0) {
+            $this->transactionDepth--;
+        }
+        if ($this->transactionDepth === 0 && $this->pdo->inTransaction()) {
+            $this->pdo->commit();
+        }
     }
 
     /** Membatalkan (rollback) transaksi database */
     public function rollback(): void
     {
-        $this->pdo->rollBack();
+        // Pembatalan di level mana pun membatalkan seluruh transaksi
+        $this->transactionDepth = 0;
+        if ($this->pdo->inTransaction()) {
+            $this->pdo->rollBack();
+        }
     }
 
     /** Memeriksa apakah transaksi sedang aktif */
