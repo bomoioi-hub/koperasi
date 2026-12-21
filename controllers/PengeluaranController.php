@@ -198,6 +198,11 @@ if ($action === 'list') {
 // ============================================================
 } elseif ($action === 'ajukan') {
     requireRole(['admin', 'kasir']);
+    // Mengubah status: hanya lewat form POST bertoken CSRF, bukan tautan biasa
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        redirect('pengeluaran?action=detail&id=' . $id);
+    }
+    SecurityHelper::verifyCsrf();
 
     $pengeluaran = $transaksiModel->getPengeluaranById($id);
     if (!$pengeluaran || $pengeluaran['status'] !== 'Draft') {

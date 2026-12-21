@@ -66,10 +66,12 @@
             <span class="verify-label">Tanggal</span>
             <span class="verify-value"><?= tanggalIndonesia($kwitansi['tanggal']) ?></span>
         </div>
+        <?php if (empty($kwitansi['terbatas'])): ?>
         <div class="verify-row">
             <span class="verify-label">Keperluan</span>
             <span class="verify-value"><?= e(truncate($kwitansi['tujuan'], 35)) ?></span>
         </div>
+        <?php endif; ?>
         <div class="verify-row">
             <span class="verify-label">Nominal</span>
             <span class="verify-value text-danger"><?= rupiahFormat((float)$kwitansi['nominal']) ?></span>

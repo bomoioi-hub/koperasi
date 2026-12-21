@@ -158,10 +158,11 @@ $byStatus = array_count_values(array_column($daftarPengeluaran, 'status'));
                                 <i class="bi bi-eye"></i>
                             </a>
                             <?php if ($t['status'] === 'Draft' && hasRole(['admin','kasir'])): ?>
-                            <a href="<?= url('pengeluaran?action=ajukan&id=' . $t['id']) ?>"
-                               class="btn btn-outline-warning" title="Ajukan ke Bendahara">
+                            <!-- Form ada di luar btn-group agar deretan tombol tetap menyatu -->
+                            <button type="submit" form="ajukan-<?= (int)$t['id'] ?>"
+                                    class="btn btn-outline-warning" title="Ajukan ke Bendahara">
                                 <i class="bi bi-send"></i>
-                            </a>
+                            </button>
                             <?php endif; ?>
                             <?php if (in_array($t['status'], ['Disetujui','Selesai'])): ?>
                             <a href="<?= url('kwitansi?action=cetak&no=' . urlencode($t['no_pengeluaran'])) ?>"
@@ -170,6 +171,12 @@ $byStatus = array_count_values(array_column($daftarPengeluaran, 'status'));
                             </a>
                             <?php endif; ?>
                         </div>
+                        <?php if ($t['status'] === 'Draft' && hasRole(['admin','kasir'])): ?>
+                        <form id="ajukan-<?= (int)$t['id'] ?>" method="POST" class="d-none"
+                              action="<?= url('pengeluaran?action=ajukan&id=' . $t['id']) ?>">
+                            <?= SecurityHelper::csrfField() ?>
+                        </form>
+                        <?php endif; ?>
                     </td>
                 </tr>
                 <?php endforeach; ?>

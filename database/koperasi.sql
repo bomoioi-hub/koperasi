@@ -302,6 +302,7 @@ CREATE TABLE `kwitansi` (
     `id_pengeluaran` INT UNSIGNED NOT NULL,
     `id_user`        INT UNSIGNED NOT NULL,
     `barcode`        VARCHAR(100) DEFAULT NULL,
+    `kode_verifikasi` CHAR(20) DEFAULT NULL COMMENT 'Token acak di QR; kwitansi lama bernilai NULL',
     `qr_data`        TEXT DEFAULT NULL,
     `tanggal_cetak`  DATETIME DEFAULT NULL,
     `jumlah_cetak`   INT NOT NULL DEFAULT 0,

@@ -29,10 +29,12 @@ $bisaApproval = isset($levelMap[$roleUser])
         </a>
         <?php endif; ?>
         <?php if ($pengeluaran['status'] === 'Draft' && hasRole(['admin','kasir'])): ?>
-        <a href="<?= url('pengeluaran?action=ajukan&id=' . $pengeluaran['id']) ?>"
-           class="btn btn-sm btn-warning">
-            <i class="bi bi-send me-1"></i>Ajukan approval
-        </a>
+        <form method="POST" action="<?= url('pengeluaran?action=ajukan&id=' . $pengeluaran['id']) ?>" class="d-inline">
+            <?= SecurityHelper::csrfField() ?>
+            <button type="submit" class="btn btn-sm btn-primary">
+                <i class="bi bi-send me-1"></i>Ajukan approval
+            </button>
+        </form>
         <?php endif; ?>
     </div>
 </div>

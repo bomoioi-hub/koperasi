@@ -335,7 +335,7 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <script>
     // Generate QR Code yang mengarah ke halaman verifikasi
-    const verifikasiUrl = '<?= url('kwitansi?action=verifikasi&kode=' . urlencode($kwitansi['no_kwitansi'])) ?>';
+    const verifikasiUrl = <?= json_encode(TransaksiModel::urlVerifikasi($kwitansi['no_kwitansi'], $kwitansi['kode_verifikasi'] ?? null)) ?>;
     QRCode.toCanvas(document.getElementById('qrCanvas'), verifikasiUrl, {
         width  : 80,
         margin : 1,

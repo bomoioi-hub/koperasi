@@ -65,7 +65,7 @@ Sistem ini dibangun dengan pola **MVC sederhana tanpa framework** menggunakan PH
 ### Kwitansi Digital
 - Kwitansi otomatis setelah pengeluaran disetujui Ketua
 - Format kwitansi profesional A4 (siap cetak)
-- QR Code verifikasi keaslian dokumen
+- QR Code verifikasi keaslian dokumen (nomor kwitansi + token acak, dapat dibuka tanpa login)
 - Konversi nominal ke terbilang otomatis dalam Bahasa Indonesia
 - Tanda tangan digital pengurus (Ketua, Sekretaris, Bendahara, Kasir)
 
@@ -350,6 +350,8 @@ Tambahkan kondisi baru di `controllers/LaporanController.php` dengan variabel `$
 - Setiap folder tersebut juga memiliki `.htaccess` sendiri sebagai lapis kedua
 - Folder `uploads/` hanya melayani gambar dan PDF; skrip PHP di dalamnya tidak dijalankan
 - Installer terkunci setelah instalasi selesai (berkas `installer/.installed`)
+- Aksi yang mengubah data (termasuk pengajuan pengeluaran) hanya lewat form POST bertoken CSRF
+- QR kwitansi memuat token acak 20 karakter, sehingga keabsahan kwitansi tidak bisa ditebak dari nomor urut. Kwitansi yang dibuat sebelum fitur ini tetap bisa diverifikasi, tetapi halaman verifikasinya hanya menampilkan nomor, tanggal, nominal, dan status
 
 ---
 
