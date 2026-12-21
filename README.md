@@ -146,7 +146,7 @@ cp -r koperasi /xampp/htdocs/koperasi
 http://localhost/koperasi/installer
 ```
 
-Ikuti panduan installer 4 langkah:
+Installer membuat `config/config.php` dari `config/config.example.php`, termasuk `APP_URL` yang dideteksi dari alamat installer. Ikuti panduan 4 langkah:
 1. Pemeriksaan prasyarat sistem
 2. Konfigurasi database
 3. Import database otomatis
@@ -173,6 +173,11 @@ mysql -u root -p db_koperasi < database/koperasi.sql
 
 **Langkah 4 — Konfigurasi**
 
+Salin template, lalu sesuaikan isinya. `config/config.php` tidak disimpan di Git karena berisi kredensial database.
+```bash
+cp config/config.example.php config/config.php
+```
+
 Edit file `config/config.php`:
 ```php
 define('DB_HOST', 'localhost');
@@ -198,7 +203,7 @@ http://localhost/koperasi
 
 ## Konfigurasi
 
-File konfigurasi utama: `config/config.php`
+File konfigurasi utama: `config/config.php` (dibuat installer atau disalin dari `config/config.example.php`, dan diabaikan oleh Git)
 
 ```php
 // Database
@@ -243,7 +248,7 @@ koperasi/
 │   ├── css/app.css          # CSS kustom utama
 │   └── js/app.js            # JavaScript utama
 ├── config/
-│   ├── config.php           # Konfigurasi aplikasi
+│   ├── config.example.php   # Template konfigurasi (disalin menjadi config.php)
 │   └── Database.php         # Kelas koneksi PDO (Singleton)
 ├── controllers/             # Controller tiap modul
 │   ├── AuthController.php

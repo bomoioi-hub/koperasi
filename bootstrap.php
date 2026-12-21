@@ -5,7 +5,18 @@
  * Bertugas memuat konfigurasi, inisialisasi sesi, dan autoload kelas.
  */
 
-// Muat konfigurasi utama
+// Muat konfigurasi utama. config.php tidak disimpan di Git (lihat .gitignore).
+if (!file_exists(__DIR__ . '/config/config.php')) {
+    if (file_exists(__DIR__ . '/installer/.installed')
+        && @copy(__DIR__ . '/config/config.example.php', __DIR__ . '/config/config.php')) {
+        // Instalasi lama yang kehilangan config.php setelah git pull: pakai nilai bawaan
+    } else {
+        // Instalasi baru: jalankan installer untuk membuat config.php
+        $base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/index.php')), '/');
+        header('Location: ' . $base . '/installer/');
+        exit;
+    }
+}
 require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/config/Database.php';
 
