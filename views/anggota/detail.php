@@ -152,7 +152,7 @@
                         </tbody>
                         <tfoot class="table-success fw-bold">
                             <tr>
-                                <td colspan="3" class="text-end small">TOTAL SETORAN</td>
+                                <td colspan="3" class="text-end small">Total setoran</td>
                                 <td class="text-end small"><?= rupiahFormat((float)$totalSetor) ?></td>
                                 <td></td>
                             </tr>

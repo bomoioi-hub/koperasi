@@ -142,7 +142,7 @@
                 <?php if (!empty($rekenings)): ?>
                 <tfoot class="table-warning fw-bold">
                     <tr>
-                        <td colspan="6" class="text-end">TOTAL SALDO</td>
+                        <td colspan="6" class="text-end">Total saldo</td>
                         <td class="text-end"><?= rupiahFormat((float)$totalSaldo) ?></td>
                         <td colspan="2"></td>
                     </tr>
