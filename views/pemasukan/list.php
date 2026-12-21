@@ -23,7 +23,7 @@
 <!-- Filter -->
 <div class="card mb-4">
     <div class="card-header">
-        Filter &amp; Pencarian
+        Filter &amp; pencarian
     </div>
     <div class="card-body">
         <form method="GET" action="<?= url('pemasukan') ?>">
