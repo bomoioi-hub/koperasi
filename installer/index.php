@@ -224,15 +224,24 @@
                     [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
                 );
 
-                // Buat database jika belum ada
-                $pdo->exec("CREATE DATABASE IF NOT EXISTS `{$dbCfg['dbName']}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-                $pdo->exec("USE `{$dbCfg['dbName']}`");
+                // Pilih database. Hosting bersama (mis. InfinityFree) tidak mengizinkan
+                // CREATE DATABASE, jadi buat hanya bila database belum ada.
+                $dbNameQ = '`' . str_replace('`', '``', $dbCfg['dbName']) . '`';
+                try {
+                    $pdo->exec("USE {$dbNameQ}");
+                } catch (PDOException $e) {
+                    $pdo->exec("CREATE DATABASE IF NOT EXISTS {$dbNameQ} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+                    $pdo->exec("USE {$dbNameQ}");
+                }
 
                 // Jalankan SQL schema
                 $sqlFile = dirname(__DIR__) . '/database/koperasi.sql';
                 if (!file_exists($sqlFile)) throw new RuntimeException('File koperasi.sql tidak ditemukan.');
 
                 $sql = file_get_contents($sqlFile);
+                // Abaikan CREATE DATABASE / USE di berkas SQL agar tabel masuk ke database pilihan
+                $sql = preg_replace('/^\s*CREATE\s+DATABASE\b[^;]*;/im', '', $sql);
+                $sql = preg_replace('/^\s*USE\s+[^;]*;/im', '', $sql);
                 $pdo->exec($sql);
 
                 // Tulis config.php dari template config.example.php (atau config.php yang sudah ada)

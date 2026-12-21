@@ -11,7 +11,7 @@
     <style>
         /* ─── Tampilan Layar ─── */
         body {
-            background: #f0f4f0;
+            background: #f5f7fa;
             font-family: 'Segoe UI', Georgia, serif;
         }
         .kwitansi-wrapper {
@@ -40,7 +40,7 @@
             transform: translate(-50%, -50%) rotate(-30deg);
             font-size: 8rem;
             font-weight: 900;
-            color: rgba(40,167,69,.06);
+            color: rgba(31,111,191,.05);
             letter-spacing: .2em;
             pointer-events: none;
             z-index: 0;
@@ -205,12 +205,12 @@
 
     <!-- Toolbar (tidak tercetak) -->
     <div class="no-print d-flex gap-2 mb-3">
-        <button onclick="window.print()" class="btn btn-success">
-            <i class="bi bi-printer-fill me-2"></i>Cetak Kwitansi
+        <button onclick="window.print()" class="btn btn-primary" style="background:#1f6fbf;border-color:#1f6fbf;">
+            <i class="bi bi-printer me-2"></i>Cetak kwitansi
         </button>
         <a href="<?= url('pengeluaran?action=detail&id=' . $kwitansi['id_pengeluaran']) ?>"
            class="btn btn-outline-secondary">
-            <i class="bi bi-arrow-left me-1"></i>Kembali ke Detail
+            <i class="bi bi-arrow-left me-1"></i>Kembali ke detail
         </a>
         <button onclick="window.close()" class="btn btn-outline-secondary ms-auto">Tutup</button>
     </div>

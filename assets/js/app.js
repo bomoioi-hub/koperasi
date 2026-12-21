@@ -13,6 +13,12 @@
 // ============================================================
 const CSRF_TOKEN = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
 
+// Alamat dasar aplikasi, dari <meta name="app-url"> di header (sebelumnya tidak pernah didefinisikan)
+const APP_URL = (document.querySelector('meta[name="app-url"]')?.getAttribute('content') || '').replace(/\/$/, '');
+
+/** Escape teks sebelum disisipkan ke HTML */
+const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
 // ============================================================
 // SIDEBAR TOGGLE
 // ============================================================
@@ -189,8 +195,20 @@ function initRupiahInputs() {
 // POLLING NOTIFIKASI (setiap 60 detik)
 // ============================================================
 function initNotifikasi() {
+    if (!document.getElementById('notifList')) return;
     loadNotifikasi();
     setInterval(loadNotifikasi, 60000);
+
+    // Tandai semua dibaca lewat API (sebelumnya menaut ke rute yang tidak ada)
+    document.getElementById('notifReadAll')?.addEventListener('click', e => {
+        e.preventDefault();
+        const body = new URLSearchParams({ csrf_token: CSRF_TOKEN });
+        fetch(APP_URL + '/api/notifikasi-baca', {
+            method: 'POST',
+            headers: { 'X-Requested-With': 'XMLHttpRequest', 'Content-Type': 'application/x-www-form-urlencoded' },
+            body,
+        }).then(() => loadNotifikasi()).catch(() => {});
+    });
 }
 
 function loadNotifikasi() {
@@ -216,12 +234,12 @@ function loadNotifikasi() {
 
         if (list && data.items.length > 0) {
             list.innerHTML = data.items.map(n => `
-                <a href="${n.url || '#'}" class="dropdown-item notif-item ${n.dibaca ? '' : 'fw-semibold'}">
-                    <div class="d-flex gap-2">
-                        <span class="badge bg-${n.tipe} mt-1" style="width:8px;height:8px;border-radius:50%;padding:0;flex-shrink:0;">&nbsp;</span>
-                        <div>
-                            <div class="small">${n.judul}</div>
-                            <div class="text-muted" style="font-size:.78rem;">${n.pesan.substring(0, 60)}…</div>
+                <a href="${escapeHtml(n.url || '#')}" class="dropdown-item notif-item">
+                    <div class="d-flex gap-2 align-items-start">
+                        <span class="status-dot mt-2" style="background:${n.dibaca ? 'var(--line-strong)' : 'var(--accent)'}"></span>
+                        <div class="min-w-0">
+                            <div class="small ${n.dibaca ? 'text-secondary' : 'fw-medium'}">${escapeHtml(n.judul)}</div>
+                            <div class="text-muted text-truncate" style="font-size:.75rem;">${escapeHtml(n.pesan)}</div>
                         </div>
                     </div>
                 </a>
