@@ -1,0 +1,23 @@
+# Konfigurasi lokal: berisi kredensial database, dibuat oleh installer
+# dari config/config.example.php
+config/config.php
+
+# Penanda instalasi selesai
+installer/.installed
+
+# Data yang dihasilkan aplikasi
+database/backups/
+logs/*
+!logs/index.html
+!logs/.htaccess
+reports/*
+!reports/index.html
+!reports/.htaccess
+uploads/*/
+!uploads/index.html
+!uploads/.htaccess
+
+# Dependensi Composer dan berkas sistem
+vendor/
+.DS_Store
+Thumbs.db

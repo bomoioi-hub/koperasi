@@ -235,14 +235,31 @@
                 $sql = file_get_contents($sqlFile);
                 $pdo->exec($sql);
 
-                // Update config.php dengan setting yang benar
-                $configPath = dirname(__DIR__) . '/config/config.php';
-                $configContent = file_get_contents($configPath);
-                $configContent = preg_replace("/'localhost'/",       "'{$dbCfg['dbHost']}'", $configContent, 1);
-                $configContent = preg_replace("/'3306'/",            "'{$dbCfg['dbPort']}'", $configContent, 1);
-                $configContent = preg_replace("/'db_koperasi'/",     "'{$dbCfg['dbName']}'", $configContent, 1);
-                $configContent = preg_replace("/'root'/",            "'{$dbCfg['dbUser']}'", $configContent, 1);
-                $configContent = preg_replace("/define\('DB_PASS', ''\)/", "define('DB_PASS', '{$dbCfg['dbPass']}')", $configContent, 1);
+                // Tulis config.php dari template config.example.php (atau config.php yang sudah ada)
+                $configPath   = dirname(__DIR__) . '/config/config.php';
+                $templatePath = file_exists($configPath) ? $configPath : dirname(__DIR__) . '/config/config.example.php';
+                $configContent = file_get_contents($templatePath);
+
+                // Nilai ditulis sebagai literal PHP yang di-escape, aman untuk tanda kutip di password
+                $setDefine = function (string $name, string $value) use (&$configContent): void {
+                    $configContent = preg_replace_callback(
+                        "/define\\(\\s*'" . $name . "'\\s*,\\s*'(?:[^'\\\\]|\\\\.)*'\\s*\\)/",
+                        fn() => "define('" . $name . "', " . var_export($value, true) . ")",
+                        $configContent, 1
+                    );
+                };
+                $setDefine('DB_HOST', $dbCfg['dbHost']);
+                $setDefine('DB_PORT', (string)$dbCfg['dbPort']);
+                $setDefine('DB_NAME', $dbCfg['dbName']);
+                $setDefine('DB_USER', $dbCfg['dbUser']);
+                $setDefine('DB_PASS', $dbCfg['dbPass']);
+
+                // APP_URL dideteksi dari alamat installer (mis. https://koperasi.infinityfree.io)
+                $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+                $appUrl = $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost')
+                        . rtrim(str_replace('\\', '/', dirname(dirname($_SERVER['SCRIPT_NAME'] ?? '/installer/index.php'))), '/');
+                $setDefine('APP_URL', $appUrl);
+
                 file_put_contents($configPath, $configContent);
 
                 // Buat lock file agar installer tidak bisa dijalankan ulang
