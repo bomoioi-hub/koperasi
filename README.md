@@ -215,11 +215,13 @@ Langkah berikut berlaku untuk hosting bersama berbasis Apache, termasuk hosting 
 
 1. **Buat database** lewat panel hosting. Catat host MySQL, nama database, username, dan password yang ditampilkan panel. Di hosting bersama nama database biasanya berawalan akun (mis. `if0_…`), dan pengguna tidak diizinkan membuat database sendiri; installer menyesuaikan dengan itu.
 2. **Unggah semua berkas** ke folder web (mis. `htdocs/`) lewat FTP (FileZilla) atau file manager. Pastikan berkas yang namanya diawali titik ikut terunggah: `.htaccess` di root dan di folder `config/`, `controllers/`, `models/`, `helpers/`, `views/`, `database/`, `logs/`, `reports/`, `uploads/`. Di FileZilla, aktifkan *Server → Force showing hidden files* bila berkas itu tidak terlihat.
-3. **Buka `https://domain-anda/installer/`** dan isi data database dari langkah 1. Installer mengimpor tabel ke database tersebut, menulis `config/config.php`, mengisi `APP_URL` dari alamat yang sedang dibuka, lalu mengunci dirinya.
+3. **Buka `https://domain-anda/installer/`** dan isi data database dari langkah 1. Installer mengimpor tabel ke database tersebut, menulis `config/config.php`, mengisi `APP_URL` dari alamat yang sedang dibuka, lalu mengunci dirinya. Bila impor sebelumnya gagal di tengah jalan, centang **Kosongkan tabel SiKUAN** agar impor diulang dari awal; installer hanya menghapus 17 tabel milik SiKUAN. Bila impor gagal, pesan error menyebut nomor perintah SQL dan pesan dari server.
 4. **Ubah `APP_ENV` menjadi `production`** di `config/config.php` agar pesan error PHP tidak tampil ke pengunjung. Bila situs memakai HTTPS, ubah juga `session.cookie_secure` menjadi `1` di `bootstrap.php`.
 5. **Masuk sebagai `admin`** dan segera ganti password semua akun bawaan.
 
 Untuk memperbarui instalasi yang sudah berjalan, timpa berkas aplikasi kecuali `config/config.php`, `uploads/`, dan `database/backups/`. Perubahan skema (kolom `kode_verifikasi`, role Anggota) diterapkan otomatis saat fitur terkait pertama kali dipakai.
+
+Alamat CSS dan JavaScript diberi penanda versi dari waktu berkas diubah (`app.js?v=…`), sehingga pembaruan langsung terpakai walaupun hosting menyuruh browser menyimpan berkas statis hingga 30 hari. Pengguna tidak perlu menekan Ctrl+F5 setelah pembaruan, kecuali satu kali bila browser masih memakai halaman dari versi sebelum penanda ini ada.
 
 ---
 
@@ -424,6 +426,11 @@ Diuji ujung ke ujung pada Apache 2.4, PHP 8.3, dan MariaDB 10.11, termasuk kondi
 - Surplus/defisit tanpa tanda; nama bulan berbahasa Inggris ([#1](https://github.com/bomoioi-hub/koperasi/pull/1))
 - Cetak kwitansi dari daftar pengeluaran selalu "tidak ditemukan" ([#6](https://github.com/bomoioi-hub/koperasi/pull/6))
 - Aksi hapus/toggle bisa dipicu lewat tautan tanpa token CSRF; hapus backup selalu gagal (403); satu pustaka CDN yang gagal menghentikan semua skrip halaman
+
+**Perbaikan setelah deploy ke InfinityFree**
+- Impor database di installer gagal tanpa keterangan di hosting bersama; kini impor dijalankan per perintah dengan pesan error yang jelas, menangani database yang belum dibuat di panel, dan bisa mengosongkan sisa impor yang gagal ([#9](https://github.com/bomoioi-hub/koperasi/pull/9))
+- Peringatan DataTables *Incorrect column count* setiap membuka tabel kosong, misalnya Data anggota; jarak kontrol tabel dirapikan ([#10](https://github.com/bomoioi-hub/koperasi/pull/10))
+- CSS dan JavaScript versi lama tertahan cache browser hingga 30 hari setelah pembaruan ([#11](https://github.com/bomoioi-hub/koperasi/pull/11))
 
 ---
 
