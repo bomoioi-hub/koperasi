@@ -187,7 +187,7 @@
                 <div class="col-12">
                     <label class="form-label small fw-semibold">Nama Database</label>
                     <input type="text" name="db_name" class="form-control" value="db_koperasi" required>
-                    <div class="form-text">Database akan dibuat otomatis jika belum ada.</div>
+                    <div class="form-text">Di hosting bersama, buat database lebih dulu lewat panel hosting. Di XAMPP, database dibuat otomatis bila belum ada.</div>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label small fw-semibold">Username</label>
@@ -214,6 +214,7 @@
         if (!$dbCfg) { header('Location: ?step=2'); exit; }
 
         $importError = '';
+        $perluKonfirmasi = [];
         $importDone  = false;
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -226,12 +227,46 @@
 
                 // Pilih database. Hosting bersama (mis. InfinityFree) tidak mengizinkan
                 // CREATE DATABASE, jadi buat hanya bila database belum ada.
+                @set_time_limit(180);
                 $dbNameQ = '`' . str_replace('`', '``', $dbCfg['dbName']) . '`';
                 try {
                     $pdo->exec("USE {$dbNameQ}");
                 } catch (PDOException $e) {
-                    $pdo->exec("CREATE DATABASE IF NOT EXISTS {$dbNameQ} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
-                    $pdo->exec("USE {$dbNameQ}");
+                    try {
+                        $pdo->exec("CREATE DATABASE IF NOT EXISTS {$dbNameQ} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+                        $pdo->exec("USE {$dbNameQ}");
+                    } catch (PDOException $e2) {
+                        throw new RuntimeException(
+                            "Database \"{$dbCfg['dbName']}\" belum ada, dan akun database ini tidak diizinkan membuatnya. "
+                            . "Buat database tersebut lewat panel hosting (menu MySQL Databases), lalu klik Coba Lagi. "
+                            . "Pesan server: " . $e2->getMessage()
+                        );
+                    }
+                }
+
+                // Tabel SiKUAN yang sudah ada (mis. sisa impor yang terhenti di tengah)
+                $tabelSiKUAN = ['notifikasi', 'audit_trail', 'kwitansi', 'approval_pengeluaran',
+                    'transaksi_pengeluaran', 'transaksi_pemasukan', 'counter_nomor', 'pengaturan',
+                    'unit_usaha', 'sumber_dana', 'kategori_transaksi', 'rekening_kas', 'anggota',
+                    'pengurus', 'users', 'roles', 'profil_koperasi'];
+                $adaTabel = array_values(array_intersect(
+                    $tabelSiKUAN,
+                    $pdo->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN)
+                ));
+                if ($adaTabel) {
+                    if (empty($_POST['kosongkan'])) {
+                        $perluKonfirmasi = $adaTabel;
+                        throw new RuntimeException(
+                            'Database ini sudah berisi ' . count($adaTabel) . ' tabel SiKUAN, kemungkinan sisa impor sebelumnya: '
+                            . implode(', ', $adaTabel) . '. Centang pilihan di bawah untuk menghapus tabel-tabel itu dan mengimpor ulang.'
+                        );
+                    }
+                    // Hanya tabel SiKUAN yang dihapus; tabel lain di database ini tidak disentuh
+                    $pdo->exec('SET FOREIGN_KEY_CHECKS = 0');
+                    foreach ($adaTabel as $t) {
+                        $pdo->exec('DROP TABLE IF EXISTS `' . $t . '`');
+                    }
+                    $pdo->exec('SET FOREIGN_KEY_CHECKS = 1');
                 }
 
                 // Jalankan SQL schema
@@ -242,7 +277,39 @@
                 // Abaikan CREATE DATABASE / USE di berkas SQL agar tabel masuk ke database pilihan
                 $sql = preg_replace('/^\s*CREATE\s+DATABASE\b[^;]*;/im', '', $sql);
                 $sql = preg_replace('/^\s*USE\s+[^;]*;/im', '', $sql);
-                $pdo->exec($sql);
+
+                // Jalankan per perintah agar perintah yang gagal bisa disebut dengan jelas
+                // (exec() sekaligus hanya melaporkan error perintah pertama)
+                $perintah = [];
+                $buf = ''; $kutip = null; $len = strlen($sql);
+                for ($i = 0; $i < $len; $i++) {
+                    $c = $sql[$i];
+                    if ($kutip === null && $c === '-' && substr($sql, $i, 3) === '-- ') {
+                        $j = strpos($sql, "\n", $i); $i = $j === false ? $len : $j; continue;
+                    }
+                    if ($kutip !== null) {
+                        $buf .= $c;
+                        if ($c === '\\') { $buf .= $sql[++$i] ?? ''; continue; }
+                        if ($c === $kutip) $kutip = null;
+                        continue;
+                    }
+                    if ($c === "'" || $c === '"' || $c === '`') { $kutip = $c; $buf .= $c; continue; }
+                    if ($c === ';') { if (trim($buf) !== '') $perintah[] = trim($buf); $buf = ''; continue; }
+                    $buf .= $c;
+                }
+                if (trim($buf) !== '') $perintah[] = trim($buf);
+
+                foreach ($perintah as $n => $q) {
+                    if (preg_match('/^(START\s+TRANSACTION|COMMIT|SET\s+AUTOCOMMIT)\b/i', $q)) continue;
+                    try {
+                        $pdo->exec($q);
+                    } catch (PDOException $e) {
+                        throw new RuntimeException(
+                            'Impor berhenti di perintah ke-' . ($n + 1) . ' dari ' . count($perintah)
+                            . ' (' . substr(preg_replace('/\s+/', ' ', $q), 0, 70) . '…). Pesan server: ' . $e->getMessage()
+                        );
+                    }
+                }
 
                 // Tulis config.php dari template config.example.php (atau config.php yang sudah ada)
                 $configPath   = dirname(__DIR__) . '/config/config.php';
@@ -285,6 +352,15 @@
         <?php if ($importError): ?>
         <div class="alert alert-danger"><?= htmlspecialchars($importError) ?></div>
         <form method="POST">
+            <?php if (!empty($perluKonfirmasi)): ?>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" name="kosongkan" value="1" id="kosongkan">
+                <label class="form-check-label" for="kosongkan">
+                    Hapus <?= count($perluKonfirmasi) ?> tabel SiKUAN yang sudah ada lalu impor ulang
+                    (tabel lain di database ini tidak disentuh)
+                </label>
+            </div>
+            <?php endif; ?>
             <button type="submit" class="btn btn-warning w-100">Coba Lagi</button>
         </form>
         <?php elseif ($importDone): ?>
