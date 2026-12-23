@@ -814,3 +814,13 @@ td.text-success, td .text-success.fw-bold { color: var(--text-1) !important; }
     --bs-table-border-color: var(--line);
 }
 td.text-danger, td .text-danger.fw-bold, td.fw-semibold.text-danger { color: var(--text-1) !important; }
+
+/* Kontrol DataTables (jumlah baris, cari, info, halaman) diberi jarak dari tepi kartu */
+.dataTables_wrapper > .row { margin: 0; padding: 12px 20px; align-items: center; }
+.dataTables_wrapper > .row > [class*="col-"] { padding: 0; }
+.dataTables_wrapper > .row:has(> .col-sm-12 > table) { padding: 0; }
+.dataTables_wrapper .dataTables_length label,
+.dataTables_wrapper .dataTables_filter label,
+.dataTables_wrapper .dataTables_info { font-size: .8125rem; color: var(--text-2); }
+.dataTables_wrapper .dataTables_filter input { margin-left: 8px; }
+.dataTables_wrapper .pagination { margin: 0; justify-content: flex-end; --bs-pagination-padding-x: 10px; --bs-pagination-padding-y: 4px; --bs-pagination-font-size: .8125rem; --bs-pagination-border-radius: 8px; }

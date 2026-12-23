@@ -86,6 +86,16 @@ function initDataTables() {
     document.querySelectorAll('.dt-table').forEach(table => {
         if ($.fn.DataTable.isDataTable(table)) return; // Hindari duplikat inisialisasi
 
+        // Baris "Belum ada data" berupa satu sel colspan membuat DataTables
+        // memunculkan peringatan "Incorrect column count". Lepas baris itu dan
+        // pakai isinya sebagai pesan tabel kosong bawaan DataTables.
+        let pesanKosong = 'Tidak ada data tersedia.';
+        const selKosong = table.querySelector('tbody > tr:only-child > td[colspan]');
+        if (selKosong) {
+            pesanKosong = selKosong.innerHTML;
+            selKosong.parentElement.remove();
+        }
+
         $(table).DataTable({
             language: {
                 search        : 'Cari:',
@@ -100,7 +110,7 @@ function initDataTables() {
                     previous : 'Sebelumnya',
                 },
                 zeroRecords   : 'Data tidak ditemukan.',
-                emptyTable    : 'Tidak ada data tersedia.',
+                emptyTable    : pesanKosong,
             },
             responsive    : true,
             pageLength    : 25,
