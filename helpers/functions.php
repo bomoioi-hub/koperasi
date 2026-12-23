@@ -38,7 +38,17 @@ function url(string $path = ''): string
  */
 function asset(string $path): string
 {
-    return APP_URL . '/assets/' . ltrim($path, '/');
+    $path = ltrim($path, '/');
+    $url  = APP_URL . '/assets/' . $path;
+
+    // Penanda versi dari waktu berkas diubah. Hosting seperti InfinityFree menyuruh
+    // browser menyimpan CSS/JS selama 30 hari; tanpa penanda ini pembaruan tidak
+    // terlihat sampai cache kedaluwarsa atau pengguna menekan Ctrl+F5.
+    $file = BASE_PATH . '/assets/' . strtok($path, '?');
+    if (is_file($file)) {
+        $url .= (str_contains($path, '?') ? '&' : '?') . 'v=' . filemtime($file);
+    }
+    return $url;
 }
 
 // ============================================================
